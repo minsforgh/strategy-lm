@@ -1,0 +1,24 @@
+# Models (too large for git)
+models/
+*.bin
+*.safetensors
+*.gguf
+
+# Data (regeneratable from scripts)
+data/generated/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Conda / venv
+.venv/
+*.conda
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
