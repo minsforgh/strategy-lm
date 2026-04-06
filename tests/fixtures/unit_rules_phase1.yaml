@@ -1,0 +1,32 @@
+metadata:
+  version: "1.2.0"
+  phase: 1
+  description: "Phase 1: 3 units, single resource, pure RPS counters"
+
+resource:
+  name: "gold"
+  budget_range: [8, 15]
+
+units:
+  warrior:
+    cost: 3
+    hp: 10
+    atk: 4
+    role: "melee"
+  archer:
+    cost: 2
+    hp: 6
+    atk: 3
+    role: "ranged"
+  cavalry:
+    cost: 4
+    hp: 8
+    atk: 5
+    role: "charge"
+counters:
+  warrior: ["archer"]
+  archer: ["cavalry"]
+  cavalry: ["warrior"]
+
+combat:
+  strong_multiplier: 2.0

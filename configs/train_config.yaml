@@ -1,0 +1,31 @@
+model:
+  name: "google/functiongemma-270m-it"
+  max_seq_length: 512
+  load_in_4bit: true
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+training:
+  epochs: 4
+  batch_size: 16
+  gradient_accumulation_steps: 2
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  eval_strategy: "steps"
+  eval_steps: 100
+  seed: 42
+  dataloader_num_workers: 4
+  dataloader_pin_memory: true
+
+data:
+  train_path: "data/generated/train.jsonl"
+  eval_path: "data/generated/eval.jsonl"
+
+output:
+  dir: "models/"
+  save_merged: false
