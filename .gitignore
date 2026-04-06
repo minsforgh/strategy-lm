@@ -7,6 +7,13 @@ models/
 # Data (regeneratable from scripts)
 data/generated/
 
+# Unsloth compiled cache
+unsloth_compiled_cache/
+
+# Training logs (console output)
+*.log
+results/
+
 # Python
 __pycache__/
 *.pyc
