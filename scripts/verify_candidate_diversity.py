@@ -8,7 +8,7 @@ Questions to answer (from exp-006 doc, lines 172-176):
 
 Usage:
     conda activate unsloth_env
-    python scripts/verify_candidate_diversity.py --rules data/rules/unit_rules.yaml
+    python scripts/verify_candidate_diversity.py --rules configs/rules/unit_rules.yaml
 """
 
 from __future__ import annotations

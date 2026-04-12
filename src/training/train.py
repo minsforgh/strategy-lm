@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import gc
 import json
 import re
 import shutil
+import time
 from pathlib import Path
 from typing import Any
 
@@ -14,8 +16,92 @@ import unsloth  # noqa: F401 — must be imported before transformers/trl
 import torch
 import yaml
 from datasets import Dataset
-from transformers import set_seed
+from transformers import (
+    TrainerCallback,
+    set_seed,
+)
 from trl import SFTConfig, SFTTrainer
+
+
+class MemoryCleanupCallback(TrainerCallback):
+    """Forces GPU + CPU memory reclaim at key boundaries.
+
+    C3 mitigation. HuggingFace Trainer + Unsloth 4-bit + pinned memory
+    dataloader + SFTTrainer is known to leave stale allocator state after
+    evaluations, which manifests as gradual step-time decay several steps
+    post-eval. Explicit empty_cache + gc.collect after each eval and each
+    epoch forces the allocator to coalesce free regions.
+
+    Reference: PyTorch allocator doc
+    https://pytorch.org/docs/stable/notes/cuda.html#memory-management
+    """
+
+    def on_evaluate(self, args, state, control, **kwargs):
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+            torch.cuda.synchronize()
+
+    def on_epoch_end(self, args, state, control, **kwargs):
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+            torch.cuda.synchronize()
+
+
+class StepTimingCallback(TrainerCallback):
+    """Logs per-step wall time and CUDA allocator state at a fixed cadence.
+
+    C3 diagnostic. Writes JSONL to ``exp_dir/step_timing.jsonl``. The
+    logged fields let us separate three hypotheses:
+    (a) allocator fragmentation — ``reserved - allocated`` grows;
+    (b) CUDA kernel slowdown — per-step time grows while memory stays flat;
+    (c) CPU-side stall (dataloader) — time grows but CUDA fields are flat.
+    """
+
+    def __init__(self, log_path: str | Path, every_n_steps: int = 10):
+        self.log_path = Path(log_path)
+        self.every_n_steps = every_n_steps
+        self._last_step_time: float | None = None
+        self._log_file = None
+
+    def on_train_begin(self, args, state, control, **kwargs):
+        self.log_path.parent.mkdir(parents=True, exist_ok=True)
+        self._log_file = self.log_path.open("w", encoding="utf-8")
+        self._last_step_time = time.time()
+
+    def on_step_end(self, args, state, control, **kwargs):
+        now = time.time()
+        if self._last_step_time is None:
+            self._last_step_time = now
+            return
+        dt = now - self._last_step_time
+        self._last_step_time = now
+        if state.global_step % self.every_n_steps != 0:
+            return
+        entry: dict[str, Any] = {
+            "step": state.global_step,
+            "epoch": state.epoch,
+            "step_time_s": round(dt, 4),
+        }
+        if torch.cuda.is_available():
+            entry["allocated_gb"] = round(
+                torch.cuda.memory_allocated() / 1e9, 3,
+            )
+            entry["reserved_gb"] = round(
+                torch.cuda.memory_reserved() / 1e9, 3,
+            )
+            entry["fragmentation_gb"] = round(
+                (torch.cuda.memory_reserved()
+                 - torch.cuda.memory_allocated()) / 1e9,
+                3,
+            )
+        self._log_file.write(json.dumps(entry) + "\n")
+        self._log_file.flush()
+
+    def on_train_end(self, args, state, control, **kwargs):
+        if self._log_file is not None:
+            self._log_file.close()
 
 
 def load_config(path: str | Path) -> dict[str, Any]:
@@ -168,45 +254,148 @@ def load_model_and_tokenizer(
 class _CompletionOnlyCollator:
     """Data collator that masks instruction tokens in labels.
 
-    Only tokens after the response template are trained on.
-    All preceding tokens get label -100 (ignored by cross-entropy loss).
+    Supports multi-turn conversations: finds ALL assistant response
+    positions and trains on all of them, masking everything else.
     """
 
-    def __init__(self, tokenizer: Any, response_token_ids: list[int]) -> None:
+    def __init__(
+        self,
+        tokenizer: Any,
+        response_token_ids: list[int],
+        end_turn_token_ids: list[int] | None = None,
+    ) -> None:
         self.tokenizer = tokenizer
         self.response_token_ids = response_token_ids
+        self.end_turn_token_ids = end_turn_token_ids
         self.ignore_index = -100
 
+    def _find_all_positions(
+        self, ids: list[int], pattern: list[int],
+    ) -> list[int]:
+        """Find all starting positions of pattern in ids."""
+        positions: list[int] = []
+        pat_len = len(pattern)
+        for j in range(len(ids) - pat_len + 1):
+            if ids[j : j + pat_len] == pattern:
+                positions.append(j)
+        return positions
+
     def __call__(self, features: list[dict[str, Any]]) -> dict[str, Any]:
-        """Collate features and mask instruction tokens."""
+        """Collate features and mask non-assistant tokens."""
         batch = self.tokenizer.pad(
             features,
             padding=True,
             return_tensors="pt",
         )
 
-        labels = batch["input_ids"].clone()
         resp_len = len(self.response_token_ids)
+        end_len = (
+            len(self.end_turn_token_ids)
+            if self.end_turn_token_ids
+            else 0
+        )
+
+        # Start with all labels masked
+        labels = batch["input_ids"].clone()
+        labels[:] = self.ignore_index
+
+        # M4: track samples with no response template found — silent masking
+        # corruption is the primary failure mode for completion-only SFT.
+        missing_template_count = 0
 
         for i in range(labels.shape[0]):
             ids = batch["input_ids"][i].tolist()
-            # Find the last occurrence of response template
-            response_start = -1
-            for j in range(len(ids) - resp_len, -1, -1):
-                if ids[j : j + resp_len] == self.response_token_ids:
-                    response_start = j + resp_len
-                    break
 
-            if response_start > 0:
-                labels[i, :response_start] = self.ignore_index
-            # Also mask padding
-            if self.tokenizer.pad_token_id is not None:
-                labels[i, labels[i] == self.tokenizer.pad_token_id] = (
-                    self.ignore_index
+            # Find ALL response template positions
+            resp_positions = self._find_all_positions(
+                ids, self.response_token_ids,
+            )
+
+            if not resp_positions:
+                missing_template_count += 1
+                continue
+
+            # Find ALL end-of-turn positions (if available)
+            end_positions: list[int] = []
+            if self.end_turn_token_ids and end_len > 0:
+                end_positions = self._find_all_positions(
+                    ids, self.end_turn_token_ids,
                 )
+
+            # Unmask each assistant response region
+            for resp_start_raw in resp_positions:
+                content_start = resp_start_raw + resp_len
+
+                # Find the end: next end-of-turn marker after this response
+                content_end = len(ids)
+                if end_positions:
+                    for end_pos in end_positions:
+                        if end_pos >= content_start:
+                            # Include the end-of-turn token itself
+                            content_end = end_pos + end_len
+                            break
+
+                # Unmask the assistant content tokens
+                labels[i, content_start:content_end] = (
+                    batch["input_ids"][i, content_start:content_end]
+                )
+
+        # M4: hard fail if the *entire* batch lost its response template,
+        # which indicates tokenizer/chat_template drift. Warn (don't fail)
+        # for partial misses — individual samples may legitimately miss
+        # (e.g., truncated sequences).
+        if missing_template_count == labels.shape[0]:
+            raise RuntimeError(
+                "_CompletionOnlyCollator: response template not found in ANY "
+                "sample of this batch. Masking would be fully corrupted. "
+                "Check tokenizer/chat_template consistency.",
+            )
+        if missing_template_count > 0:
+            import warnings
+            warnings.warn(
+                f"_CompletionOnlyCollator: {missing_template_count}/"
+                f"{labels.shape[0]} samples in this batch had no response "
+                f"template — their loss contribution is zero. "
+                f"Verify sequence length vs max_seq_length.",
+                RuntimeWarning,
+                stacklevel=2,
+            )
 
         batch["labels"] = labels
         return batch
+
+
+def _detect_end_of_turn_template(tokenizer: Any) -> str | None:
+    """Detect the end-of-turn marker from the tokenizer's chat_template.
+
+    Args:
+        tokenizer: Tokenizer with chat_template.
+
+    Returns:
+        End-of-turn template string, or None if not detectable.
+    """
+    test_messages = [
+        {"role": "user", "content": "TEST_INPUT"},
+        {"role": "assistant", "content": "TEST_OUTPUT"},
+    ]
+    formatted = tokenizer.apply_chat_template(
+        test_messages, tokenize=False, add_generation_prompt=False,
+    )
+    idx = formatted.find("TEST_OUTPUT")
+    if idx == -1:
+        return None
+    after = formatted[idx + len("TEST_OUTPUT"):]
+    # The end-of-turn marker is the text immediately after the content
+    # e.g., "<end_of_turn>\n" -> we want "<end_of_turn>"
+    after_stripped = after.lstrip("\n")
+    if not after_stripped:
+        return None
+    line_end = after_stripped.find("\n")
+    if line_end == -1:
+        template = after_stripped.strip()
+    else:
+        template = after_stripped[:line_end].strip()
+    return template if template else None
 
 
 def _detect_response_template(tokenizer: Any) -> str:
@@ -315,9 +504,19 @@ def train(
     print(f"Response template for masking: {response_template!r}")
     print(f"Response token IDs: {response_token_ids}")
 
+    end_turn_template = _detect_end_of_turn_template(tokenizer)
+    end_turn_token_ids: list[int] | None = None
+    if end_turn_template:
+        end_turn_token_ids = tokenizer.encode(
+            end_turn_template, add_special_tokens=False,
+        )
+        print(f"End-of-turn template: {end_turn_template!r}")
+        print(f"End-of-turn token IDs: {end_turn_token_ids}")
+
     collator = _CompletionOnlyCollator(
         tokenizer=tokenizer,
         response_token_ids=response_token_ids,
+        end_turn_token_ids=end_turn_token_ids,
     )
 
     early_stopping_patience = train_cfg.get("early_stopping_patience", 0)
@@ -359,6 +558,19 @@ def train(
             ),
         )
         print(f"Early stopping enabled (patience={early_stopping_patience})")
+
+    # C3 mitigation + diagnostic. Enabled by default — overhead is
+    # negligible and the step_timing.jsonl file is the primary evidence
+    # source when the slowdown is suspected to have returned.
+    if train_cfg.get("memory_cleanup", True):
+        callbacks.append(MemoryCleanupCallback())
+        print("Memory cleanup callback enabled (post-eval + post-epoch)")
+    if train_cfg.get("step_timing_log", True):
+        callbacks.append(StepTimingCallback(
+            log_path=exp_dir / "step_timing.jsonl",
+            every_n_steps=int(train_cfg.get("step_timing_every_n", 10)),
+        ))
+        print(f"Step timing log: {exp_dir / 'step_timing.jsonl'}")
 
     trainer = SFTTrainer(
         model=model,
@@ -460,7 +672,7 @@ def main() -> None:
     parser.add_argument(
         "--config",
         type=str,
-        default="configs/train_config.yaml",
+        default="configs/training/train_config.yaml",
         help="Path to training config YAML",
     )
     parser.add_argument(

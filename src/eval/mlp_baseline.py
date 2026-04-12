@@ -8,7 +8,7 @@ Usage:
     python -m src.eval.mlp_baseline \
         --train data/generated/train.jsonl \
         --eval data/generated/eval.jsonl \
-        --rules data/rules/unit_rules.yaml \
+        --rules configs/rules/unit_rules.yaml \
         --seed 42 \
         --output results/mlp_baseline/
 """

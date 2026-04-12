@@ -1,0 +1,29 @@
+{
+  "experiment_id": "c3_repro_001",
+  "git_sha": "a437bfc32cdf-dirty",
+  "rules_hash": "0d771449511c67fdb3d35daf8fe656214049a527f255574a0a5f2c2a8e4dfcb9",
+  "rules_path": "rules.snapshot.yaml",
+  "schema_version": 1,
+  "created_at": "2026-04-12T15:11:35+00:00",
+  "data": {
+    "config_path": "configs/experiment/c3_repro.yaml",
+    "config_hash": "ce396be9e258945133934c4b91bf0e129aaa1604cfb01d2e9b332e13f1352290",
+    "seed": 42,
+    "output_path": "data",
+    "dataset_hash": "8bc0229b3143cfcbc457729b8223b5ed7da8b768f8ba2f56892675b6cc8bb0ec",
+    "n_samples": 600,
+    "created_at": "2026-04-12T15:14:11+00:00"
+  },
+  "training": {
+    "config_path": "configs/training/train_config_c3_repro.yaml",
+    "config_hash": "b5219322df82be5609bcf228f5607b566ac2e5363c69b1708956457e8417636b",
+    "seed": 42,
+    "dataset_hash": "8bc0229b3143cfcbc457729b8223b5ed7da8b768f8ba2f56892675b6cc8bb0ec",
+    "model_path": "model/exp_001/adapter",
+    "final_train_loss": 0.4587103584781289,
+    "final_eval_loss": 0.2147585153579712,
+    "deterministic": false,
+    "created_at": "2026-04-12T15:17:22+00:00"
+  },
+  "evaluations": []
+}

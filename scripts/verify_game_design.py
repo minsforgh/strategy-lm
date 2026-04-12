@@ -13,7 +13,7 @@ Key questions:
 
 Usage:
     conda activate unsloth_env
-    python scripts/verify_game_design.py --rules data/rules/unit_rules.yaml
+    python scripts/verify_game_design.py --rules configs/rules/unit_rules.yaml
 """
 
 from __future__ import annotations

@@ -19,8 +19,11 @@ from src.datagen.engine import (
     comp_cost,
     comp_stat_sums,
     fix_budget_overflow,
+    merge_army,
     score_combat,
     score_combat_detailed,
+    score_combat_with_survivors,
+    survivors_to_comp,
 )
 from src.datagen.generator import DISPOSITION_DESCRIPTIONS, build_system_prompt
 from src.datagen.rules import GameRules, load_rules
@@ -89,11 +92,11 @@ def load_model(model_path: str | Path) -> tuple[Any, Any]:
     return model, tokenizer
 
 
-UNSEEN_DESCRIPTIONS: dict[str, str] = {
-    "aggressive": "Maximize kills per round. End battles quickly.",
-    "balanced": "Weigh all tactical factors equally before deciding.",
-    "defensive": "Minimize casualties. Keep your army intact.",
-}
+def _get_default_unseen_set() -> dict[str, str]:
+    """Return the default unseen description set (set 0)."""
+    from src.datagen.prompt_variations import get_unseen_set
+
+    return get_unseen_set(0)
 
 
 def build_prompt(
@@ -102,6 +105,7 @@ def build_prompt(
     override_disposition: str | None = None,
     rules: GameRules | None = None,
     unseen_prompt: bool = False,
+    unseen_descriptions: dict[str, str] | None = None,
 ) -> str:
     """Build inference prompt from scenario messages (system + user only).
 
@@ -111,15 +115,22 @@ def build_prompt(
         override_disposition: If set, replaces the system prompt with one
             for this disposition. Requires rules.
         rules: Game rules, required when override_disposition is set.
-        unseen_prompt: If True, uses unseen disposition descriptions
-            instead of training descriptions.
+        unseen_prompt: If True and unseen_descriptions is None, uses
+            default unseen set (backward compatible).
+        unseen_descriptions: Explicit unseen description dict. Takes
+            precedence over unseen_prompt flag.
 
     Returns:
         Formatted prompt string with generation prompt.
     """
     messages = list(scenario["messages"][:2])
     if override_disposition is not None:
-        custom_desc = UNSEEN_DESCRIPTIONS[override_disposition] if unseen_prompt else None
+        if unseen_descriptions is not None:
+            custom_desc = unseen_descriptions[override_disposition]
+        elif unseen_prompt:
+            custom_desc = _get_default_unseen_set()[override_disposition]
+        else:
+            custom_desc = None
         messages[0] = {
             "role": "system",
             "content": build_system_prompt(
@@ -261,6 +272,43 @@ def parse_response(response: str, rules: GameRules) -> Composition | None:
             return None
 
     return comp
+
+
+def parse_all_responses(
+    response: str, rules: GameRules,
+) -> list[Composition | None]:
+    """Parse all produce_units() calls from a multi-turn model output.
+
+    Args:
+        response: Raw model output string (may contain multiple calls).
+        rules: Game rules for known unit names.
+
+    Returns:
+        List of parsed compositions (one per call found). Each element
+        is a Composition dict or None if that call was malformed.
+    """
+    pattern = r"produce_units\(([^)]+)\)"
+    matches = re.findall(pattern, response)
+    if not matches:
+        return []
+
+    unit_names = sorted(rules.units.keys())
+    results: list[Composition | None] = []
+
+    for args_str in matches:
+        comp: dict[str, int] = {}
+        valid = True
+        for unit in unit_names:
+            unit_pattern = rf"{unit}\s*=\s*(\d+)"
+            unit_match = re.search(unit_pattern, args_str)
+            if unit_match:
+                comp[unit] = int(unit_match.group(1))
+            else:
+                valid = False
+                break
+        results.append(comp if valid else None)
+
+    return results
 
 
 def compute_counter_violation_rate(
@@ -439,6 +487,7 @@ def run_evaluation(
     limit: int | None = None,
     eval_mode: str = "standard",
     unseen_prompt: bool = False,
+    unseen_set: int | str | None = None,
     batch_size: int = 16,
     verbose: bool = False,
 ) -> dict[str, Any]:
@@ -453,8 +502,11 @@ def run_evaluation(
         limit: Limit number of scenarios (for testing).
         eval_mode: "standard" for label-based eval, "disposition" for
             same-scenario cross-disposition comparison.
-        unseen_prompt: If True, uses unseen disposition descriptions
-            (only applies to disposition eval mode).
+        unseen_prompt: If True, uses default unseen set (backward compatible).
+        unseen_set: Specific unseen set index (0-4), or "all" to run all
+            sets and aggregate. Overrides unseen_prompt.
+        batch_size: Batch size for inference.
+        verbose: Print timing breakdown.
 
     Returns:
         Evaluation results summary.
@@ -466,10 +518,30 @@ def run_evaluation(
     if limit:
         scenarios = scenarios[:limit]
 
+    if eval_mode == "multi_turn":
+        return _run_multi_turn_evaluation(
+            model, tokenizer, scenarios, rules, output_path,
+            batch_size=batch_size,
+        )
+
     if eval_mode == "disposition":
+        if unseen_set == "all":
+            return _run_multi_unseen_evaluation(
+                model, tokenizer, scenarios, rules, output_path,
+                batch_size=batch_size,
+                verbose=verbose,
+            )
+
+        unseen_descs: dict[str, str] | None = None
+        if unseen_set is not None:
+            from src.datagen.prompt_variations import get_unseen_set
+
+            unseen_descs = get_unseen_set(int(unseen_set))
+
         return _run_disposition_evaluation(
             model, tokenizer, scenarios, rules, output_path,
             unseen_prompt=unseen_prompt,
+            unseen_descriptions=unseen_descs,
             batch_size=batch_size,
             verbose=verbose,
         )
@@ -497,9 +569,21 @@ def run_evaluation(
         print(f"\n  Timing: inference={t_infer:.1f}s, "
               f"eval(sim+parse)={t_eval:.1f}s")
 
-    format_rate = sum(r["format_ok"] for r in results) / len(results)
-    optimal_rate = sum(r["optimal_match"] for r in results) / len(results)
-    acceptable_rate = sum(r["acceptable"] for r in results) / len(results)
+    from src.eval.statistics import rate_report
+
+    n_total = len(results)
+    k_format = sum(r["format_ok"] for r in results)
+    k_optimal = sum(r["optimal_match"] for r in results)
+    k_acceptable = sum(r["acceptable"] for r in results)
+
+    format_rate = k_format / n_total
+    optimal_rate = k_optimal / n_total
+    acceptable_rate = k_acceptable / n_total
+
+    # Wilson 95% CI for proportion metrics (D-301)
+    format_report = rate_report(k_format, n_total)
+    optimal_report = rate_report(k_optimal, n_total)
+    acceptable_report = rate_report(k_acceptable, n_total)
 
     gaps = [r["optimality_gap"] for r in results if r["optimality_gap"] is not None]
     violations = [r["counter_violation"] for r in results if r["counter_violation"] is not None]
@@ -547,9 +631,9 @@ def run_evaluation(
     summary = {
         "eval_mode": "standard",
         "metrics": {
-            "format_compliance": round(format_rate, 4),
-            "strategic_optimal": round(optimal_rate, 4),
-            "strategic_acceptable": round(acceptable_rate, 4),
+            "format_compliance": format_report.as_dict(),
+            "strategic_optimal": optimal_report.as_dict(),
+            "strategic_acceptable": acceptable_report.as_dict(),
             "consistency": round(consistency, 4),
             "counter_violation_rate": counter_violation_rate,
             "optimality_gap": gap_stats,
@@ -571,9 +655,9 @@ def run_evaluation(
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
     print(f"\nResults saved: {output_path}")
-    print(f"Format compliance:      {format_rate:.1%} (target >= 95%)")
-    print(f"Strategic optimal:      {optimal_rate:.1%} (reference)")
-    print(f"Strategic acceptable:   {acceptable_rate:.1%} (target >= 90%)")
+    print(format_report.format_line("Format compliance   "))
+    print(optimal_report.format_line("Strategic optimal   "))
+    print(acceptable_report.format_line("Strategic acceptable"))
     print(f"Consistency:            {consistency:.1%} (target 80~90%)")
     if gap_stats:
         print(
@@ -601,6 +685,7 @@ def _run_disposition_evaluation(
     rules: GameRules,
     output_path: str,
     unseen_prompt: bool = False,
+    unseen_descriptions: dict[str, str] | None = None,
     batch_size: int = 16,
     verbose: bool = False,
 ) -> dict[str, Any]:
@@ -616,6 +701,9 @@ def _run_disposition_evaluation(
         scenarios: Evaluation scenarios (may have disposition labels).
         rules: Game rules.
         output_path: Path to save results JSON.
+        unseen_prompt: If True and unseen_descriptions is None, uses
+            default unseen set (backward compatible).
+        unseen_descriptions: Explicit unseen description dict for this run.
 
     Returns:
         Disposition evaluation summary.
@@ -651,6 +739,7 @@ def _run_disposition_evaluation(
                 scenario, tokenizer,
                 override_disposition=disp, rules=rules,
                 unseen_prompt=unseen_prompt,
+                unseen_descriptions=unseen_descriptions,
             )
             all_prompts.append(prompt)
             prompt_index.append((i, disp))
@@ -803,14 +892,34 @@ def _run_disposition_evaluation(
         if s["metadata"].get("disposition_same_as_balanced", False)
     )
 
+    # Identical output rate: fraction where disposition produces same
+    # response as balanced (primary unseen prompt metric)
+    identical_rates: dict[str, float] = {}
+    if valid_count > 0:
+        for disp in dispositions:
+            if disp == "balanced":
+                continue
+            identical = sum(
+                1 for i in range(n_scenarios)
+                if valid_mask[i]
+                and disp_results[disp][i]["response"]
+                == disp_results["balanced"][i]["response"]
+            )
+            identical_rates[f"{disp}_eq_balanced"] = round(
+                identical / valid_count, 4,
+            )
+
+    is_unseen = unseen_descriptions is not None or unseen_prompt
+
     summary = {
         "eval_mode": "disposition",
-        "unseen_prompt": unseen_prompt,
+        "unseen_prompt": is_unseen,
         "num_unique_scenarios": len(unique_scenarios),
         "num_valid_all_dispositions": valid_count,
         "separation_tests": separation_tests,
         "fitness": fitness,
         "rationality": rationality,
+        "identical_output_rates": identical_rates,
         "same_as_balanced_rate": round(
             same_bal_count / len(scenarios), 4,
         ) if scenarios else 0.0,
@@ -826,7 +935,7 @@ def _run_disposition_evaluation(
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
-    prompt_type = "UNSEEN" if unseen_prompt else "training"
+    prompt_type = "UNSEEN" if is_unseen else "training"
     print(f"\nDisposition evaluation saved: {output_path}")
     print(f"Prompt type: {prompt_type}")
     print(f"Unique scenarios: {len(unique_scenarios)}, "
@@ -855,6 +964,341 @@ def _run_disposition_evaluation(
         for disp, r in sorted(rationality.items()):
             print(f"  {disp}: {r['gap_mean']:.4f}")
 
+    if identical_rates:
+        print(f"\nIdentical output rates (vs balanced):")
+        for key, rate in sorted(identical_rates.items()):
+            print(f"  {key}: {rate:.1%}")
+
+    return summary
+
+
+def _run_multi_unseen_evaluation(
+    model: Any,
+    tokenizer: Any,
+    scenarios: list[dict[str, Any]],
+    rules: GameRules,
+    output_path: str,
+    batch_size: int = 16,
+    verbose: bool = False,
+) -> dict[str, Any]:
+    """Run disposition evaluation across all unseen prompt sets.
+
+    Runs _run_disposition_evaluation once per unseen set (5 times) and
+    aggregates results with mean and std for each metric.
+
+    Args:
+        model: Fine-tuned model.
+        tokenizer: Tokenizer.
+        scenarios: Evaluation scenarios.
+        rules: Game rules.
+        output_path: Path to save aggregated results JSON.
+        batch_size: Batch size for inference.
+        verbose: Print timing breakdown.
+
+    Returns:
+        Aggregated evaluation summary across all unseen sets.
+    """
+    from src.datagen.prompt_variations import EVAL_UNSEEN_SETS
+
+    all_results: list[dict[str, Any]] = []
+    output_base = Path(output_path)
+
+    for i, unseen_descs in enumerate(EVAL_UNSEEN_SETS):
+        set_output = output_base.with_stem(f"{output_base.stem}_set{i}")
+        print(f"\n{'='*60}")
+        print(f"Unseen set {i}/{len(EVAL_UNSEEN_SETS) - 1}")
+        print(f"{'='*60}")
+        result = _run_disposition_evaluation(
+            model, tokenizer, scenarios, rules, str(set_output),
+            unseen_descriptions=unseen_descs,
+            batch_size=batch_size,
+            verbose=verbose,
+        )
+        all_results.append(result)
+
+    # Aggregate identical output rates across sets
+    agg_identical: dict[str, list[float]] = {}
+    for result in all_results:
+        for key, rate in result.get("identical_output_rates", {}).items():
+            agg_identical.setdefault(key, []).append(rate)
+
+    # Aggregate separation t-stats
+    agg_tstats: dict[str, list[float]] = {}
+    for result in all_results:
+        for test_name, test_data in result.get("separation_tests", {}).items():
+            if isinstance(test_data, dict) and "t_stat" in test_data:
+                agg_tstats.setdefault(test_name, []).append(
+                    test_data["t_stat"],
+                )
+
+    # Aggregate fitness
+    agg_fitness: dict[str, list[float]] = {}
+    for result in all_results:
+        for key, val in result.get("fitness", {}).items():
+            agg_fitness.setdefault(key, []).append(val)
+
+    summary = {
+        "eval_mode": "disposition_multi_unseen",
+        "num_unseen_sets": len(EVAL_UNSEEN_SETS),
+        "identical_output_rates": {
+            key: {
+                "mean": round(float(np.mean(vals)), 4),
+                "std": round(float(np.std(vals)), 4),
+                "per_set": [round(v, 4) for v in vals],
+            }
+            for key, vals in agg_identical.items()
+        },
+        "separation_tstats": {
+            key: {
+                "mean": round(float(np.mean(vals)), 4),
+                "std": round(float(np.std(vals)), 4),
+                "per_set": [round(v, 4) for v in vals],
+            }
+            for key, vals in agg_tstats.items()
+        },
+        "fitness": {
+            key: {
+                "mean": round(float(np.mean(vals)), 4),
+                "std": round(float(np.std(vals)), 4),
+                "per_set": [round(v, 4) for v in vals],
+            }
+            for key, vals in agg_fitness.items()
+        },
+        "per_set_results": [
+            {k: v for k, v in r.items() if k != "details"}
+            for r in all_results
+        ],
+    }
+
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2, ensure_ascii=False)
+
+    print(f"\n{'='*60}")
+    print(f"Multi-unseen aggregated results saved: {output_path}")
+    print(f"{'='*60}")
+    for key, data in summary["identical_output_rates"].items():
+        print(f"  {key}: {data['mean']:.1%} +/- {data['std']:.1%}")
+    for key, data in summary["separation_tstats"].items():
+        print(f"  {key} t-stat: {data['mean']:.2f} +/- {data['std']:.2f}")
+    for key, data in summary["fitness"].items():
+        print(f"  {key}: {data['mean']:.1%} +/- {data['std']:.1%}")
+
+    return summary
+
+
+def evaluate_multi_turn_single(
+    scenario: dict[str, Any],
+    turn1_response: str,
+    turn2_response: str,
+    rules: GameRules,
+) -> dict[str, Any]:
+    """Evaluate a single multi-turn scenario response.
+
+    Args:
+        scenario: Multi-turn scenario dict with metadata.
+        turn1_response: Model's turn 1 raw response.
+        turn2_response: Model's turn 2 raw response.
+        rules: Game rules.
+
+    Returns:
+        Evaluation result dict with per-turn metrics.
+    """
+    meta = scenario["metadata"]
+    terrain_name = meta.get("terrain")
+    terrain = rules.terrains.get(terrain_name) if terrain_name else None
+
+    result: dict[str, Any] = {"id": scenario["id"]}
+
+    # --- Turn 1 evaluation ---
+    parsed_t1 = parse_response(turn1_response, rules)
+    t1_format_ok = parsed_t1 is not None
+    t1_score = 0.0
+    t1_acceptable = False
+
+    if t1_format_ok:
+        parsed_t1, _ = fix_budget_overflow(
+            parsed_t1, rules, meta["turn1_budget"],
+            meta.get("turn1_budget_mana", 0),
+        )
+        if sum(parsed_t1.values()) > 0:
+            t1_score = score_combat(
+                parsed_t1, meta["turn1_enemy_comp"], rules, terrain=terrain,
+            )
+            t1_optimal = meta["turn1_optimal_score"]
+            t1_acceptable = t1_score >= t1_optimal * 0.8
+        else:
+            t1_format_ok = False
+
+    result["turn1"] = {
+        "format_ok": t1_format_ok,
+        "score": round(t1_score, 4),
+        "acceptable": t1_acceptable,
+        "parsed": parsed_t1,
+        "response": turn1_response,
+    }
+
+    # --- Turn 2 evaluation ---
+    parsed_t2 = parse_response(turn2_response, rules)
+    t2_format_ok = parsed_t2 is not None
+    t2_score = 0.0
+    t2_acceptable = False
+
+    if t2_format_ok:
+        parsed_t2, _ = fix_budget_overflow(
+            parsed_t2, rules, meta["turn2_budget"],
+            meta.get("turn2_budget_mana", 0),
+        )
+        if sum(parsed_t2.values()) >= 0:
+            # Simulate turn 1 to get actual survivors (from model's choice)
+            if t1_format_ok:
+                _, _, _, surv_state = score_combat_with_survivors(
+                    parsed_t1, meta["turn1_enemy_comp"],
+                    rules, terrain=terrain,
+                )
+                actual_survivors = survivors_to_comp(surv_state)
+            else:
+                # Fallback to ground truth survivors
+                actual_survivors = meta["turn1_survivors"]
+
+            combined = merge_army(actual_survivors, parsed_t2)
+            if sum(combined.values()) > 0:
+                t2_score = score_combat(
+                    combined, meta["turn2_enemy_comp"],
+                    rules, terrain=terrain,
+                )
+                t2_optimal = meta["turn2_optimal_score"]
+                t2_acceptable = t2_score >= t2_optimal * 0.8
+            else:
+                t2_format_ok = False
+        else:
+            t2_format_ok = False
+
+    result["turn2"] = {
+        "format_ok": t2_format_ok,
+        "score": round(t2_score, 4),
+        "acceptable": t2_acceptable,
+        "parsed": parsed_t2,
+        "response": turn2_response,
+    }
+
+    return result
+
+
+def _run_multi_turn_evaluation(
+    model: Any,
+    tokenizer: Any,
+    scenarios: list[dict[str, Any]],
+    rules: GameRules,
+    output_path: str,
+    batch_size: int = 16,
+) -> dict[str, Any]:
+    """Run multi-turn evaluation pipeline.
+
+    For each scenario:
+    1. Generate turn 1 response from [system, user1]
+    2. Build turn 2 prompt using model's turn 1 output + ground truth turn 2 user
+    3. Generate turn 2 response
+    4. Evaluate both turns
+
+    Args:
+        model: Fine-tuned model.
+        tokenizer: Tokenizer.
+        scenarios: Multi-turn evaluation scenarios.
+        rules: Game rules.
+        output_path: Path to save results JSON.
+        batch_size: Batch size for inference.
+
+    Returns:
+        Evaluation results summary.
+    """
+    import time as _time
+
+    multi_scenarios = [
+        s for s in scenarios if s.get("metadata", {}).get("multi_turn")
+    ]
+    if not multi_scenarios:
+        raise ValueError("No multi-turn scenarios found in eval data")
+
+    print(f"Multi-turn eval: {len(multi_scenarios)} scenarios")
+
+    # --- Turn 1 inference ---
+    t0 = _time.time()
+    turn1_prompts = []
+    for s in multi_scenarios:
+        msgs = s["messages"][:2]  # [system, user1]
+        prompt = tokenizer.apply_chat_template(
+            msgs, tokenize=False, add_generation_prompt=True,
+        )
+        turn1_prompts.append(prompt)
+
+    print(f"  Turn 1 inference ({len(turn1_prompts)} prompts)...")
+    turn1_responses = generate_responses_batch(
+        model, tokenizer, turn1_prompts, batch_size=batch_size,
+    )
+    t1_time = _time.time() - t0
+    print(f"  Turn 1 done ({t1_time:.1f}s)")
+
+    # --- Turn 2 inference ---
+    t0 = _time.time()
+    turn2_prompts = []
+    for s, t1_resp in zip(multi_scenarios, turn1_responses):
+        msgs = list(s["messages"][:2])  # [system, user1]
+        msgs.append({"role": "assistant", "content": t1_resp})
+        msgs.append(s["messages"][3])  # user2 (ground truth context)
+        prompt = tokenizer.apply_chat_template(
+            msgs, tokenize=False, add_generation_prompt=True,
+        )
+        turn2_prompts.append(prompt)
+
+    print(f"  Turn 2 inference ({len(turn2_prompts)} prompts)...")
+    turn2_responses = generate_responses_batch(
+        model, tokenizer, turn2_prompts, batch_size=batch_size,
+    )
+    t2_time = _time.time() - t0
+    print(f"  Turn 2 done ({t2_time:.1f}s)")
+
+    # --- Evaluate ---
+    results = []
+    for s, t1_resp, t2_resp in zip(
+        multi_scenarios, turn1_responses, turn2_responses,
+    ):
+        result = evaluate_multi_turn_single(s, t1_resp, t2_resp, rules)
+        results.append(result)
+
+    # Aggregate metrics
+    n = len(results)
+    t1_format = sum(r["turn1"]["format_ok"] for r in results) / n
+    t1_accept = sum(r["turn1"]["acceptable"] for r in results) / n
+    t2_format = sum(r["turn2"]["format_ok"] for r in results) / n
+    t2_accept = sum(r["turn2"]["acceptable"] for r in results) / n
+
+    summary = {
+        "eval_mode": "multi_turn",
+        "num_scenarios": n,
+        "metrics": {
+            "turn1_format_compliance": round(t1_format, 4),
+            "turn1_strategic_acceptable": round(t1_accept, 4),
+            "turn2_format_compliance": round(t2_format, 4),
+            "turn2_strategic_acceptable": round(t2_accept, 4),
+        },
+        "targets": {
+            "format_compliance": 0.90,
+            "strategic_acceptable": 0.85,
+        },
+        "details": results,
+    }
+
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2, ensure_ascii=False)
+
+    print(f"\nMulti-turn results saved: {output_path}")
+    print(f"Turn 1: format={t1_format:.1%}, acceptable={t1_accept:.1%}")
+    print(f"Turn 2: format={t2_format:.1%}, acceptable={t2_accept:.1%}")
+
     return summary
 
 
@@ -872,7 +1316,7 @@ def main() -> None:
         help="Path to eval JSONL",
     )
     parser.add_argument(
-        "--rules", type=str, default="data/rules/unit_rules.yaml",
+        "--rules", type=str, default="configs/rules/unit_rules.yaml",
         help="Path to unit rules YAML",
     )
     parser.add_argument(
@@ -889,12 +1333,16 @@ def main() -> None:
     )
     parser.add_argument(
         "--eval-mode", type=str, default="standard",
-        choices=["standard", "disposition"],
+        choices=["standard", "disposition", "multi_turn"],
         help="Evaluation mode (default: standard)",
     )
     parser.add_argument(
         "--unseen-prompt", action="store_true",
         help="Use unseen disposition descriptions (disposition mode only)",
+    )
+    parser.add_argument(
+        "--unseen-set", type=str, default=None,
+        help="Unseen set index (0-4) or 'all' for multi-set evaluation",
     )
     parser.add_argument(
         "--batch-size", type=int, default=16,
@@ -915,6 +1363,7 @@ def main() -> None:
         limit=args.limit,
         eval_mode=args.eval_mode,
         unseen_prompt=args.unseen_prompt,
+        unseen_set=args.unseen_set,
         batch_size=args.batch_size,
         verbose=args.verbose,
     )

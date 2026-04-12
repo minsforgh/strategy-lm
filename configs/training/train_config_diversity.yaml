@@ -1,5 +1,5 @@
 model:
-  name: "unsloth/gemma-3-1b-it-bnb-4bit"
+  name: "google/functiongemma-270m-it"
   max_seq_length: 512
   load_in_4bit: true
 
@@ -11,21 +11,20 @@ lora:
 
 training:
   epochs: 4
-  batch_size: 8
-  gradient_accumulation_steps: 4
-  learning_rate: 1.0e-4
+  batch_size: 16
+  gradient_accumulation_steps: 2
+  learning_rate: 2.0e-4
   warmup_ratio: 0.1
   weight_decay: 0.01
-  eval_strategy: "epoch"
+  eval_strategy: "steps"
+  eval_steps: 100
   seed: 42
   dataloader_num_workers: 4
   dataloader_pin_memory: true
-  gradient_checkpointing: true
-  early_stopping_patience: 3
 
 data:
-  train_path: "data/generated/train.jsonl"
-  eval_path: "data/generated/eval.jsonl"
+  train_path: "data/generated_diverse/train.jsonl"
+  eval_path: "data/generated_diverse/eval.jsonl"
 
 output:
   dir: "models/"

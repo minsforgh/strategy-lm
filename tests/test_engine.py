@@ -18,7 +18,7 @@ from src.datagen.rules import load_rules
 
 
 PHASE1_RULES_PATH = "tests/fixtures/unit_rules_phase1.yaml"
-PHASE2_RULES_PATH = "data/rules/unit_rules.yaml"
+PHASE2_RULES_PATH = "configs/rules/unit_rules.yaml"
 
 
 def _p1_comp(**kwargs: int) -> dict[str, int]:

@@ -675,7 +675,7 @@ exp_012(10ep)의 training prompt 성능이 270M과 거의 동등한 수준으로
 
 ```bash
 conda run -n unsloth_env python -m src.datagen.generator \
-  --rules data/rules/unit_rules.yaml --seed 42 \
+  --rules configs/rules/unit_rules.yaml --seed 42 \
   --train-size 12000 --eval-size 3000
 ```
 
@@ -683,7 +683,7 @@ conda run -n unsloth_env python -m src.datagen.generator \
 
 ```bash
 conda run -n unsloth_env python -m src.training.train \
-  --config configs/train_config.yaml
+  --config configs/training/train_config.yaml
 ```
 
 ### 1B 학습
@@ -691,11 +691,11 @@ conda run -n unsloth_env python -m src.training.train \
 ```bash
 # exp_011 (4 epoch)
 conda run -n unsloth_env python -m src.training.train \
-  --config configs/train_config_1b_full.yaml
+  --config configs/training/train_config_1b_full.yaml
 
 # exp_012 (10 epoch)
 conda run -n unsloth_env python -m src.training.train \
-  --config configs/train_config_1b_full_v2.yaml
+  --config configs/training/train_config_1b_full_v2.yaml
 ```
 
 ### 평가
@@ -705,7 +705,7 @@ conda run -n unsloth_env python -m src.training.train \
 conda run -n unsloth_env python -m src.eval.evaluate \
   --model models/exp_0XX/adapter \
   --eval-data data/generated/eval.jsonl \
-  --rules data/rules/unit_rules.yaml \
+  --rules configs/rules/unit_rules.yaml \
   --output models/exp_0XX/results/standard_eval.json \
   --eval-mode standard --consistency-runs 5
 
@@ -713,7 +713,7 @@ conda run -n unsloth_env python -m src.eval.evaluate \
 conda run -n unsloth_env python -m src.eval.evaluate \
   --model models/exp_0XX/adapter \
   --eval-data data/generated/eval.jsonl \
-  --rules data/rules/unit_rules.yaml \
+  --rules configs/rules/unit_rules.yaml \
   --output models/exp_0XX/results/disposition_eval.json \
   --eval-mode disposition
 
@@ -721,7 +721,7 @@ conda run -n unsloth_env python -m src.eval.evaluate \
 conda run -n unsloth_env python -m src.eval.evaluate \
   --model models/exp_0XX/adapter \
   --eval-data data/generated/eval.jsonl \
-  --rules data/rules/unit_rules.yaml \
+  --rules configs/rules/unit_rules.yaml \
   --output models/exp_0XX/results/unseen_disposition_eval.json \
   --eval-mode disposition --unseen-prompt
 ```
@@ -732,7 +732,7 @@ conda run -n unsloth_env python -m src.eval.evaluate \
 conda run -n unsloth_env python -m src.eval.mlp_baseline \
   --train data/generated/train.jsonl \
   --eval data/generated/eval.jsonl \
-  --rules data/rules/unit_rules.yaml \
+  --rules configs/rules/unit_rules.yaml \
   --seed 42 --output results/mlp_baseline/
 ```
 

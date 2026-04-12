@@ -340,14 +340,14 @@ def fix_budget_overflow(
     return fixed, True
 
 
-def score_combat_detailed(
+def _run_combat(
     player_comp: Composition,
     enemy_comp: Composition,
     rules: GameRules,
     terrain: TerrainSpec | None = None,
     atk_table: dict[tuple[str, str], float] | None = None,
-) -> tuple[float, int, float]:
-    """Run turn-based combat simulation and return detailed results.
+) -> tuple[float, int, float, SideState, SideState]:
+    """Run turn-based combat and return full post-battle state.
 
     Both sides attack simultaneously each round. Dead units are removed
     after each round. Combat ends when one or both sides are eliminated.
@@ -360,15 +360,17 @@ def score_combat_detailed(
         atk_table: Precomputed ATK table. If None, computed internally.
 
     Returns:
-        Tuple of (score, rounds, hp_remaining).
+        Tuple of (score, rounds, hp_remaining, player_state, enemy_state).
         score: in [0, 2]. >1 means player wins.
         rounds: number of combat rounds executed.
         hp_remaining: player's total surviving HP.
+        player_state: surviving player SideState (unit_type -> [hp_values]).
+        enemy_state: surviving enemy SideState.
     """
     total_player = sum(c for c in player_comp.values() if c > 0)
     total_enemy = sum(c for c in enemy_comp.values() if c > 0)
     if total_player == 0 or total_enemy == 0:
-        return 0.0, 0, 0.0
+        return 0.0, 0, 0.0, {}, {}
 
     player_state = _build_side_state(player_comp, rules)
     enemy_state = _build_side_state(enemy_comp, rules)
@@ -419,7 +421,102 @@ def score_combat_detailed(
         ratio = surviving_player_hp / (surviving_player_hp + surviving_enemy_hp)
         score = ratio * 2.0
 
-    return score, rounds_used, surviving_player_hp
+    return score, rounds_used, surviving_player_hp, player_state, enemy_state
+
+
+def score_combat_detailed(
+    player_comp: Composition,
+    enemy_comp: Composition,
+    rules: GameRules,
+    terrain: TerrainSpec | None = None,
+    atk_table: dict[tuple[str, str], float] | None = None,
+) -> tuple[float, int, float]:
+    """Run turn-based combat simulation and return detailed results.
+
+    Both sides attack simultaneously each round. Dead units are removed
+    after each round. Combat ends when one or both sides are eliminated.
+
+    Args:
+        player_comp: Player unit composition (name -> count).
+        enemy_comp: Enemy unit composition (name -> count).
+        rules: Game rules containing unit specs, counters, terrain, synergies.
+        terrain: Terrain for this battle, or None.
+        atk_table: Precomputed ATK table. If None, computed internally.
+
+    Returns:
+        Tuple of (score, rounds, hp_remaining).
+        score: in [0, 2]. >1 means player wins.
+        rounds: number of combat rounds executed.
+        hp_remaining: player's total surviving HP.
+    """
+    score, rounds_used, hp_remaining, _, _ = _run_combat(
+        player_comp, enemy_comp, rules, terrain, atk_table,
+    )
+    return score, rounds_used, hp_remaining
+
+
+def score_combat_with_survivors(
+    player_comp: Composition,
+    enemy_comp: Composition,
+    rules: GameRules,
+    terrain: TerrainSpec | None = None,
+    atk_table: dict[tuple[str, str], float] | None = None,
+) -> tuple[float, int, float, SideState]:
+    """Run combat and return player's surviving state.
+
+    Args:
+        player_comp: Player unit composition (name -> count).
+        enemy_comp: Enemy unit composition (name -> count).
+        rules: Game rules containing unit specs, counters, terrain, synergies.
+        terrain: Terrain for this battle, or None.
+        atk_table: Precomputed ATK table. If None, computed internally.
+
+    Returns:
+        Tuple of (score, rounds, hp_remaining, player_survivor_state).
+        player_survivor_state: {unit_type: [hp_values]} for surviving units.
+    """
+    score, rounds_used, hp_remaining, player_state, _ = _run_combat(
+        player_comp, enemy_comp, rules, terrain, atk_table,
+    )
+    return score, rounds_used, hp_remaining, player_state
+
+
+def survivors_to_comp(state: SideState) -> Composition:
+    """Convert a SideState to a Composition by counting alive units.
+
+    Args:
+        state: Side state after combat ({unit_type: [hp_values]}).
+
+    Returns:
+        Composition dict ({unit_type: count}).
+    """
+    return {
+        unit_type: len(hp_list)
+        for unit_type, hp_list in state.items()
+        if hp_list
+    }
+
+
+def merge_army(
+    survivors: Composition,
+    reinforcements: Composition,
+) -> Composition:
+    """Combine surviving units with newly produced reinforcements.
+
+    Args:
+        survivors: Units surviving from previous turn.
+        reinforcements: Newly produced units.
+
+    Returns:
+        Combined composition.
+    """
+    merged: Composition = {}
+    all_units = set(survivors) | set(reinforcements)
+    for unit in all_units:
+        total = survivors.get(unit, 0) + reinforcements.get(unit, 0)
+        if total > 0:
+            merged[unit] = total
+    return merged
 
 
 def score_combat(

@@ -1,18 +1,20 @@
-# Models (too large for git)
-models/
+# Legacy artifacts (pre-canonical pipeline, preserved on disk, out of git)
+legacy/
+
+# Experiment artifacts — manifest.json committed, heavy files excluded
+experiments/*/data/
+experiments/*/model/
+experiments/*/logs/
+experiments/*/eval/*.details.json
+
+# Large binaries
 *.bin
 *.safetensors
 *.gguf
 
-# Data (regeneratable from scripts)
-data/generated/
-
-# Unsloth compiled cache
+# Cache
 unsloth_compiled_cache/
-
-# Training logs (console output)
-*.log
-results/
+.pytest_cache/
 
 # Python
 __pycache__/
@@ -33,3 +35,6 @@ CLAUDE.md
 
 # IDE
 .vscode/
+
+# Stray root-level logs (all logs should go under experiments/<id>/logs/)
+/*.log

@@ -35,13 +35,13 @@
 
 - **프롬프트 기반 성향 제어가 통계적으로 유의미하게 작동한다.** 3쌍 비교 모두 p < 0.0001 (Bonferroni 보정 후).
 - **단순 신경망(MLP) 대비 성향 분리도와 합리성 모두 우위.** LLM이 성향을 더 뚜렷하게 분리하면서도 전투력 손실이 2~4배 적다.
-- **270M → 1B 스케일업으로 unseen prompt 일반화 개선.** 동일 출력률 76% → 59%로 감소, 분리도 t-stat 3~4배 강화.
-- **학습 분포 내 허용 가능한 전략(acceptable) 비율 94%.** 모델이 다른 답을 내더라도 합리적 수준의 전투력을 유지한다.
+- **프롬프트 다양성이 unseen prompt 일반화의 핵심이다.** 학습 프롬프트를 3개 고정 → 30개 변형으로 바꾸는 것만으로, 같은 270M 모델에서 unseen 동일 출력률이 76% → 42%로 감소. 모델 크기가 아닌 데이터 다양성이 원인이었음.
+- **학습 분포 내 허용 가능한 전략(acceptable) 비율 93~94%.** 모델이 다른 답을 내더라도 합리적 수준의 전투력을 유지한다.
 
 ## 한계
 
 - 학습 데이터의 패턴 재조합이지 전략적 "사고"가 아니다. 규칙 엔진을 넘어서는 창발적 전략 발견은 거의 없음.
-- 학습에 사용하지 않은 프롬프트에 대한 일반화는 부분적이다 (1B 기준 64% 동일 출력). 모델 크기에 비례하여 개선되지만, 완전한 해결은 아님.
+- unseen prompt 동일 출력률 42%는 개선되었지만 완전하지 않다. 프롬프트 변형을 50~100개로 늘리면 추가 개선 가능성이 있으나 미검증.
 - 단일 턴 의사결정만 검증했다. 멀티턴, 불완전 정보 상황은 미검증.
 
 ## 데모
@@ -75,7 +75,8 @@ python demo/app.py --share                          # 외부 공유 링크 생�
 | Phase 1 | FunctionGemma 270M | 3유닛, 단일 자원 | 파이프라인 검증 완료 |
 | Phase 2 | FunctionGemma 270M | 7유닛, 2자원, 지형/시너지 | 포맷 95.4%, 허용 95.0% |
 | Phase 2.5 | FunctionGemma 270M | 성향 제어 + MLP 비교 | 성향 분리 성공, unseen 미달 |
-| 1B 스케일업 | Gemma 3 1B | 모델 크기 변경 (10 epoch) | 전 지표 동등↑, 일반화 개선 |
+| 1B 스케일업 | Gemma 3 1B | 모델 크기 변경 (10 epoch) | 전 지표 동등↑, 일반화 부분 개선 |
+| 프롬프트 다양성 | FunctionGemma 270M | 3개→30개 프롬프트 변형 | **unseen 76%→42%, 원인=데이터** |
 
 ## 기술 스택
 
@@ -99,7 +100,7 @@ conda activate unsloth_env
 
 ```bash
 python -m src.datagen.generator \
-  --rules data/rules/unit_rules.yaml \
+  --rules configs/rules/unit_rules.yaml \
   --seed 42 \
   --train-size 12000 \
   --eval-size 3000
@@ -109,7 +110,7 @@ python -m src.datagen.generator \
 
 ```bash
 python -m src.training.train \
-  --config configs/train_config_1b_full_v2.yaml
+  --config configs/training/train_config_1b_full_v2.yaml
 ```
 
 ### 평가
@@ -118,7 +119,7 @@ python -m src.training.train \
 python -m src.eval.evaluate \
   --model models/exp_012/adapter \
   --eval-data data/generated/eval.jsonl \
-  --rules data/rules/unit_rules.yaml \
+  --rules configs/rules/unit_rules.yaml \
   --output results.json \
   --eval-mode standard
 ```
@@ -130,19 +131,23 @@ src/
   datagen/     - 데이터 생성 (규칙 엔진 + 시나리오 생성기)
   training/    - 학습 파이프라인 (LoRA 파인튜닝)
   eval/        - 평가 (표준/성향/unseen prompt)
-configs/       - 학습 설정 파일
+configs/
+  rules/       - 게임 규칙 YAML (single source of truth)
+  training/    - 학습 설정 파일
+  data/        - 데이터 생성 설정
+  experiment/  - 실험 통합 설정
+experiments/   - canonical 실험 아티팩트 (manifest 기반)
+legacy/        - pre-canonical 아티팩트 (참조용, 재현 불가)
 scripts/       - 유틸리티 (모델 비교, 분석)
-data/rules/    - 게임 규칙 YAML
 demo/          - 인터랙티브 데모
 docs/          - 실험 보고서
 ```
 
 ## 향후 방향
 
-- 프롬프트 다양성 증강 (성향 설명 변형)으로 일반화 개선
-- 3B+ 모델 검증
+- 프롬프트 변형 50~100개로 확장하여 unseen 동일 출력률 추가 감소 검증
+- 멀티턴 의사결정, 불완전 정보 처리 (Phase 3)
 - ONNX 변환 + C++ 런타임으로 게임 엔진 통합
-- 멀티턴 의사결정, 불완전 정보 처리
 
 ## 상세 보고서
 

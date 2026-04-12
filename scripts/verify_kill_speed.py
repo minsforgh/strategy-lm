@@ -5,7 +5,7 @@ and creates a genuine aggressive(fast kill) vs defensive(high HP) tradeoff.
 
 Usage:
     conda activate unsloth_env
-    python scripts/verify_kill_speed.py --rules data/rules/unit_rules.yaml
+    python scripts/verify_kill_speed.py --rules configs/rules/unit_rules.yaml
 """
 
 from __future__ import annotations

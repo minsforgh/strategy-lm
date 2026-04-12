@@ -1,0 +1,19 @@
+# Smoke test for canonical pipeline. Tiny sizes, no training — only
+# verifies data stage + manifest mechanics end-to-end without blocking
+# on the known training stall (C3). Full experiments use a separate
+# config referencing a real training YAML.
+
+experiment_id: smoke_001
+rules_path: configs/rules/unit_rules.yaml
+
+data:
+  count: 20           # 20 unique scenarios, ~60 rows after 3 dispositions
+  seed: 42
+  difficulty: balanced
+  train_ratio: 0.75
+  multi_turn: false
+  prompt_diversity: false
+  num_workers: 1
+
+# Training and evaluation omitted deliberately — smoke run exercises
+# manifest + data stage only.

@@ -5,8 +5,8 @@
 set -e  # 에러 시 즉시 중단
 
 CONDA_ENV="unsloth_env"
-CONFIG="configs/train_config_1b_full_v2.yaml"
-RULES="data/rules/unit_rules.yaml"
+CONFIG="configs/training/train_config_1b_full_v2.yaml"
+RULES="configs/rules/unit_rules.yaml"
 EVAL_DATA="data/generated/eval.jsonl"
 BASELINE_DIR="models/exp_007"
 

@@ -1,0 +1,19 @@
+{
+  "experiment_id": "smoke_001",
+  "git_sha": "a437bfc32cdf-dirty",
+  "rules_hash": "0d771449511c67fdb3d35daf8fe656214049a527f255574a0a5f2c2a8e4dfcb9",
+  "rules_path": "rules.snapshot.yaml",
+  "schema_version": 1,
+  "created_at": "2026-04-12T14:39:50+00:00",
+  "data": {
+    "config_path": "configs/experiment/smoke.yaml",
+    "config_hash": "42f9bd308f5e285ad37a93229ea76d1d278bccbfa60a4524b5e40fad397729f6",
+    "seed": 42,
+    "output_path": "data",
+    "dataset_hash": "0a003fcb0fa1cbf6b063d9f152f8c4f944d1c72426b56dba74b8a650002cda63",
+    "n_samples": 60,
+    "created_at": "2026-04-12T14:41:43+00:00"
+  },
+  "training": null,
+  "evaluations": []
+}

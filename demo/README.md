@@ -32,7 +32,7 @@ python demo/app.py --share                          # Gradio 외부 공유 링�
 
 - `src/datagen/engine.py` — 전투 시뮬레이션 (`score_combat_detailed`, `enumerate_compositions`, `_build_side_state`)
 - `src/datagen/rules.py` — 게임 규칙 로딩 (`load_rules`)
-- `data/rules/unit_rules.yaml` — 유닛/상성/지형/시너지 정의
+- `configs/rules/unit_rules.yaml` — 유닛/상성/지형/시너지 정의
 - `models/exp_012/adapter/` — 학습된 LoRA 어댑터 (Gemma 3 1B, 10 epoch)
 
 ### 동작 흐름
@@ -97,7 +97,7 @@ python demo/app.py
 
 ```python
 import demo.app as m
-m.RULES = load_rules("data/rules/unit_rules.yaml")
+m.RULES = load_rules("configs/rules/unit_rules.yaml")
 ```
 
 ### 모델 출력이 이상함 (Gap 90%+, healer 1마리만 생산 등)

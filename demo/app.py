@@ -564,7 +564,7 @@ def main():
     )
     parser.add_argument(
         "--rules",
-        default="data/rules/unit_rules.yaml",
+        default="configs/rules/unit_rules.yaml",
         help="Path to game rules YAML",
     )
     parser.add_argument("--port", type=int, default=7860)

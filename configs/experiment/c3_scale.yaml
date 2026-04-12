@@ -1,0 +1,23 @@
+# Scaled-up C3 reproduction: enough steps for the post-eval slowdown
+# window (~100 steps) to manifest if it exists. Targets ~5-10 minute
+# wall time per condition.
+#
+# data: 1500 scenarios x 3 dispositions ~ 4500 rows
+# effective batch 32 -> ~140 steps/epoch -> 280 steps over 2 epochs
+
+experiment_id: c3_scale_fixed_001
+rules_path: configs/rules/unit_rules.yaml
+
+data:
+  count: 1500
+  seed: 42
+  difficulty: balanced
+  train_ratio: 0.83
+  multi_turn: true
+  prompt_diversity: false
+  num_workers: 12
+
+training:
+  config_path: configs/training/train_config_c3_repro.yaml
+  seed: 42
+  deterministic: false
