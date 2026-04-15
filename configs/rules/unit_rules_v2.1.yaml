@@ -1,0 +1,161 @@
+metadata:
+  version: "2.1.0"
+  phase: 2
+  description: "Phase 2.1: 7 units with unit-specific abilities + extended synergies + stronger terrain (Option D rule enrichment per SPEC-015)"
+
+resources:
+  gold:
+    budget_range: [15, 25]
+  mana:
+    budget_range: [5, 10]
+
+units:
+  warrior:
+    cost_gold: 3
+    cost_mana: 0
+    hp: 10
+    atk: 4
+    role: "melee"
+    abilities: {}
+
+  archer:
+    cost_gold: 2
+    cost_mana: 0
+    hp: 6
+    atk: 3
+    role: "ranged"
+    abilities:
+      volley_threshold: 3   # 3+ archer present -> 1 extra attack at round start
+
+  cavalry:
+    cost_gold: 4
+    cost_mana: 0
+    hp: 8
+    atk: 5
+    role: "charge"
+    abilities:
+      charge_round1: true   # First round ATK x2
+
+  mage:
+    cost_gold: 3
+    cost_mana: 3
+    hp: 5
+    atk: 5
+    role: "magic"
+    abilities:
+      armor_pierce_targets: ["golem"]
+      armor_pierce_multiplier: 1.2  # Reduced from 1.5 (was over-strong vs golem)
+
+  assassin:
+    cost_gold: 3
+    cost_mana: 2
+    hp: 5
+    atk: 6
+    role: "stealth"
+    abilities:
+      stealth_round1: true  # First round damage taken = 0
+
+  golem:
+    cost_gold: 5
+    cost_mana: 2
+    hp: 16
+    atk: 3
+    role: "tank"
+    abilities:
+      damage_reduction: 0.3  # Receives 30% less damage
+
+  healer:
+    cost_gold: 2
+    cost_mana: 3
+    hp: 4
+    atk: 1
+    role: "support"
+    abilities:
+      regen_per_round: 3    # Heals lowest HP% ally for 3 HP at round end (per healer)
+
+counters:
+  warrior: ["archer", "assassin"]
+  archer: ["cavalry", "mage"]
+  cavalry: ["warrior", "healer"]
+  mage: ["warrior", "golem"]
+  assassin: ["mage", "archer"]
+  golem: ["cavalry", "assassin"]
+  healer: []
+
+combat:
+  strong_multiplier: 1.5
+
+terrains:
+  plains:
+    description: "Open field, no bonuses"
+    bonuses: {}
+
+  forest:
+    description: "Dense trees favor ranged and stealth, hinders heavy/cavalry"
+    bonuses:
+      archer: 1.3
+      assassin: 1.2
+      cavalry: 0.8
+      golem: 0.9   # mild penalty (was no penalty in v2.0)
+
+  mountain:
+    description: "High ground favors heavy units, hinders cavalry"
+    bonuses:
+      warrior: 1.2
+      golem: 1.3
+      cavalry: 0.7
+      archer: 1.15  # mild boost (high ground for ranged)
+
+  river:
+    description: "Water empowers mages and healers, hinders cavalry, neutralizes assassin stealth"
+    bonuses:
+      mage: 1.3
+      healer: 1.2
+      cavalry: 0.8
+      assassin: 0.9   # stealth less effective in open water (handled in engine)
+
+synergies:
+  # Existing (v2.0)
+  - name: "cavalry_charge"
+    unit: "cavalry"
+    threshold: 2
+    atk_bonus_pct: 0.15
+    description: "2+ cavalry: +15% ATK to all cavalry"
+
+  - name: "arcane_resonance"
+    unit: "mage"
+    threshold: 2
+    atk_bonus_pct: 0.20
+    description: "2+ mages: +20% ATK to all mages"
+
+  - name: "shield_wall"
+    unit: "warrior"
+    threshold: 3
+    hp_bonus_pct: 0.20
+    description: "3+ warriors: +20% HP to all warriors"
+
+  # New (v2.1)
+  - name: "archer_formation"
+    unit: "archer"
+    threshold: 3
+    atk_bonus_pct: 0.10
+    description: "3+ archers: +10% ATK to all archers (separate from volley)"
+
+  - name: "golem_fortress"
+    unit: "golem"
+    threshold: 2
+    team_damage_reduction: 0.10
+    description: "2+ golems: -10% damage taken team-wide"
+
+  - name: "healer_chorus"
+    unit: "healer"
+    threshold: 2
+    regen_amp: 0.5
+    description: "2+ healers: regen effect +50% per healer"
+
+  - name: "mixed_arms"
+    unit: "*"
+    threshold: 1
+    requires_roles: ["melee", "ranged", "magic"]
+    team_atk_bonus_pct: 0.05
+    description: "1+ melee/ranged/magic each: +5% team ATK"

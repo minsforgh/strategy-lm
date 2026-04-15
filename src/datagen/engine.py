@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from itertools import product
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from src.datagen.rules import GameRules, SynergySpec, TerrainSpec
+    from src.datagen.rules import GameRules, SynergySpec, TerrainSpec, UnitSpec
 
 Composition = dict[str, int]
 SideState = dict[str, list[float]]
@@ -125,6 +125,9 @@ def _compute_atk_synergy_mults(
     """Compute ATK synergy multipliers based on current alive unit counts.
 
     Checked each round; deactivates when units fall below threshold.
+    Only per-unit-type ``atk_bonus_pct`` synergies. Team-wide synergies
+    (team_atk_bonus_pct) are computed separately via
+    ``_compute_team_modifiers``.
 
     Args:
         state: Current side state.
@@ -137,11 +140,60 @@ def _compute_atk_synergy_mults(
         return _EMPTY_MULTS
     mults: dict[str, float] = {}
     for syn in synergies:
-        if syn.atk_bonus_pct > 0.0:
-            alive_count = len(state.get(syn.unit, []))
-            if alive_count >= syn.threshold:
-                mults[syn.unit] = mults.get(syn.unit, 1.0) + syn.atk_bonus_pct
+        if syn.unit == "*" or syn.atk_bonus_pct <= 0.0:
+            continue
+        alive_count = len(state.get(syn.unit, []))
+        if alive_count >= syn.threshold:
+            mults[syn.unit] = mults.get(syn.unit, 1.0) + syn.atk_bonus_pct
     return mults
+
+
+def _compute_team_modifiers(
+    state: SideState,
+    synergies: list[SynergySpec],
+    units: dict[str, Any] | None = None,
+) -> tuple[float, float, float]:
+    """Compute team-wide modifiers from active synergies.
+
+    Returns (team_atk_mult, team_damage_reduction, regen_amp).
+
+    - team_atk_mult: multiplier applied on top of per-unit ATK
+    - team_damage_reduction: fraction of damage reduced (multiplicative)
+    - regen_amp: multiplier on per-healer regen (1 + sum of regen_amps)
+    """
+    if not synergies:
+        return 1.0, 0.0, 1.0
+    team_atk = 1.0
+    team_dr = 0.0
+    regen = 1.0
+    role_present: dict[str, int] = {}
+    if units is not None:
+        for utype, alive in state.items():
+            if not alive:
+                continue
+            role = getattr(units.get(utype), "role", None)
+            if role:
+                role_present[role] = role_present.get(role, 0) + len(alive)
+
+    for syn in synergies:
+        if syn.unit == "*":
+            if not syn.requires_roles:
+                continue
+            if all(role_present.get(r, 0) >= syn.threshold
+                   for r in syn.requires_roles):
+                team_atk += syn.team_atk_bonus_pct
+                team_dr += syn.team_damage_reduction
+                regen += syn.regen_amp
+            continue
+        alive_count = len(state.get(syn.unit, []))
+        if alive_count < syn.threshold:
+            continue
+        team_atk += syn.team_atk_bonus_pct
+        team_dr += syn.team_damage_reduction
+        regen += syn.regen_amp
+    # Clamp damage reduction to [0, 0.95] to avoid degenerate immortality.
+    team_dr = max(0.0, min(0.95, team_dr))
+    return team_atk, team_dr, regen
 
 
 def _resolve_attacks(
@@ -149,17 +201,29 @@ def _resolve_attacks(
     defenders: SideState,
     atk_table: dict[tuple[str, str], float],
     atk_syn_mults: dict[str, float],
+    attacker_units: dict[str, Any] | None = None,
+    round_number: int = 1,
+    team_atk_mult: float = 1.0,
 ) -> dict[str, float]:
     """Resolve one side's attacks using greedy focus-fire targeting.
 
     Each attacker type targets the defender type it deals the most
     effective damage to. Ties broken alphabetically.
 
+    v2.1 abilities applied (when ``attacker_units`` provided):
+      - charge_round1: ATK x2 in round 1
+      - armor_pierce_targets / armor_pierce_multiplier: extra multiplier
+        when the chosen target is in the attacker's pierce list
+
     Args:
         attackers: Attacking side state.
         defenders: Defending side state.
         atk_table: Precomputed (attacker, defender) -> effective ATK.
         atk_syn_mults: ATK synergy multipliers for attacking side.
+        attacker_units: Optional ``rules.units`` for ability lookups.
+            When ``None``, no per-unit abilities applied (v2.0 behavior).
+        round_number: 1-indexed current round (for round1-only abilities).
+        team_atk_mult: Multiplier from team-wide synergies (mixed_arms etc.).
 
     Returns:
         Damage map: defender_type -> total damage to receive.
@@ -171,6 +235,18 @@ def _resolve_attacks(
             continue
         num_attackers = len(a_units)
 
+        # Determine per-unit ability multipliers.
+        ability_mult = 1.0
+        pierce_targets: list[str] = []
+        pierce_mult = 1.0
+        if attacker_units is not None:
+            spec = attacker_units.get(a_type)
+            ab = getattr(spec, "abilities", {}) or {}
+            if round_number == 1 and ab.get("charge_round1"):
+                ability_mult *= 2.0
+            pierce_targets = list(ab.get("armor_pierce_targets", []) or [])
+            pierce_mult = float(ab.get("armor_pierce_multiplier", 1.0))
+
         best_target: str | None = None
         best_eff_atk = -1.0
 
@@ -178,6 +254,8 @@ def _resolve_attacks(
             if not defenders[d_type]:
                 continue
             eff = atk_table.get((a_type, d_type), 0.0)
+            if d_type in pierce_targets:
+                eff *= pierce_mult
             if eff > best_eff_atk or (
                 eff == best_eff_atk
                 and (best_target is None or d_type < best_target)
@@ -189,27 +267,51 @@ def _resolve_attacks(
             continue
 
         syn_mult = atk_syn_mults.get(a_type, 1.0)
-        total_dmg = num_attackers * best_eff_atk * syn_mult
+        total_dmg = (
+            num_attackers * best_eff_atk * syn_mult * ability_mult
+            * team_atk_mult
+        )
         damage_map[best_target] = damage_map.get(best_target, 0.0) + total_dmg
 
     return damage_map
 
 
-def _apply_damage(state: SideState, damage_map: dict[str, float]) -> None:
+def _apply_damage(
+    state: SideState,
+    damage_map: dict[str, float],
+    defender_units: dict[str, Any] | None = None,
+    round_number: int = 1,
+    team_dmg_reduction: float = 0.0,
+) -> None:
     """Apply damage to a side, killing individual units sequentially.
 
     Overkill damage on a single unit is wasted (does not carry over
     to the next unit of a different type).
 
+    v2.1 abilities applied (when ``defender_units`` provided):
+      - stealth_round1: damage taken is 0 in round 1
+      - damage_reduction: scales incoming damage (multiplicative with team)
+
     Args:
         state: Side state to apply damage to (modified in place).
         damage_map: Damage to apply per defender type.
+        defender_units: Optional ``rules.units`` for ability lookups.
+        round_number: 1-indexed current round.
+        team_dmg_reduction: Team-wide damage reduction fraction [0, 1).
     """
     for d_type, total_dmg in damage_map.items():
         units = state.get(d_type)
         if not units:
             continue
-        remaining_dmg = total_dmg
+        adjusted_dmg = total_dmg
+        if defender_units is not None:
+            spec = defender_units.get(d_type)
+            ab = getattr(spec, "abilities", {}) or {}
+            if round_number == 1 and ab.get("stealth_round1"):
+                continue  # immune in round 1
+            unit_dr = float(ab.get("damage_reduction", 0.0))
+            adjusted_dmg *= (1.0 - unit_dr) * (1.0 - team_dmg_reduction)
+        remaining_dmg = adjusted_dmg
         for i in range(len(units)):
             if remaining_dmg <= 0.0:
                 break
@@ -219,6 +321,103 @@ def _apply_damage(state: SideState, damage_map: dict[str, float]) -> None:
             else:
                 units[i] -= remaining_dmg
                 remaining_dmg = 0.0
+
+
+def _apply_regen(
+    state: SideState,
+    units: dict[str, Any],
+    initial_max_hp: dict[str, float],
+    regen_amp: float = 1.0,
+) -> None:
+    """End-of-round healing.
+
+    For each surviving healer (with regen_per_round ability), heal the
+    single ally unit with the lowest current HP%. ``regen_amp`` scales
+    the per-healer amount (e.g., 1.5 from healer_chorus synergy).
+    """
+    healer_count = 0
+    regen_amount = 0.0
+    for utype, ulist in state.items():
+        if not ulist:
+            continue
+        spec = units.get(utype)
+        ab = getattr(spec, "abilities", {}) or {}
+        per_unit = float(ab.get("regen_per_round", 0.0))
+        if per_unit > 0.0:
+            healer_count += len(ulist)
+            regen_amount += per_unit * len(ulist)
+    if healer_count == 0 or regen_amount == 0.0:
+        return
+    total_heal = regen_amount * regen_amp
+    # Find the (utype, idx) with the lowest current_hp / max_hp ratio.
+    target_utype: str | None = None
+    target_idx: int = -1
+    lowest_ratio = 2.0
+    for utype, ulist in state.items():
+        max_hp = initial_max_hp.get(utype, 1.0)
+        for i, hp in enumerate(ulist):
+            if hp <= 0.0 or hp >= max_hp:
+                continue
+            ratio = hp / max_hp
+            if ratio < lowest_ratio:
+                lowest_ratio = ratio
+                target_utype = utype
+                target_idx = i
+    if target_utype is None:
+        return
+    max_hp = initial_max_hp.get(target_utype, 0.0)
+    state[target_utype][target_idx] = min(
+        max_hp, state[target_utype][target_idx] + total_heal,
+    )
+
+
+def _apply_volley(
+    attackers: SideState,
+    defenders: SideState,
+    atk_table: dict[tuple[str, str], float],
+    atk_syn_mults: dict[str, float],
+    attacker_units: dict[str, Any],
+    defender_units: dict[str, Any],
+    round_number: int,
+    team_atk_mult: float,
+    team_dmg_reduction: float,
+) -> None:
+    """End-of-round extra attack for unit types with ``volley_threshold``.
+
+    For each attacker type whose alive count >= volley_threshold, those
+    units perform one extra attack pass after the normal round resolves
+    (so volley does not preempt enemy retaliation — important balance fix
+    after observing first-strike wipes in v2.1 sanity tests).
+
+    Synergy ATK multipliers (``atk_syn_mults``) are applied to volley
+    attacks too — e.g., archer_formation +10% benefits volley as well.
+    """
+    extra_dmg: dict[str, float] = {}
+    for a_type, a_units in attackers.items():
+        if not a_units:
+            continue
+        spec = attacker_units.get(a_type)
+        ab = getattr(spec, "abilities", {}) or {}
+        thr = ab.get("volley_threshold")
+        if thr is None or len(a_units) < int(thr):
+            continue
+        single_type_state: SideState = {a_type: a_units}
+        d = _resolve_attacks(
+            single_type_state, defenders, atk_table, atk_syn_mults,
+            attacker_units=attacker_units,
+            round_number=round_number,
+            team_atk_mult=team_atk_mult,
+        )
+        for k, v in d.items():
+            extra_dmg[k] = extra_dmg.get(k, 0.0) + v
+    if extra_dmg:
+        _apply_damage(
+            defenders, extra_dmg,
+            defender_units=defender_units,
+            round_number=round_number,
+            team_dmg_reduction=team_dmg_reduction,
+        )
+        _remove_dead(defenders)
 
 
 def _remove_dead(state: SideState) -> None:
@@ -382,6 +581,19 @@ def _run_combat(
         atk_table = _precompute_atk_table(rules, terrain)
 
     synergies = rules.synergies
+    units = rules.units
+
+    # Per-unit-type initial max HP (after HP synergies) — used by regen
+    # to know when an ally is "fully healed" so we don't overheal.
+    initial_max_hp: dict[str, float] = {}
+    for utype, alive in player_state.items():
+        if alive:
+            initial_max_hp[utype] = max(alive)
+    enemy_initial_max_hp: dict[str, float] = {}
+    for utype, alive in enemy_state.items():
+        if alive:
+            enemy_initial_max_hp[utype] = max(alive)
+
     rounds_used = 0
     for _ in range(_MAX_ROUNDS):
         if not player_state or not enemy_state:
@@ -392,18 +604,56 @@ def _run_combat(
         player_syn = _compute_atk_synergy_mults(player_state, synergies)
         enemy_syn = _compute_atk_synergy_mults(enemy_state, synergies)
 
+        # v2.1 team modifiers
+        p_team_atk, p_team_dr, p_regen_amp = _compute_team_modifiers(
+            player_state, synergies, units,
+        )
+        e_team_atk, e_team_dr, e_regen_amp = _compute_team_modifiers(
+            enemy_state, synergies, units,
+        )
+
+        # Normal simultaneous round
         player_dmg = _resolve_attacks(
             player_state, enemy_state, atk_table, player_syn,
+            attacker_units=units, round_number=rounds_used,
+            team_atk_mult=p_team_atk,
         )
         enemy_dmg = _resolve_attacks(
             enemy_state, player_state, atk_table, enemy_syn,
+            attacker_units=units, round_number=rounds_used,
+            team_atk_mult=e_team_atk,
         )
 
-        _apply_damage(enemy_state, player_dmg)
-        _apply_damage(player_state, enemy_dmg)
+        _apply_damage(
+            enemy_state, player_dmg,
+            defender_units=units, round_number=rounds_used,
+            team_dmg_reduction=e_team_dr,
+        )
+        _apply_damage(
+            player_state, enemy_dmg,
+            defender_units=units, round_number=rounds_used,
+            team_dmg_reduction=p_team_dr,
+        )
 
         _remove_dead(player_state)
         _remove_dead(enemy_state)
+
+        # v2.1 end-of-round volley (no first-strike preemption — both sides
+        # already exchanged normal attacks; volley adds sustained DPS).
+        if player_state and enemy_state:
+            _apply_volley(
+                player_state, enemy_state, atk_table, player_syn,
+                units, units, rounds_used, p_team_atk, e_team_dr,
+            )
+        if player_state and enemy_state:
+            _apply_volley(
+                enemy_state, player_state, atk_table, enemy_syn,
+                units, units, rounds_used, e_team_atk, p_team_dr,
+            )
+
+        # v2.1 end-of-round healer regen (after deaths so dead healers don't heal)
+        _apply_regen(player_state, units, initial_max_hp, p_regen_amp)
+        _apply_regen(enemy_state, units, enemy_initial_max_hp, e_regen_amp)
 
     surviving_player_hp = _total_hp(player_state)
     surviving_enemy_hp = _total_hp(enemy_state)

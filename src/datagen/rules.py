@@ -11,7 +11,20 @@ import yaml
 
 @dataclass(frozen=True)
 class UnitSpec:
-    """Specification for a single unit type."""
+    """Specification for a single unit type.
+
+    The optional ``abilities`` dict (Phase 2.1+) holds unit-specific
+    combat mechanics. Recognized keys (engine-side):
+        - ``volley_threshold``: int. If alive count >= threshold,
+          unit gets one extra attack at round start.
+        - ``charge_round1``: bool. ATK x2 in round 1.
+        - ``armor_pierce_targets``: list[str]. Extra multiplier vs these.
+        - ``armor_pierce_multiplier``: float. Extra multiplier value.
+        - ``stealth_round1``: bool. Damage taken in round 1 is 0.
+        - ``damage_reduction``: float in [0, 1]. Multiplies damage taken.
+        - ``regen_per_round``: int. HP healed per healer to lowest-HP% ally.
+    Empty dict means no abilities.
+    """
 
     name: str
     cost_gold: int
@@ -19,6 +32,7 @@ class UnitSpec:
     hp: int
     atk: int
     role: str
+    abilities: dict[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -32,13 +46,31 @@ class TerrainSpec:
 
 @dataclass(frozen=True)
 class SynergySpec:
-    """Specification for a synergy rule."""
+    """Specification for a synergy rule.
+
+    Phase 2.0 fields (per-unit-type effects):
+        - atk_bonus_pct: % ATK bonus to the named unit type.
+        - hp_bonus_pct: % HP bonus (applied at battle start).
+
+    Phase 2.1 fields (team-wide / cross-unit effects):
+        - team_atk_bonus_pct: % ATK bonus applied to all units.
+        - team_damage_reduction: fraction of damage reduced for all units
+          (multiplicative with per-unit ``damage_reduction`` ability).
+        - regen_amp: multiplier applied to per-healer regen (e.g. 0.5 = +50%).
+        - requires_roles: optional list of unit roles that must each be
+          present (count >= threshold). Used by mixed-arms style synergies;
+          when set, ``unit`` should be ``"*"``.
+    """
 
     name: str
     unit: str
     threshold: int
-    atk_bonus_pct: float
-    hp_bonus_pct: float
+    atk_bonus_pct: float = 0.0
+    hp_bonus_pct: float = 0.0
+    team_atk_bonus_pct: float = 0.0
+    team_damage_reduction: float = 0.0
+    regen_amp: float = 0.0
+    requires_roles: list[str] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -125,17 +157,31 @@ def _validate_terrains(
 def _validate_synergies(
     units: dict[str, UnitSpec], synergies: list[SynergySpec],
 ) -> None:
-    """Validate that synergy references point to defined units."""
+    """Validate that synergy references point to defined units.
+
+    Accepts ``unit == "*"`` for team/cross-unit synergies (e.g., mixed_arms)
+    that key off ``requires_roles`` instead of a single unit.
+    """
     unit_names = set(units.keys())
+    role_names = {u.role for u in units.values()}
     for syn in synergies:
-        if syn.unit not in unit_names:
+        if syn.unit != "*" and syn.unit not in unit_names:
             raise ValueError(
                 f"Synergy '{syn.name}' references unknown unit '{syn.unit}'"
             )
-        if syn.threshold < 2:
+        if syn.threshold < 1:
             raise ValueError(
-                f"Synergy '{syn.name}' threshold must be >= 2"
+                f"Synergy '{syn.name}' threshold must be >= 1"
             )
+        if syn.unit == "*" and not syn.requires_roles:
+            raise ValueError(
+                f"Synergy '{syn.name}' uses unit='*' but lacks requires_roles"
+            )
+        for r in syn.requires_roles:
+            if r not in role_names:
+                raise ValueError(
+                    f"Synergy '{syn.name}' requires unknown role '{r}'"
+                )
 
 
 def _parse_units_phase1(raw_units: dict[str, Any]) -> dict[str, UnitSpec]:
@@ -154,7 +200,7 @@ def _parse_units_phase1(raw_units: dict[str, Any]) -> dict[str, UnitSpec]:
 
 
 def _parse_units_phase2(raw_units: dict[str, Any]) -> dict[str, UnitSpec]:
-    """Parse Phase 2 unit definitions (dual cost fields)."""
+    """Parse Phase 2/2.1 unit definitions (dual cost + optional abilities)."""
     units: dict[str, UnitSpec] = {}
     for name, spec in raw_units.items():
         units[name] = UnitSpec(
@@ -164,6 +210,7 @@ def _parse_units_phase2(raw_units: dict[str, Any]) -> dict[str, UnitSpec]:
             hp=int(spec["hp"]),
             atk=int(spec["atk"]),
             role=str(spec["role"]),
+            abilities=dict(spec.get("abilities", {})),
         )
     return units
 
@@ -181,7 +228,7 @@ def _parse_terrains(raw_terrains: dict[str, Any]) -> dict[str, TerrainSpec]:
 
 
 def _parse_synergies(raw_synergies: list[dict[str, Any]]) -> list[SynergySpec]:
-    """Parse synergy definitions."""
+    """Parse synergy definitions (Phase 2.0 + 2.1 fields)."""
     synergies: list[SynergySpec] = []
     for spec in raw_synergies:
         synergies.append(SynergySpec(
@@ -190,6 +237,10 @@ def _parse_synergies(raw_synergies: list[dict[str, Any]]) -> list[SynergySpec]:
             threshold=int(spec["threshold"]),
             atk_bonus_pct=float(spec.get("atk_bonus_pct", 0.0)),
             hp_bonus_pct=float(spec.get("hp_bonus_pct", 0.0)),
+            team_atk_bonus_pct=float(spec.get("team_atk_bonus_pct", 0.0)),
+            team_damage_reduction=float(spec.get("team_damage_reduction", 0.0)),
+            regen_amp=float(spec.get("regen_amp", 0.0)),
+            requires_roles=list(spec.get("requires_roles", [])),
         ))
     return synergies
 
