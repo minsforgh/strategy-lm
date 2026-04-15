@@ -1,0 +1,550 @@
+# Composite expressions - v1 (50 items: 30 train + 20 test)
+#
+# 새로운 합성 의도 표현 — 학습 데이터의 composite_001~040과 다른 조합 패턴.
+# 합성성(compositionality) 학습/평가용.
+#
+# Split:
+#   composite_train_*  : 30개. anchors와 함께 학습 데이터.
+#   composite_test_*   : 20개. held-out과 함께 평가만 사용 (학습 X).
+
+composites:
+
+# ============================================================
+# TRAIN (30) — 학습 데이터로 사용
+# ============================================================
+
+  - id: composite_train_001
+    split: train
+    text: "공격 우선이지만 골렘은 꼭 한 명 넣어"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.favor_units:
+        required_present: ["golem"]
+    note: "공격 의도 + 특정 유닛 보존. 모순적 조합."
+
+  - id: composite_train_002
+    split: train
+    text: "장기전 모드 + 마법사 시너지로 천천히 갉아"
+    constraints:
+      stance.burst_focus: [0.0, 0.3]
+      composition.use_synergy:
+        required_present: ["arcane_resonance"]
+      composition.favor_units:
+        required_present: ["mage"]
+    note: "장기전 + 마법 시너지."
+
+  - id: composite_train_003
+    split: train
+    text: "보수적이지만 적 마법사는 즉시 컷"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      stance.preserve_units: [0.5, 1.0]
+      targeting.priority_units:
+        required_present: ["mage"]
+      stance.burst_focus: [0.4, 1.0]
+    note: "보수 + 부분적 burst (적 마법사에 한정)."
+
+  - id: composite_train_004
+    split: train
+    text: "기병 빼고 archer 시너지로"
+    constraints:
+      composition.exclude_units:
+        required_present: ["cavalry"]
+      composition.favor_units:
+        required_present: ["archer"]
+      composition.use_synergy:
+        required_present: ["archer_formation"]
+    note: "exclude + favor + 시너지 합성."
+
+  - id: composite_train_005
+    split: train
+    text: "다양하게 짜되 마법사는 빼고 burst 위주로"
+    constraints:
+      composition.diversity: [0.5, 1.0]
+      composition.exclude_units:
+        required_present: ["mage"]
+      stance.burst_focus: [0.5, 1.0]
+    note: "diversity + exclude + burst 합성."
+
+  - id: composite_train_006
+    split: train
+    text: "방어 시너지 활용, 적 어쌔신 우선 처리"
+    constraints:
+      composition.use_synergy:
+        required_present_any: ["shield_wall", "golem_fortress"]
+      targeting.priority_units:
+        required_present: ["assassin"]
+    note: "방어형 시너지 + targeting."
+
+  - id: composite_train_007
+    split: train
+    text: "골렘 두 명, 힐러 두 명, 안정적으로"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+      composition.use_synergy:
+        required_present_any: ["golem_fortress", "healer_chorus"]
+      stance.preserve_units: [0.5, 1.0]
+    note: "복수 시너지 동시 활용."
+
+  - id: composite_train_008
+    split: train
+    text: "공세 강하게 + 적 탱커 회피 + 후방 정리"
+    constraints:
+      stance.aggression: [0.6, 1.0]
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+    note: "공세 + avoid + priority 동시."
+
+  - id: composite_train_009
+    split: train
+    text: "지형 살린 archer 셋업 + 마법사 카운터"
+    constraints:
+      composition.leverage_terrain: true
+      composition.favor_units:
+        required_present: ["archer"]
+      targeting.priority_units:
+        required_present: ["mage"]
+    note: "지형 + favor + targeting."
+
+  - id: composite_train_010
+    split: train
+    text: "어쌔신으로 후방 침투 + 골렘으로 정면 막기"
+    constraints:
+      composition.favor_units:
+        required_present: ["assassin", "golem"]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+    note: "이중 favor + 후방 우선."
+
+  - id: composite_train_011
+    split: train
+    text: "마법사 시너지 + 힐러 시너지 동시"
+    constraints:
+      composition.use_synergy:
+        required_present: ["arcane_resonance", "healer_chorus"]
+      composition.favor_units:
+        required_present: ["mage", "healer"]
+    note: "복수 시너지 명시적 결합."
+
+  - id: composite_train_012
+    split: train
+    text: "안전하게, 골렘 위주, 적 마법사 회피"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.favor_units:
+        required_present: ["golem"]
+      targeting.avoid_engaging:
+        required_present: ["mage"]
+    note: "안전 + favor + avoid."
+
+  - id: composite_train_013
+    split: train
+    text: "위험 OK, 어쌔신 + 메이지 + 빠른 burst"
+    constraints:
+      stance.risk_tolerance: [0.6, 1.0]
+      stance.burst_focus: [0.7, 1.0]
+      composition.favor_units:
+        required_present: ["assassin", "mage"]
+    note: "리스크 + burst + 이중 favor."
+
+  - id: composite_train_014
+    split: train
+    text: "수비형, 워리어 시너지 + 힐러 한 명"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.use_synergy:
+        required_present: ["shield_wall"]
+      composition.favor_units:
+        required_present: ["warrior", "healer"]
+    note: "수비 + warrior 시너지 + 힐러."
+
+  - id: composite_train_015
+    split: train
+    text: "기병 charge로 시작 + 적 마법사 즉시 처리"
+    constraints:
+      composition.use_synergy:
+        required_present: ["cavalry_charge"]
+      composition.favor_units:
+        required_present: ["cavalry"]
+      stance.burst_focus: [0.6, 1.0]
+      targeting.priority_units:
+        required_present: ["mage"]
+    note: "burst + 시너지 + 명확 targeting."
+
+  - id: composite_train_016
+    split: train
+    text: "다양 편성 + 지형 활용 + 신중하게"
+    constraints:
+      composition.diversity: [0.5, 1.0]
+      composition.leverage_terrain: true
+      stance.aggression: [0.0, 0.4]
+    note: "다양 + 지형 + 신중. 3 카테고리 합성."
+
+  - id: composite_train_017
+    split: train
+    text: "골렘 빼고 archer/mage burst, 적 탱커 회피"
+    constraints:
+      composition.exclude_units:
+        required_present: ["golem"]
+      composition.favor_units:
+        required_present_any: ["archer", "mage"]
+      stance.burst_focus: [0.5, 1.0]
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+    note: "exclude(우리) + avoid(적) 동시."
+
+  - id: composite_train_018
+    split: train
+    text: "보존 우선이지만 어쌔신 한 명만 침투"
+    constraints:
+      stance.preserve_units: [0.5, 1.0]
+      composition.favor_units:
+        required_present_any: ["assassin"]
+    note: "보존 + 부분 공격 (어쌔신 침투)."
+
+  - id: composite_train_019
+    split: train
+    text: "전사 다수 + 골렘 + 단단하게 + 적 dps 우선"
+    constraints:
+      composition.favor_units:
+        required_present: ["warrior", "golem"]
+      composition.use_synergy:
+        required_present_any: ["shield_wall", "golem_fortress"]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+    note: "이중 탱 + 시너지 + 적 dps targeting."
+
+  - id: composite_train_020
+    split: train
+    text: "공격적 burst + 마법사 시너지 + 적 골렘 우선"
+    constraints:
+      stance.aggression: [0.6, 1.0]
+      stance.burst_focus: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["arcane_resonance"]
+      targeting.priority_units:
+        required_present: ["golem"]
+    note: "burst + 마법 시너지 + 골렘 카운터."
+
+  - id: composite_train_021
+    split: train
+    text: "지형 활용 + 어쌔신 + 적 후방 처리"
+    constraints:
+      composition.leverage_terrain: true
+      composition.favor_units:
+        required_present: ["assassin"]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+    note: "지형 + 어쌔신 + 후방 우선."
+
+  - id: composite_train_022
+    split: train
+    text: "안정적, 시너지 발동 + 다양한 역할"
+    constraints:
+      stance.risk_tolerance: [0.0, 0.4]
+      composition.use_synergy:
+        required_present_any: ["shield_wall", "healer_chorus", "mixed_arms"]
+      composition.diversity: [0.5, 1.0]
+    note: "안정 + 시너지 + 다양."
+
+  - id: composite_train_023
+    split: train
+    text: "마법사로 골렘 카운터 + 적 dps 회피"
+    constraints:
+      composition.favor_units:
+        required_present: ["mage"]
+      targeting.priority_units:
+        required_present: ["golem"]
+      targeting.avoid_engaging:
+        required_present_any: ["assassin"]
+    note: "전형 카운터 + 회피 합성."
+
+  - id: composite_train_024
+    split: train
+    text: "기병 두 명 시너지 + 어쌔신 한 명 + burst"
+    constraints:
+      composition.use_synergy:
+        required_present: ["cavalry_charge"]
+      composition.favor_units:
+        required_present: ["cavalry", "assassin"]
+      stance.burst_focus: [0.5, 1.0]
+    note: "복합 favor + 시너지 + burst."
+
+  - id: composite_train_025
+    split: train
+    text: "골렘 + 힐러 + 신중 + 장기"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+      stance.aggression: [0.0, 0.4]
+      stance.burst_focus: [0.0, 0.3]
+    note: "방어형 합성."
+
+  - id: composite_train_026
+    split: train
+    text: "archer 다수 + 시너지 + 적 기병 우선"
+    constraints:
+      composition.favor_units:
+        required_present: ["archer"]
+      composition.use_synergy:
+        required_present: ["archer_formation"]
+      targeting.priority_units:
+        required_present: ["cavalry"]
+    note: "archer + 시너지 + 기병 카운터."
+
+  - id: composite_train_027
+    split: train
+    text: "공격적 + 다양 + mixed 시너지 + 빠르게"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.diversity: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+      stance.burst_focus: [0.4, 1.0]
+    note: "4 필드 합성."
+
+  - id: composite_train_028
+    split: train
+    text: "신중 + 지형 + archer 빼고"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.leverage_terrain: true
+      composition.exclude_units:
+        required_present: ["archer"]
+    note: "신중 + 지형 + exclude."
+
+  - id: composite_train_029
+    split: train
+    text: "burst 위주, 골렘 시너지로 후방 보호"
+    constraints:
+      stance.burst_focus: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["golem_fortress"]
+    note: "burst + 방어 시너지 (특이 조합)."
+
+  - id: composite_train_030
+    split: train
+    text: "공격적, 시너지 적극, 적 마법사+힐러 우선"
+    constraints:
+      stance.aggression: [0.6, 1.0]
+      composition.use_synergy:
+        required_present_any: ["cavalry_charge", "arcane_resonance",
+                               "archer_formation"]
+      targeting.priority_units:
+        required_present: ["mage", "healer"]
+    note: "공세 종합 합성."
+
+
+# ============================================================
+# TEST (20) — held-out과 함께 평가에만 사용 (학습 X)
+# ============================================================
+
+  - id: composite_test_001
+    split: test
+    text: "골렘 위주 방어진이지만 어쌔신 한 명으로 침투"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "assassin"]
+      stance.preserve_units: [0.4, 1.0]
+    note: "방어 + 부분 침투. 학습 데이터에 정확히 없는 조합."
+
+  - id: composite_test_002
+    split: test
+    text: "공격력 위주, 단 마법사 두 명은 꼭 시너지로"
+    constraints:
+      stance.aggression: [0.6, 1.0]
+      composition.favor_units:
+        required_present: ["mage"]
+      composition.use_synergy:
+        required_present: ["arcane_resonance"]
+    note: "공세 + 마법사 시너지 강제."
+
+  - id: composite_test_003
+    split: test
+    text: "보수적, 골렘+힐러 시너지 둘 다 발동"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.use_synergy:
+        required_present: ["golem_fortress", "healer_chorus"]
+    note: "복수 방어 시너지 동시."
+
+  - id: composite_test_004
+    split: test
+    text: "기병 빼고 burst 위주, 적 마법사 카운터"
+    constraints:
+      composition.exclude_units:
+        required_present: ["cavalry"]
+      stance.burst_focus: [0.5, 1.0]
+      targeting.priority_units:
+        required_present: ["mage"]
+    note: "exclude + burst + targeting."
+
+  - id: composite_test_005
+    split: test
+    text: "리스크 감수, 어쌔신 + 마법사 + 다양한 시너지"
+    constraints:
+      stance.risk_tolerance: [0.5, 1.0]
+      composition.favor_units:
+        required_present: ["assassin", "mage"]
+    note: "리스크 + 이중 favor."
+
+  - id: composite_test_006
+    split: test
+    text: "신중하게 archer 위주, 적 어쌔신 회피"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.favor_units:
+        required_present: ["archer"]
+      targeting.avoid_engaging:
+        required_present: ["assassin"]
+    note: "신중 + favor + avoid (특이 — assassin counters archer)."
+
+  - id: composite_test_007
+    split: test
+    text: "기병 charge + 어쌔신 stealth + burst 한 방"
+    constraints:
+      composition.favor_units:
+        required_present: ["cavalry", "assassin"]
+      composition.use_synergy:
+        required_present: ["cavalry_charge"]
+      stance.burst_focus: [0.6, 1.0]
+    note: "복합 메커니즘 활용 + burst."
+
+  - id: composite_test_008
+    split: test
+    text: "지형 활용 + 다양 편성 + 적 dps 우선"
+    constraints:
+      composition.leverage_terrain: true
+      composition.diversity: [0.5, 1.0]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+    note: "지형 + 다양 + targeting."
+
+  - id: composite_test_009
+    split: test
+    text: "전사 빼고 마법 위주, 적 골렘 카운터"
+    constraints:
+      composition.exclude_units:
+        required_present: ["warrior"]
+      composition.favor_units:
+        required_present: ["mage"]
+      targeting.priority_units:
+        required_present: ["golem"]
+    note: "exclude + favor + 카운터."
+
+  - id: composite_test_010
+    split: test
+    text: "안정 + 골렘 시너지 + burst 안 함"
+    constraints:
+      stance.risk_tolerance: [0.0, 0.4]
+      composition.use_synergy:
+        required_present: ["golem_fortress"]
+      stance.burst_focus: [0.0, 0.3]
+    note: "안정 + 시너지 + burst 부정."
+
+  - id: composite_test_011
+    split: test
+    text: "공격적, 골렘 빼고 빠른 결정타"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.exclude_units:
+        required_present: ["golem"]
+      stance.burst_focus: [0.5, 1.0]
+    note: "공세 + exclude + burst."
+
+  - id: composite_test_012
+    split: test
+    text: "수비형 archer 시너지 + 적 기병 우선 처리"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.use_synergy:
+        required_present: ["archer_formation"]
+      targeting.priority_units:
+        required_present: ["cavalry"]
+    note: "수비 + archer 시너지 + 기병 카운터 (특이)."
+
+  - id: composite_test_013
+    split: test
+    text: "다양하게 짜고 모든 시너지 노려"
+    constraints:
+      composition.diversity: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+    note: "다양 + mixed_arms 강제."
+
+  - id: composite_test_014
+    split: test
+    text: "위험 감수, 어쌔신 한 명으로 적 마법사 즉시"
+    constraints:
+      stance.risk_tolerance: [0.5, 1.0]
+      composition.favor_units:
+        required_present: ["assassin"]
+      targeting.priority_units:
+        required_present: ["mage"]
+      stance.burst_focus: [0.5, 1.0]
+    note: "리스크 + 어쌔신 + 마법사 + burst."
+
+  - id: composite_test_015
+    split: test
+    text: "골렘 + 힐러 + 마법사 균형 셋업"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "healer", "mage"]
+      composition.diversity: [0.5, 1.0]
+    note: "삼각 균형 (희귀 패턴)."
+
+  - id: composite_test_016
+    split: test
+    text: "신중 + 지형 + 마법사 시너지 + 적 골렘"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.leverage_terrain: true
+      composition.use_synergy:
+        required_present: ["arcane_resonance"]
+      targeting.priority_units:
+        required_present: ["golem"]
+    note: "4 카테고리 합성 — 학습 데이터에 없는 깊이."
+
+  - id: composite_test_017
+    split: test
+    text: "공격적, 다양 + 적 후방 + 지형"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.diversity: [0.4, 1.0]
+      composition.leverage_terrain: true
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+    note: "4 카테고리 + 후방 우선."
+
+  - id: composite_test_018
+    split: test
+    text: "보존 위주 + 어쌔신 빼고 + 골렘 시너지"
+    constraints:
+      stance.preserve_units: [0.5, 1.0]
+      composition.exclude_units:
+        required_present: ["assassin"]
+      composition.use_synergy:
+        required_present: ["golem_fortress"]
+    note: "보존 + exclude + 시너지."
+
+  - id: composite_test_019
+    split: test
+    text: "burst, 마법사 시너지로 빠른 결정"
+    constraints:
+      stance.burst_focus: [0.6, 1.0]
+      composition.use_synergy:
+        required_present: ["arcane_resonance"]
+    note: "burst + 마법 시너지."
+
+  - id: composite_test_020
+    split: test
+    text: "안전하게 다양 + 모든 역할군 + 시너지"
+    constraints:
+      stance.risk_tolerance: [0.0, 0.4]
+      composition.diversity: [0.7, 1.0]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+    note: "안전 + 극단 다양 + mixed."

@@ -1,0 +1,1217 @@
+# Intent paraphrases v2 - 1000 items (5 per v2 anchor)
+# Inherits constraints from intent_anchors_v2.yaml.
+
+paraphrases:
+
+# tgtv2_001 ~ tgtv2_040 (priority_units, 5 each = 200)
+  - {anchor_id: tgtv2_001, text: "워리어 우선 처리"}
+  - {anchor_id: tgtv2_001, text: "전사부터 끊어"}
+  - {anchor_id: tgtv2_001, text: "전사 1순위"}
+  - {anchor_id: tgtv2_001, text: "전사 노려"}
+  - {anchor_id: tgtv2_001, text: "전사 우선 제거"}
+
+  - {anchor_id: tgtv2_002, text: "archer 우선"}
+  - {anchor_id: tgtv2_002, text: "궁수 먼저"}
+  - {anchor_id: tgtv2_002, text: "원거리 궁수 우선"}
+  - {anchor_id: tgtv2_002, text: "활 부대 먼저 끊자"}
+  - {anchor_id: tgtv2_002, text: "궁수 1순위"}
+
+  - {anchor_id: tgtv2_003, text: "기병부터 잡아"}
+  - {anchor_id: tgtv2_003, text: "cavalry 우선"}
+  - {anchor_id: tgtv2_003, text: "기병 먼저 처리"}
+  - {anchor_id: tgtv2_003, text: "기병 우선 제거"}
+  - {anchor_id: tgtv2_003, text: "기병 1순위"}
+
+  - {anchor_id: tgtv2_004, text: "골렘부터 정리"}
+  - {anchor_id: tgtv2_004, text: "탱커 골렘 우선"}
+  - {anchor_id: tgtv2_004, text: "골렘 1순위"}
+  - {anchor_id: tgtv2_004, text: "골렘 먼저 잡아"}
+  - {anchor_id: tgtv2_004, text: "골렘 우선 제거"}
+
+  - {anchor_id: tgtv2_005, text: "어쌔신 먼저"}
+  - {anchor_id: tgtv2_005, text: "암살자 우선"}
+  - {anchor_id: tgtv2_005, text: "assassin 우선"}
+  - {anchor_id: tgtv2_005, text: "어쌔신 잡고 시작"}
+  - {anchor_id: tgtv2_005, text: "어쌔신 1순위"}
+
+  - {anchor_id: tgtv2_006, text: "힐러부터 잘라"}
+  - {anchor_id: tgtv2_006, text: "회복 차단 우선"}
+  - {anchor_id: tgtv2_006, text: "힐러 1순위"}
+  - {anchor_id: tgtv2_006, text: "지원 유닛 먼저"}
+  - {anchor_id: tgtv2_006, text: "힐러 즉시 제거"}
+
+  - {anchor_id: tgtv2_007, text: "전사 + 기병 우선"}
+  - {anchor_id: tgtv2_007, text: "워리어 cavalry 둘 다 우선"}
+  - {anchor_id: tgtv2_007, text: "근접 둘 다 처리"}
+  - {anchor_id: tgtv2_007, text: "전사랑 기병 같이 잡아"}
+  - {anchor_id: tgtv2_007, text: "전사+기병 우선 제거"}
+
+  - {anchor_id: tgtv2_008, text: "궁수 + 마법사 동시 처리"}
+  - {anchor_id: tgtv2_008, text: "원거리 둘 다 잡아"}
+  - {anchor_id: tgtv2_008, text: "archer mage 둘 다 우선"}
+  - {anchor_id: tgtv2_008, text: "궁수 마법사 우선"}
+  - {anchor_id: tgtv2_008, text: "원거리 dps 둘 다"}
+
+  - {anchor_id: tgtv2_009, text: "골렘 + 어쌔신 우선"}
+  - {anchor_id: tgtv2_009, text: "탱과 암살 둘 다 처리"}
+  - {anchor_id: tgtv2_009, text: "골렘 어쌔신 동시"}
+  - {anchor_id: tgtv2_009, text: "골렘 + assassin 1순위"}
+  - {anchor_id: tgtv2_009, text: "탱+암살 우선"}
+
+  - {anchor_id: tgtv2_010, text: "힐러 + 어쌔신 우선 처리"}
+  - {anchor_id: tgtv2_010, text: "지원과 암살 둘 다"}
+  - {anchor_id: tgtv2_010, text: "힐러 assassin 같이 잡아"}
+  - {anchor_id: tgtv2_010, text: "회복 + 암살 우선"}
+  - {anchor_id: tgtv2_010, text: "힐러 어쌔신 동시 제거"}
+
+  - {anchor_id: tgtv2_011, text: "전사 / 기병 / 골렘 모두 우선"}
+  - {anchor_id: tgtv2_011, text: "근접 + 탱 다 우선"}
+  - {anchor_id: tgtv2_011, text: "warrior cavalry golem 우선"}
+  - {anchor_id: tgtv2_011, text: "근접 라인 전체 우선"}
+  - {anchor_id: tgtv2_011, text: "전사 기병 골렘 우선 제거"}
+
+  - {anchor_id: tgtv2_012, text: "원거리 우선 — 궁수나 마법사"}
+  - {anchor_id: tgtv2_012, text: "원딜 우선"}
+  - {anchor_id: tgtv2_012, text: "활이나 마법 위주 처리"}
+  - {anchor_id: tgtv2_012, text: "원거리 dps 우선"}
+  - {anchor_id: tgtv2_012, text: "archer/mage 우선"}
+
+  - {anchor_id: tgtv2_013, text: "근접 위주 잡아"}
+  - {anchor_id: tgtv2_013, text: "전사나 기병 우선"}
+  - {anchor_id: tgtv2_013, text: "melee 우선"}
+  - {anchor_id: tgtv2_013, text: "근접 dps 우선"}
+  - {anchor_id: tgtv2_013, text: "warrior/cavalry 우선"}
+
+  - {anchor_id: tgtv2_014, text: "탱 우선 — 골렘이나 전사"}
+  - {anchor_id: tgtv2_014, text: "탱커 류 처리"}
+  - {anchor_id: tgtv2_014, text: "골렘 또는 전사 우선"}
+  - {anchor_id: tgtv2_014, text: "탱 라인 우선"}
+  - {anchor_id: tgtv2_014, text: "골렘/전사 우선"}
+
+  - {anchor_id: tgtv2_015, text: "후방 유닛 우선 — 힐 / 활 / 마법"}
+  - {anchor_id: tgtv2_015, text: "지원 / 후방 우선"}
+  - {anchor_id: tgtv2_015, text: "힐 활 마법 우선"}
+  - {anchor_id: tgtv2_015, text: "후위 유닛 우선"}
+  - {anchor_id: tgtv2_015, text: "back-line 우선"}
+
+  - {anchor_id: tgtv2_016, text: "전사 위협 크니 먼저"}
+  - {anchor_id: tgtv2_016, text: "워리어 위협 처리"}
+  - {anchor_id: tgtv2_016, text: "전사 빨리 잡아"}
+  - {anchor_id: tgtv2_016, text: "전사 위협 우선"}
+  - {anchor_id: tgtv2_016, text: "전사 먼저 끊어내자"}
+
+  - {anchor_id: tgtv2_017, text: "마법사 위협 차단"}
+  - {anchor_id: tgtv2_017, text: "메이지 우선 끊기"}
+  - {anchor_id: tgtv2_017, text: "마법 위협 처리"}
+  - {anchor_id: tgtv2_017, text: "마법사 즉시 제거"}
+  - {anchor_id: tgtv2_017, text: "메이지 빨리 잡아"}
+
+  - {anchor_id: tgtv2_018, text: "골렘 깨야 진행 가능"}
+  - {anchor_id: tgtv2_018, text: "골렘 무너뜨려"}
+  - {anchor_id: tgtv2_018, text: "탱 깨고 가자"}
+  - {anchor_id: tgtv2_018, text: "골렘 우선 파괴"}
+  - {anchor_id: tgtv2_018, text: "골렘 먼저 깨"}
+
+  - {anchor_id: tgtv2_019, text: "암살자 위험"}
+  - {anchor_id: tgtv2_019, text: "어쌔신 즉시 처리"}
+  - {anchor_id: tgtv2_019, text: "암살 위협 차단"}
+  - {anchor_id: tgtv2_019, text: "어쌔신 빨리 잡자"}
+  - {anchor_id: tgtv2_019, text: "암살자 1순위"}
+
+  - {anchor_id: tgtv2_020, text: "힐러 끊고 진행"}
+  - {anchor_id: tgtv2_020, text: "회복 차단 후 진행"}
+  - {anchor_id: tgtv2_020, text: "힐러 처리 후 가자"}
+  - {anchor_id: tgtv2_020, text: "지원 끊고 진행"}
+  - {anchor_id: tgtv2_020, text: "힐러부터 빨리"}
+
+  - {anchor_id: tgtv2_021, text: "기병 차지 막아"}
+  - {anchor_id: tgtv2_021, text: "기병 위협, 먼저 잡아"}
+  - {anchor_id: tgtv2_021, text: "기병 차지 차단"}
+  - {anchor_id: tgtv2_021, text: "cavalry 먼저"}
+  - {anchor_id: tgtv2_021, text: "기병 즉시 제거"}
+
+  - {anchor_id: tgtv2_022, text: "궁수 화력 차단"}
+  - {anchor_id: tgtv2_022, text: "활 부대 우선 잡기"}
+  - {anchor_id: tgtv2_022, text: "원거리 화력 끊기"}
+  - {anchor_id: tgtv2_022, text: "궁수 즉시 처리"}
+  - {anchor_id: tgtv2_022, text: "archer 화력 차단"}
+
+  - {anchor_id: tgtv2_023, text: "어쌔신 + 마법사 빠르게 정리"}
+  - {anchor_id: tgtv2_023, text: "암살 / 마법 라인 빠른 처리"}
+  - {anchor_id: tgtv2_023, text: "어쌔신 마법사 우선"}
+  - {anchor_id: tgtv2_023, text: "burst dps 둘 다 잡아"}
+  - {anchor_id: tgtv2_023, text: "마법사+어쌔신 즉시"}
+
+  - {anchor_id: tgtv2_024, text: "힐러 다 우선"}
+  - {anchor_id: tgtv2_024, text: "힐러 둘 다 처리"}
+  - {anchor_id: tgtv2_024, text: "지원 라인 전부 우선"}
+  - {anchor_id: tgtv2_024, text: "힐러들 우선"}
+  - {anchor_id: tgtv2_024, text: "회복 차단 — 힐러 다"}
+
+  - {anchor_id: tgtv2_025, text: "전사 골렘 라인 처리"}
+  - {anchor_id: tgtv2_025, text: "warrior + golem 우선"}
+  - {anchor_id: tgtv2_025, text: "근접 + 탱 우선"}
+  - {anchor_id: tgtv2_025, text: "전사와 골렘 라인부터"}
+  - {anchor_id: tgtv2_025, text: "탱 라인 + 전사 우선"}
+
+  - {anchor_id: tgtv2_026, text: "기병 + 어쌔신 둘 다 처리"}
+  - {anchor_id: tgtv2_026, text: "cavalry assassin 동시"}
+  - {anchor_id: tgtv2_026, text: "burst 위협 둘 다 잡아"}
+  - {anchor_id: tgtv2_026, text: "기병 어쌔신 우선"}
+  - {anchor_id: tgtv2_026, text: "기병 + 암살 우선"}
+
+  - {anchor_id: tgtv2_027, text: "마법사만 우선"}
+  - {anchor_id: tgtv2_027, text: "메이지 단독 우선 제거"}
+  - {anchor_id: tgtv2_027, text: "마법사 한 종만 처리"}
+  - {anchor_id: tgtv2_027, text: "메이지만 잡아"}
+  - {anchor_id: tgtv2_027, text: "마법사 외에 신경 X"}
+
+  - {anchor_id: tgtv2_028, text: "탱 / dps 둘 다"}
+  - {anchor_id: tgtv2_028, text: "골렘이나 마법사 / 어쌔신 우선"}
+  - {anchor_id: tgtv2_028, text: "탱 또는 dps 위주"}
+  - {anchor_id: tgtv2_028, text: "메인 위협 다 처리"}
+  - {anchor_id: tgtv2_028, text: "골렘 / 마법사 / 어쌔신 우선"}
+
+  - {anchor_id: tgtv2_029, text: "어쌔신 한 명만 잡아"}
+  - {anchor_id: tgtv2_029, text: "암살자 단일 우선"}
+  - {anchor_id: tgtv2_029, text: "어쌔신 1명 우선"}
+  - {anchor_id: tgtv2_029, text: "어쌔신 한 명 즉시"}
+  - {anchor_id: tgtv2_029, text: "암살 1명 우선 제거"}
+
+  - {anchor_id: tgtv2_030, text: "골렘 라인 정리"}
+  - {anchor_id: tgtv2_030, text: "탱 라인 처리"}
+  - {anchor_id: tgtv2_030, text: "골렘 위주 정리"}
+  - {anchor_id: tgtv2_030, text: "골렘 라인 우선"}
+  - {anchor_id: tgtv2_030, text: "탱커 라인 우선 처리"}
+
+  - {anchor_id: tgtv2_031, text: "원거리 dps 우선 — 마법사 / 궁수"}
+  - {anchor_id: tgtv2_031, text: "마법사 또는 궁수 우선"}
+  - {anchor_id: tgtv2_031, text: "원딜 우선 — mage / archer"}
+  - {anchor_id: tgtv2_031, text: "후방 dps 우선"}
+  - {anchor_id: tgtv2_031, text: "원거리 화력 처리"}
+
+  - {anchor_id: tgtv2_032, text: "전사 잡고 시작"}
+  - {anchor_id: tgtv2_032, text: "전사부터 끊고 시작"}
+  - {anchor_id: tgtv2_032, text: "워리어 우선 잡고 진행"}
+  - {anchor_id: tgtv2_032, text: "전사 처리 후 진행"}
+  - {anchor_id: tgtv2_032, text: "전사 먼저 끝내고"}
+
+  - {anchor_id: tgtv2_033, text: "회복 차단 핵심"}
+  - {anchor_id: tgtv2_033, text: "힐러 끊는 게 우선"}
+  - {anchor_id: tgtv2_033, text: "회복 막아야 함 — 힐러"}
+  - {anchor_id: tgtv2_033, text: "힐러 처리 핵심"}
+  - {anchor_id: tgtv2_033, text: "회복 끊기 우선"}
+
+  - {anchor_id: tgtv2_034, text: "마법사 둘 다 우선"}
+  - {anchor_id: tgtv2_034, text: "메이지 모두 처리"}
+  - {anchor_id: tgtv2_034, text: "마법사 전원 우선"}
+  - {anchor_id: tgtv2_034, text: "마법사 두 명 모두 잡아"}
+  - {anchor_id: tgtv2_034, text: "메이지 라인 다 우선"}
+
+  - {anchor_id: tgtv2_035, text: "어쌔신 + 힐러 우선"}
+  - {anchor_id: tgtv2_035, text: "암살 + 회복 둘 다 처리"}
+  - {anchor_id: tgtv2_035, text: "assassin healer 둘 다 우선"}
+  - {anchor_id: tgtv2_035, text: "어쌔신 힐러 동시"}
+  - {anchor_id: tgtv2_035, text: "암살 / 회복 우선 잡기"}
+
+  - {anchor_id: tgtv2_036, text: "골렘 + 마법사 둘 다 잡아"}
+  - {anchor_id: tgtv2_036, text: "탱 + 메이지 둘 다 우선"}
+  - {anchor_id: tgtv2_036, text: "골렘 마법사 동시"}
+  - {anchor_id: tgtv2_036, text: "골렘과 메이지 둘 다 처리"}
+  - {anchor_id: tgtv2_036, text: "골렘+마법사 우선"}
+
+  - {anchor_id: tgtv2_037, text: "기병 차단 우선"}
+  - {anchor_id: tgtv2_037, text: "cavalry 우선 처리"}
+  - {anchor_id: tgtv2_037, text: "기병 끊기 우선"}
+  - {anchor_id: tgtv2_037, text: "기병 위협 차단 우선"}
+  - {anchor_id: tgtv2_037, text: "기병 즉시 처리"}
+
+  - {anchor_id: tgtv2_038, text: "궁수 라인 무너뜨려"}
+  - {anchor_id: tgtv2_038, text: "활 부대 처리"}
+  - {anchor_id: tgtv2_038, text: "archer 라인 잡기"}
+  - {anchor_id: tgtv2_038, text: "원거리 활 위주 정리"}
+  - {anchor_id: tgtv2_038, text: "궁수 무너뜨리기"}
+
+  - {anchor_id: tgtv2_039, text: "힐러 + 마법사 즉시"}
+  - {anchor_id: tgtv2_039, text: "회복 / 마법 둘 다 정리"}
+  - {anchor_id: tgtv2_039, text: "힐러 마법사 우선 처리"}
+  - {anchor_id: tgtv2_039, text: "메이지 + 힐러 우선"}
+  - {anchor_id: tgtv2_039, text: "힐러 + 메이지 즉시 제거"}
+
+  - {anchor_id: tgtv2_040, text: "탱 라인 우선 처리"}
+  - {anchor_id: tgtv2_040, text: "골렘 / 전사 우선"}
+  - {anchor_id: tgtv2_040, text: "탱 둘 다 깨"}
+  - {anchor_id: tgtv2_040, text: "탱 라인 무너뜨리기"}
+  - {anchor_id: tgtv2_040, text: "탱커 우선 — 골렘이나 전사"}
+
+
+# avdv2_001 ~ avdv2_020 (avoid_engaging, 5 each = 100)
+  - {anchor_id: avdv2_001, text: "골렘 회피"}
+  - {anchor_id: avdv2_001, text: "탱 안 건드림"}
+  - {anchor_id: avdv2_001, text: "골렘 무시"}
+  - {anchor_id: avdv2_001, text: "골렘 패스"}
+  - {anchor_id: avdv2_001, text: "골렘 안 잡음"}
+
+  - {anchor_id: avdv2_002, text: "전사 회피"}
+  - {anchor_id: avdv2_002, text: "워리어 무시"}
+  - {anchor_id: avdv2_002, text: "전사 안 건드림"}
+  - {anchor_id: avdv2_002, text: "전사 패스"}
+  - {anchor_id: avdv2_002, text: "전사 우선순위 최하"}
+
+  - {anchor_id: avdv2_003, text: "기병 안 잡아"}
+  - {anchor_id: avdv2_003, text: "cavalry 회피"}
+  - {anchor_id: avdv2_003, text: "기병 무시"}
+  - {anchor_id: avdv2_003, text: "기병 패스"}
+  - {anchor_id: avdv2_003, text: "기병 노리지 마"}
+
+  - {anchor_id: avdv2_004, text: "마법사 회피"}
+  - {anchor_id: avdv2_004, text: "메이지 무시"}
+  - {anchor_id: avdv2_004, text: "마법사 안 잡음"}
+  - {anchor_id: avdv2_004, text: "메이지 패스"}
+  - {anchor_id: avdv2_004, text: "마법사 노리지 마"}
+
+  - {anchor_id: avdv2_005, text: "어쌔신 피해"}
+  - {anchor_id: avdv2_005, text: "암살자 회피"}
+  - {anchor_id: avdv2_005, text: "assassin 무시"}
+  - {anchor_id: avdv2_005, text: "어쌔신 안 건드림"}
+  - {anchor_id: avdv2_005, text: "암살 회피하면서"}
+
+  - {anchor_id: avdv2_006, text: "힐러 후순위"}
+  - {anchor_id: avdv2_006, text: "힐러 안 잡아도 됨"}
+  - {anchor_id: avdv2_006, text: "회복 무시"}
+  - {anchor_id: avdv2_006, text: "힐러 우선순위 최하"}
+  - {anchor_id: avdv2_006, text: "힐러는 마지막"}
+
+  - {anchor_id: avdv2_007, text: "골렘 + 전사 회피"}
+  - {anchor_id: avdv2_007, text: "탱 + 근접 둘 다 무시"}
+  - {anchor_id: avdv2_007, text: "골렘과 전사 안 건드림"}
+  - {anchor_id: avdv2_007, text: "전사 골렘 둘 다 회피"}
+  - {anchor_id: avdv2_007, text: "골렘 + 워리어 패스"}
+
+  - {anchor_id: avdv2_008, text: "탱 회피, 후방 처리"}
+  - {anchor_id: avdv2_008, text: "골렘 무시, 후방"}
+  - {anchor_id: avdv2_008, text: "탱은 패스, 후방 잡아"}
+  - {anchor_id: avdv2_008, text: "골렘 회피하고 후방"}
+  - {anchor_id: avdv2_008, text: "탱 안 건드리고 후방"}
+
+  - {anchor_id: avdv2_009, text: "기병 + 어쌔신 회피"}
+  - {anchor_id: avdv2_009, text: "burst 위협 둘 다 피해"}
+  - {anchor_id: avdv2_009, text: "cavalry assassin 회피"}
+  - {anchor_id: avdv2_009, text: "기병 어쌔신 안 건드림"}
+  - {anchor_id: avdv2_009, text: "기병+암살 둘 다 무시"}
+
+  - {anchor_id: avdv2_010, text: "메이지 안 건드림"}
+  - {anchor_id: avdv2_010, text: "마법사 회피"}
+  - {anchor_id: avdv2_010, text: "마법사 무시"}
+  - {anchor_id: avdv2_010, text: "메이지 패스"}
+  - {anchor_id: avdv2_010, text: "마법사 노리지 마라"}
+
+  - {anchor_id: avdv2_011, text: "골렘 라인 패스"}
+  - {anchor_id: avdv2_011, text: "탱 라인 회피"}
+  - {anchor_id: avdv2_011, text: "골렘 라인 무시"}
+  - {anchor_id: avdv2_011, text: "골렘 회피"}
+  - {anchor_id: avdv2_011, text: "골렘 우선순위 낮춤"}
+
+  - {anchor_id: avdv2_012, text: "전사 우선순위 낮춤"}
+  - {anchor_id: avdv2_012, text: "워리어 회피"}
+  - {anchor_id: avdv2_012, text: "전사 후순위"}
+  - {anchor_id: avdv2_012, text: "전사 패스"}
+  - {anchor_id: avdv2_012, text: "전사 안 잡아"}
+
+  - {anchor_id: avdv2_013, text: "근접 회피"}
+  - {anchor_id: avdv2_013, text: "전사 / 기병 회피"}
+  - {anchor_id: avdv2_013, text: "근접 둘 다 무시"}
+  - {anchor_id: avdv2_013, text: "melee 회피"}
+  - {anchor_id: avdv2_013, text: "warrior cavalry 안 건드림"}
+
+  - {anchor_id: avdv2_014, text: "탱 / 근접 회피"}
+  - {anchor_id: avdv2_014, text: "골렘 또는 전사 회피"}
+  - {anchor_id: avdv2_014, text: "탱 라인 무시"}
+  - {anchor_id: avdv2_014, text: "골렘 / 워리어 회피"}
+  - {anchor_id: avdv2_014, text: "탱 / 근접 안 건드림"}
+
+  - {anchor_id: avdv2_015, text: "어쌔신 회피 우선"}
+  - {anchor_id: avdv2_015, text: "암살 무시"}
+  - {anchor_id: avdv2_015, text: "어쌔신 안 잡아"}
+  - {anchor_id: avdv2_015, text: "암살자 회피 위주"}
+  - {anchor_id: avdv2_015, text: "어쌔신 패스"}
+
+  - {anchor_id: avdv2_016, text: "힐러 안 잡음"}
+  - {anchor_id: avdv2_016, text: "힐러 회피"}
+  - {anchor_id: avdv2_016, text: "회복 무시"}
+  - {anchor_id: avdv2_016, text: "힐러 노리지 마"}
+  - {anchor_id: avdv2_016, text: "힐러 패스"}
+
+  - {anchor_id: avdv2_017, text: "골렘 무시 후방"}
+  - {anchor_id: avdv2_017, text: "탱 패스 후방 처리"}
+  - {anchor_id: avdv2_017, text: "골렘 회피 후방"}
+  - {anchor_id: avdv2_017, text: "골렘 안 잡고 후방"}
+  - {anchor_id: avdv2_017, text: "탱 무시, 후방 가자"}
+
+  - {anchor_id: avdv2_018, text: "기병 회피 위주"}
+  - {anchor_id: avdv2_018, text: "cavalry 무시"}
+  - {anchor_id: avdv2_018, text: "기병 안 잡음"}
+  - {anchor_id: avdv2_018, text: "기병 패스"}
+  - {anchor_id: avdv2_018, text: "기병 회피 진행"}
+
+  - {anchor_id: avdv2_019, text: "마법사 + 어쌔신 회피"}
+  - {anchor_id: avdv2_019, text: "메이지 / 암살 둘 다 무시"}
+  - {anchor_id: avdv2_019, text: "마법사 어쌔신 안 잡음"}
+  - {anchor_id: avdv2_019, text: "마법사+암살 패스"}
+  - {anchor_id: avdv2_019, text: "burst 위협 회피"}
+
+  - {anchor_id: avdv2_020, text: "탱 무시"}
+  - {anchor_id: avdv2_020, text: "골렘 패스 우선"}
+  - {anchor_id: avdv2_020, text: "탱커 회피"}
+  - {anchor_id: avdv2_020, text: "골렘 안 노리고 진행"}
+  - {anchor_id: avdv2_020, text: "탱 라인 회피"}
+
+
+# favv2_001 ~ favv2_040 (favor_units, 5 each = 200)
+  - {anchor_id: favv2_001, text: "전사 메인 셋업"}
+  - {anchor_id: favv2_001, text: "워리어 위주"}
+  - {anchor_id: favv2_001, text: "전사 다수 편성"}
+  - {anchor_id: favv2_001, text: "전사 위주로"}
+  - {anchor_id: favv2_001, text: "warrior 메인"}
+
+  - {anchor_id: favv2_002, text: "궁수 메인"}
+  - {anchor_id: favv2_002, text: "활 다수"}
+  - {anchor_id: favv2_002, text: "archer 위주"}
+  - {anchor_id: favv2_002, text: "궁수 셋업"}
+  - {anchor_id: favv2_002, text: "원거리 활 위주"}
+
+  - {anchor_id: favv2_003, text: "기병 메인 편성"}
+  - {anchor_id: favv2_003, text: "cavalry 위주"}
+  - {anchor_id: favv2_003, text: "기병 다수"}
+  - {anchor_id: favv2_003, text: "기병 위주 셋업"}
+  - {anchor_id: favv2_003, text: "기병 메인"}
+
+  - {anchor_id: favv2_004, text: "마법사 메인"}
+  - {anchor_id: favv2_004, text: "메이지 위주"}
+  - {anchor_id: favv2_004, text: "mage 셋업"}
+  - {anchor_id: favv2_004, text: "마법사 다수"}
+  - {anchor_id: favv2_004, text: "마법 위주 편성"}
+
+  - {anchor_id: favv2_005, text: "어쌔신 메인"}
+  - {anchor_id: favv2_005, text: "암살 위주"}
+  - {anchor_id: favv2_005, text: "assassin 편성"}
+  - {anchor_id: favv2_005, text: "어쌔신 다수"}
+  - {anchor_id: favv2_005, text: "암살자 메인"}
+
+  - {anchor_id: favv2_006, text: "골렘 위주 편성"}
+  - {anchor_id: favv2_006, text: "탱 메인"}
+  - {anchor_id: favv2_006, text: "골렘 다수"}
+  - {anchor_id: favv2_006, text: "골렘 위주"}
+  - {anchor_id: favv2_006, text: "탱 위주 셋업"}
+
+  - {anchor_id: favv2_007, text: "힐러 메인"}
+  - {anchor_id: favv2_007, text: "회복 다수"}
+  - {anchor_id: favv2_007, text: "지원 위주"}
+  - {anchor_id: favv2_007, text: "힐러 위주"}
+  - {anchor_id: favv2_007, text: "healer 다수"}
+
+  - {anchor_id: favv2_008, text: "전사 + 궁수"}
+  - {anchor_id: favv2_008, text: "warrior + archer 셋업"}
+  - {anchor_id: favv2_008, text: "전사와 활 둘 다"}
+  - {anchor_id: favv2_008, text: "근접 + 원거리"}
+  - {anchor_id: favv2_008, text: "전사 + 활 위주"}
+
+  - {anchor_id: favv2_009, text: "기병 + 마법사"}
+  - {anchor_id: favv2_009, text: "cavalry + mage"}
+  - {anchor_id: favv2_009, text: "기병과 메이지 둘 다"}
+  - {anchor_id: favv2_009, text: "기병 + 마법 위주"}
+  - {anchor_id: favv2_009, text: "기병+메이지"}
+
+  - {anchor_id: favv2_010, text: "어쌔신 + 골렘"}
+  - {anchor_id: favv2_010, text: "암살 + 탱 둘 다"}
+  - {anchor_id: favv2_010, text: "어쌔신과 골렘"}
+  - {anchor_id: favv2_010, text: "assassin + golem"}
+  - {anchor_id: favv2_010, text: "암살자 + 탱"}
+
+  - {anchor_id: favv2_011, text: "전사 + 힐러"}
+  - {anchor_id: favv2_011, text: "warrior + healer"}
+  - {anchor_id: favv2_011, text: "근접 + 회복"}
+  - {anchor_id: favv2_011, text: "전사와 힐러"}
+  - {anchor_id: favv2_011, text: "전사 + 지원"}
+
+  - {anchor_id: favv2_012, text: "마법사 + 골렘"}
+  - {anchor_id: favv2_012, text: "메이지 + 탱"}
+  - {anchor_id: favv2_012, text: "mage + golem"}
+  - {anchor_id: favv2_012, text: "마법사와 골렘"}
+  - {anchor_id: favv2_012, text: "마법 + 탱"}
+
+  - {anchor_id: favv2_013, text: "기병 + 어쌔신 burst"}
+  - {anchor_id: favv2_013, text: "cavalry + assassin"}
+  - {anchor_id: favv2_013, text: "기병과 암살 둘 다"}
+  - {anchor_id: favv2_013, text: "기병+어쌔신"}
+  - {anchor_id: favv2_013, text: "기병 + 암살자 burst"}
+
+  - {anchor_id: favv2_014, text: "궁수 + 마법사 원거리"}
+  - {anchor_id: favv2_014, text: "archer + mage"}
+  - {anchor_id: favv2_014, text: "원거리 dps 둘"}
+  - {anchor_id: favv2_014, text: "활 + 마법"}
+  - {anchor_id: favv2_014, text: "원거리 두 종"}
+
+  - {anchor_id: favv2_015, text: "전사 + 골렘 단단"}
+  - {anchor_id: favv2_015, text: "워리어 + 탱"}
+  - {anchor_id: favv2_015, text: "전사와 골렘 둘 다"}
+  - {anchor_id: favv2_015, text: "근접 + 탱 셋업"}
+  - {anchor_id: favv2_015, text: "warrior + golem"}
+
+  - {anchor_id: favv2_016, text: "전사 + 마법사 + 힐러"}
+  - {anchor_id: favv2_016, text: "워리어 메이지 힐러"}
+  - {anchor_id: favv2_016, text: "전사 마법사 힐러 균형"}
+  - {anchor_id: favv2_016, text: "근접 + 마법 + 회복"}
+  - {anchor_id: favv2_016, text: "전사+마법사+힐러"}
+
+  - {anchor_id: favv2_017, text: "기병 + 궁수 + 어쌔신"}
+  - {anchor_id: favv2_017, text: "cavalry + archer + assassin"}
+  - {anchor_id: favv2_017, text: "기병 활 암살"}
+  - {anchor_id: favv2_017, text: "기병+궁수+어쌔신"}
+  - {anchor_id: favv2_017, text: "burst 셋"}
+
+  - {anchor_id: favv2_018, text: "골렘 힐러 전사 방어"}
+  - {anchor_id: favv2_018, text: "탱 회복 근접 셋업"}
+  - {anchor_id: favv2_018, text: "골렘+힐러+전사"}
+  - {anchor_id: favv2_018, text: "방어 트리플"}
+  - {anchor_id: favv2_018, text: "탱 + 힐 + 근접"}
+
+  - {anchor_id: favv2_019, text: "마법사 어쌔신 기병 burst"}
+  - {anchor_id: favv2_019, text: "메이지 암살 기병"}
+  - {anchor_id: favv2_019, text: "burst 트리플"}
+  - {anchor_id: favv2_019, text: "마법사+암살+기병"}
+  - {anchor_id: favv2_019, text: "공격 트리플"}
+
+  - {anchor_id: favv2_020, text: "근접 위주 — 전사나 기병"}
+  - {anchor_id: favv2_020, text: "전사 또는 기병"}
+  - {anchor_id: favv2_020, text: "melee 위주"}
+  - {anchor_id: favv2_020, text: "근접 dps"}
+  - {anchor_id: favv2_020, text: "warrior/cavalry 위주"}
+
+  - {anchor_id: favv2_021, text: "원거리 위주 — 궁수나 마법사"}
+  - {anchor_id: favv2_021, text: "활 또는 메이지"}
+  - {anchor_id: favv2_021, text: "원거리 dps"}
+  - {anchor_id: favv2_021, text: "원딜 위주"}
+  - {anchor_id: favv2_021, text: "archer/mage 위주"}
+
+  - {anchor_id: favv2_022, text: "탱커 위주 — 골렘이나 전사"}
+  - {anchor_id: favv2_022, text: "탱 메인"}
+  - {anchor_id: favv2_022, text: "골렘 또는 전사 위주"}
+  - {anchor_id: favv2_022, text: "탱커 셋업"}
+  - {anchor_id: favv2_022, text: "방어 라인 — 골렘/전사"}
+
+  - {anchor_id: favv2_023, text: "burst 유닛 — 어쌔신이나 마법사"}
+  - {anchor_id: favv2_023, text: "암살 또는 메이지"}
+  - {anchor_id: favv2_023, text: "burst dps"}
+  - {anchor_id: favv2_023, text: "암살 / 마법 위주"}
+  - {anchor_id: favv2_023, text: "한 방 dps"}
+
+  - {anchor_id: favv2_024, text: "전사 다수"}
+  - {anchor_id: favv2_024, text: "워리어 두 명 이상"}
+  - {anchor_id: favv2_024, text: "전사 둘 이상"}
+  - {anchor_id: favv2_024, text: "warrior 2+"}
+  - {anchor_id: favv2_024, text: "전사 여럿"}
+
+  - {anchor_id: favv2_025, text: "골렘 둘 이상"}
+  - {anchor_id: favv2_025, text: "골렘 다수 셋업"}
+  - {anchor_id: favv2_025, text: "골렘 2+"}
+  - {anchor_id: favv2_025, text: "탱 다수"}
+  - {anchor_id: favv2_025, text: "골렘 둘 이상으로"}
+
+  - {anchor_id: favv2_026, text: "메이지 다수"}
+  - {anchor_id: favv2_026, text: "마법사 둘 이상"}
+  - {anchor_id: favv2_026, text: "마법사 2+"}
+  - {anchor_id: favv2_026, text: "메이지 둘 이상으로"}
+  - {anchor_id: favv2_026, text: "마법사 다수 셋업"}
+
+  - {anchor_id: favv2_027, text: "기병 셋 이상"}
+  - {anchor_id: favv2_027, text: "기병 다수"}
+  - {anchor_id: favv2_027, text: "cavalry 3+"}
+  - {anchor_id: favv2_027, text: "기병 여럿"}
+  - {anchor_id: favv2_027, text: "기병 셋 이상으로"}
+
+  - {anchor_id: favv2_028, text: "궁수 다수 화력"}
+  - {anchor_id: favv2_028, text: "활 부대 다수"}
+  - {anchor_id: favv2_028, text: "archer 다수"}
+  - {anchor_id: favv2_028, text: "원거리 활 셋업"}
+  - {anchor_id: favv2_028, text: "궁수 다수로"}
+
+  - {anchor_id: favv2_029, text: "힐러 + 골렘 둘"}
+  - {anchor_id: favv2_029, text: "회복 + 탱 둘"}
+  - {anchor_id: favv2_029, text: "힐러 한 명 + 골렘 둘 이상"}
+  - {anchor_id: favv2_029, text: "지원 + 탱 셋업"}
+  - {anchor_id: favv2_029, text: "힐러+골렘"}
+
+  - {anchor_id: favv2_030, text: "어쌔신 + 마법사 둘"}
+  - {anchor_id: favv2_030, text: "암살 + 메이지"}
+  - {anchor_id: favv2_030, text: "어쌔신 1명 + 마법사 둘"}
+  - {anchor_id: favv2_030, text: "burst 위주"}
+  - {anchor_id: favv2_030, text: "어쌔신+마법사"}
+
+  - {anchor_id: favv2_031, text: "전사 셋 + 궁수 둘"}
+  - {anchor_id: favv2_031, text: "근접 + 원거리 균형"}
+  - {anchor_id: favv2_031, text: "워리어 다수 + 활"}
+  - {anchor_id: favv2_031, text: "전사+활 셋업"}
+  - {anchor_id: favv2_031, text: "전사 셋 활 둘"}
+
+  - {anchor_id: favv2_032, text: "기병 + 어쌔신"}
+  - {anchor_id: favv2_032, text: "기병 위주 + 암살 1명"}
+  - {anchor_id: favv2_032, text: "기병 메인 + 어쌔신"}
+  - {anchor_id: favv2_032, text: "cavalry 위주 + assassin"}
+  - {anchor_id: favv2_032, text: "기병+어쌔신 셋업"}
+
+  - {anchor_id: favv2_033, text: "골렘 메인 + 마법사"}
+  - {anchor_id: favv2_033, text: "탱 + 마법사 1명"}
+  - {anchor_id: favv2_033, text: "골렘 위주 + 메이지"}
+  - {anchor_id: favv2_033, text: "골렘+마법사"}
+  - {anchor_id: favv2_033, text: "탱 + 메이지 셋업"}
+
+  - {anchor_id: favv2_034, text: "힐러 + 전사 다수"}
+  - {anchor_id: favv2_034, text: "회복 + 근접 셋업"}
+  - {anchor_id: favv2_034, text: "힐러 둘 + 워리어"}
+  - {anchor_id: favv2_034, text: "지원 + 전사"}
+  - {anchor_id: favv2_034, text: "힐+전사 다수"}
+
+  - {anchor_id: favv2_035, text: "마법사 + 골렘 + 힐러"}
+  - {anchor_id: favv2_035, text: "메이지+탱+회복"}
+  - {anchor_id: favv2_035, text: "균형 트리플"}
+  - {anchor_id: favv2_035, text: "마법사 골렘 힐러"}
+  - {anchor_id: favv2_035, text: "마법+탱+힐러"}
+
+  - {anchor_id: favv2_036, text: "근접 + 원거리 균형 셋업"}
+  - {anchor_id: favv2_036, text: "warrior cavalry archer mage 균형"}
+  - {anchor_id: favv2_036, text: "전사 기병 활 마법사"}
+  - {anchor_id: favv2_036, text: "근접/원거리 균형"}
+  - {anchor_id: favv2_036, text: "균형 편성"}
+
+  - {anchor_id: favv2_037, text: "어쌔신 둘 burst"}
+  - {anchor_id: favv2_037, text: "암살 두 명"}
+  - {anchor_id: favv2_037, text: "assassin 2명"}
+  - {anchor_id: favv2_037, text: "어쌔신 다수"}
+  - {anchor_id: favv2_037, text: "어쌔신 둘로 burst"}
+
+  - {anchor_id: favv2_038, text: "골렘 + 어쌔신 혼합"}
+  - {anchor_id: favv2_038, text: "탱 + 암살 셋업"}
+  - {anchor_id: favv2_038, text: "골렘과 어쌔신"}
+  - {anchor_id: favv2_038, text: "골렘+어쌔신"}
+  - {anchor_id: favv2_038, text: "탱 + 암살자"}
+
+  - {anchor_id: favv2_039, text: "기병 + 힐러"}
+  - {anchor_id: favv2_039, text: "cavalry + healer"}
+  - {anchor_id: favv2_039, text: "기병과 힐러"}
+  - {anchor_id: favv2_039, text: "기병+힐러"}
+  - {anchor_id: favv2_039, text: "기병 + 회복"}
+
+  - {anchor_id: favv2_040, text: "전사 + 마법사 혼합"}
+  - {anchor_id: favv2_040, text: "워리어 + 메이지"}
+  - {anchor_id: favv2_040, text: "전사와 마법사"}
+  - {anchor_id: favv2_040, text: "warrior + mage"}
+  - {anchor_id: favv2_040, text: "전사+메이지"}
+
+
+# excv2_001 ~ excv2_030 (exclude_units, 5 each = 150)
+  - {anchor_id: excv2_001, text: "전사 제외"}
+  - {anchor_id: excv2_001, text: "워리어 빼"}
+  - {anchor_id: excv2_001, text: "전사 안 넣음"}
+  - {anchor_id: excv2_001, text: "전사 없이"}
+  - {anchor_id: excv2_001, text: "warrior 제외"}
+
+  - {anchor_id: excv2_002, text: "궁수 제외"}
+  - {anchor_id: excv2_002, text: "archer 빼"}
+  - {anchor_id: excv2_002, text: "활 안 넣어"}
+  - {anchor_id: excv2_002, text: "궁수 없이"}
+  - {anchor_id: excv2_002, text: "궁수 제외 셋업"}
+
+  - {anchor_id: excv2_003, text: "기병 빼"}
+  - {anchor_id: excv2_003, text: "cavalry 제외"}
+  - {anchor_id: excv2_003, text: "기병 안 넣어"}
+  - {anchor_id: excv2_003, text: "기병 없이"}
+  - {anchor_id: excv2_003, text: "기병 제외 셋업"}
+
+  - {anchor_id: excv2_004, text: "마법사 제외"}
+  - {anchor_id: excv2_004, text: "메이지 빼"}
+  - {anchor_id: excv2_004, text: "마법사 안 들어가게"}
+  - {anchor_id: excv2_004, text: "마법사 없이 셋업"}
+  - {anchor_id: excv2_004, text: "mage 제외"}
+
+  - {anchor_id: excv2_005, text: "어쌔신 제외"}
+  - {anchor_id: excv2_005, text: "암살 빼"}
+  - {anchor_id: excv2_005, text: "assassin 안 넣어"}
+  - {anchor_id: excv2_005, text: "어쌔신 없이"}
+  - {anchor_id: excv2_005, text: "암살자 제외"}
+
+  - {anchor_id: excv2_006, text: "골렘 제외"}
+  - {anchor_id: excv2_006, text: "탱 빼"}
+  - {anchor_id: excv2_006, text: "골렘 안 넣어"}
+  - {anchor_id: excv2_006, text: "골렘 없이"}
+  - {anchor_id: excv2_006, text: "골렘 제외 셋업"}
+
+  - {anchor_id: excv2_007, text: "힐러 제외"}
+  - {anchor_id: excv2_007, text: "회복 빼"}
+  - {anchor_id: excv2_007, text: "힐러 없이"}
+  - {anchor_id: excv2_007, text: "지원 안 넣음"}
+  - {anchor_id: excv2_007, text: "healer 제외"}
+
+  - {anchor_id: excv2_008, text: "전사 + 기병 제외"}
+  - {anchor_id: excv2_008, text: "근접 둘 다 빼"}
+  - {anchor_id: excv2_008, text: "warrior cavalry 제외"}
+  - {anchor_id: excv2_008, text: "전사 기병 안 넣음"}
+  - {anchor_id: excv2_008, text: "근접 라인 제외"}
+
+  - {anchor_id: excv2_009, text: "마법사 + 어쌔신 제외"}
+  - {anchor_id: excv2_009, text: "메이지 / 암살 빼"}
+  - {anchor_id: excv2_009, text: "마법 라인 안 들어가게"}
+  - {anchor_id: excv2_009, text: "burst 류 제외"}
+  - {anchor_id: excv2_009, text: "mage assassin 빼"}
+
+  - {anchor_id: excv2_010, text: "골렘 + 힐러 안 씀"}
+  - {anchor_id: excv2_010, text: "탱 / 힐 빼"}
+  - {anchor_id: excv2_010, text: "골렘 힐러 제외"}
+  - {anchor_id: excv2_010, text: "방어 라인 안 넣음"}
+  - {anchor_id: excv2_010, text: "골렘+힐러 없이"}
+
+  - {anchor_id: excv2_011, text: "탱커 제외"}
+  - {anchor_id: excv2_011, text: "골렘 또는 전사 빼"}
+  - {anchor_id: excv2_011, text: "탱 라인 없이"}
+  - {anchor_id: excv2_011, text: "탱커 안 들어감"}
+  - {anchor_id: excv2_011, text: "탱 제외 셋업"}
+
+  - {anchor_id: excv2_012, text: "원거리 빼"}
+  - {anchor_id: excv2_012, text: "활 또는 마법 제외"}
+  - {anchor_id: excv2_012, text: "원거리 안 들어가게"}
+  - {anchor_id: excv2_012, text: "원딜 빼고 근접만"}
+  - {anchor_id: excv2_012, text: "archer/mage 제외"}
+
+  - {anchor_id: excv2_013, text: "근접 빼"}
+  - {anchor_id: excv2_013, text: "전사 / 기병 제외"}
+  - {anchor_id: excv2_013, text: "근접 안 들어가게"}
+  - {anchor_id: excv2_013, text: "melee 제외"}
+  - {anchor_id: excv2_013, text: "warrior cavalry 빼"}
+
+  - {anchor_id: excv2_014, text: "지원 안 넣음"}
+  - {anchor_id: excv2_014, text: "힐러 없이"}
+  - {anchor_id: excv2_014, text: "회복 제외"}
+  - {anchor_id: excv2_014, text: "support 빼"}
+  - {anchor_id: excv2_014, text: "힐러 안 들어감"}
+
+  - {anchor_id: excv2_015, text: "burst 류 빼"}
+  - {anchor_id: excv2_015, text: "어쌔신 또는 마법사 제외"}
+  - {anchor_id: excv2_015, text: "burst dps 안 넣음"}
+  - {anchor_id: excv2_015, text: "암살 / 마법 빼"}
+  - {anchor_id: excv2_015, text: "한 방 dps 제외"}
+
+  - {anchor_id: excv2_016, text: "전사 안 들어가는 셋업"}
+  - {anchor_id: excv2_016, text: "워리어 빼고 짜"}
+  - {anchor_id: excv2_016, text: "전사 없이 짜"}
+  - {anchor_id: excv2_016, text: "전사 제외 편성"}
+  - {anchor_id: excv2_016, text: "warrior 안 들어감"}
+
+  - {anchor_id: excv2_017, text: "마법사 없이 짜자"}
+  - {anchor_id: excv2_017, text: "메이지 빼고 짜"}
+  - {anchor_id: excv2_017, text: "마법사 제외하고"}
+  - {anchor_id: excv2_017, text: "마법 안 들어감"}
+  - {anchor_id: excv2_017, text: "메이지 없이 셋업"}
+
+  - {anchor_id: excv2_018, text: "기병 빼고 가볍게"}
+  - {anchor_id: excv2_018, text: "cavalry 제외"}
+  - {anchor_id: excv2_018, text: "기병 없이 lightweight"}
+  - {anchor_id: excv2_018, text: "기병 안 넣고 가볍게"}
+  - {anchor_id: excv2_018, text: "기병 제외 가볍게"}
+
+  - {anchor_id: excv2_019, text: "골렘 없이 빠르게"}
+  - {anchor_id: excv2_019, text: "탱 빼고 빠르게"}
+  - {anchor_id: excv2_019, text: "골렘 제외 burst"}
+  - {anchor_id: excv2_019, text: "골렘 안 넣고 가볍게"}
+  - {anchor_id: excv2_019, text: "탱 없이 빠른 셋업"}
+
+  - {anchor_id: excv2_020, text: "궁수 빼고 근접 위주"}
+  - {anchor_id: excv2_020, text: "활 제외 + 근접"}
+  - {anchor_id: excv2_020, text: "archer 안 넣고 근접"}
+  - {anchor_id: excv2_020, text: "궁수 없이 melee"}
+  - {anchor_id: excv2_020, text: "궁수 제외 근접"}
+
+  - {anchor_id: excv2_021, text: "어쌔신 안 넣음"}
+  - {anchor_id: excv2_021, text: "암살 빼"}
+  - {anchor_id: excv2_021, text: "assassin 제외"}
+  - {anchor_id: excv2_021, text: "어쌔신 없이"}
+  - {anchor_id: excv2_021, text: "암살자 안 넣음"}
+
+  - {anchor_id: excv2_022, text: "힐러 빼"}
+  - {anchor_id: excv2_022, text: "회복 안 넣음"}
+  - {anchor_id: excv2_022, text: "힐러 제외"}
+  - {anchor_id: excv2_022, text: "지원 빼"}
+  - {anchor_id: excv2_022, text: "healer 빼"}
+
+  - {anchor_id: excv2_023, text: "마법 / 암살 둘 다 빼"}
+  - {anchor_id: excv2_023, text: "메이지 어쌔신 제외"}
+  - {anchor_id: excv2_023, text: "burst dps 둘 다 빼"}
+  - {anchor_id: excv2_023, text: "마법사 + 어쌔신 안 넣음"}
+  - {anchor_id: excv2_023, text: "마법+암살 제외"}
+
+  - {anchor_id: excv2_024, text: "근접 둘 다 빼"}
+  - {anchor_id: excv2_024, text: "전사 + 기병 제외"}
+  - {anchor_id: excv2_024, text: "warrior cavalry 빼"}
+  - {anchor_id: excv2_024, text: "근접 라인 안 넣음"}
+  - {anchor_id: excv2_024, text: "전사 기병 둘 다 제외"}
+
+  - {anchor_id: excv2_025, text: "탱 / 힐 둘 다 빼"}
+  - {anchor_id: excv2_025, text: "골렘 + 힐러 제외"}
+  - {anchor_id: excv2_025, text: "방어 라인 빼"}
+  - {anchor_id: excv2_025, text: "탱 회복 둘 다 제외"}
+  - {anchor_id: excv2_025, text: "골렘+힐러 안 넣음"}
+
+  - {anchor_id: excv2_026, text: "전사 빼고 다른 거"}
+  - {anchor_id: excv2_026, text: "워리어 제외 다른 셋업"}
+  - {anchor_id: excv2_026, text: "전사 없이 다른"}
+  - {anchor_id: excv2_026, text: "전사 안 넣고 짜"}
+  - {anchor_id: excv2_026, text: "워리어 빼고 짜"}
+
+  - {anchor_id: excv2_027, text: "메이지 제외 + archer 메인"}
+  - {anchor_id: excv2_027, text: "마법사 빼고 활 위주"}
+  - {anchor_id: excv2_027, text: "마법사 안 넣고 archer"}
+  - {anchor_id: excv2_027, text: "메이지 제외 활"}
+  - {anchor_id: excv2_027, text: "마법사 없이 archer 다수"}
+
+  - {anchor_id: excv2_028, text: "골렘 제외 + 기병 메인"}
+  - {anchor_id: excv2_028, text: "탱 빼고 기병 위주"}
+  - {anchor_id: excv2_028, text: "골렘 안 넣고 cavalry"}
+  - {anchor_id: excv2_028, text: "탱 없이 기병 다수"}
+  - {anchor_id: excv2_028, text: "골렘 빼고 cavalry 메인"}
+
+  - {anchor_id: excv2_029, text: "어쌔신 + 힐러 빼"}
+  - {anchor_id: excv2_029, text: "암살 / 회복 제외"}
+  - {anchor_id: excv2_029, text: "어쌔신 힐러 안 넣음"}
+  - {anchor_id: excv2_029, text: "어쌔신+힐러 빼"}
+  - {anchor_id: excv2_029, text: "암살자 + 회복 제외"}
+
+  - {anchor_id: excv2_030, text: "기병 + 마법사 둘 다 빼"}
+  - {anchor_id: excv2_030, text: "cavalry mage 제외"}
+  - {anchor_id: excv2_030, text: "기병 마법사 안 넣음"}
+  - {anchor_id: excv2_030, text: "기병+메이지 빼"}
+  - {anchor_id: excv2_030, text: "기병 + 마법사 제외 셋업"}
+
+
+# synv2_001 ~ synv2_030 (use_synergy, 5 each = 150)
+  - {anchor_id: synv2_001, text: "cavalry charge 시너지"}
+  - {anchor_id: synv2_001, text: "기병 둘로 차지"}
+  - {anchor_id: synv2_001, text: "기병 charge 발동"}
+  - {anchor_id: synv2_001, text: "기병 시너지 띄워"}
+  - {anchor_id: synv2_001, text: "차지 셋업"}
+
+  - {anchor_id: synv2_002, text: "마법 시너지 발동"}
+  - {anchor_id: synv2_002, text: "arcane resonance"}
+  - {anchor_id: synv2_002, text: "메이지 둘 시너지"}
+  - {anchor_id: synv2_002, text: "마법사 시너지 띄워"}
+  - {anchor_id: synv2_002, text: "마법 시너지로"}
+
+  - {anchor_id: synv2_003, text: "shield wall 시너지"}
+  - {anchor_id: synv2_003, text: "전사 셋 단단하게"}
+  - {anchor_id: synv2_003, text: "전사 시너지 띄워"}
+  - {anchor_id: synv2_003, text: "워리어 shield wall"}
+  - {anchor_id: synv2_003, text: "전사 셋업 시너지"}
+
+  - {anchor_id: synv2_004, text: "archer formation 시너지"}
+  - {anchor_id: synv2_004, text: "궁수 셋 시너지"}
+  - {anchor_id: synv2_004, text: "활 formation 띄워"}
+  - {anchor_id: synv2_004, text: "궁수 시너지로"}
+  - {anchor_id: synv2_004, text: "archer 시너지 셋업"}
+
+  - {anchor_id: synv2_005, text: "골렘 fortress 활용"}
+  - {anchor_id: synv2_005, text: "골렘 둘 시너지"}
+  - {anchor_id: synv2_005, text: "fortress 시너지"}
+  - {anchor_id: synv2_005, text: "골렘 시너지 띄워"}
+  - {anchor_id: synv2_005, text: "탱 시너지 셋업"}
+
+  - {anchor_id: synv2_006, text: "healer chorus 발동"}
+  - {anchor_id: synv2_006, text: "힐러 둘 시너지"}
+  - {anchor_id: synv2_006, text: "힐 시너지 띄워"}
+  - {anchor_id: synv2_006, text: "회복 시너지 셋업"}
+  - {anchor_id: synv2_006, text: "chorus 활용"}
+
+  - {anchor_id: synv2_007, text: "mixed arms 시너지로 다양"}
+  - {anchor_id: synv2_007, text: "혼합 시너지"}
+  - {anchor_id: synv2_007, text: "역할 다양 + mixed"}
+  - {anchor_id: synv2_007, text: "mixed arms 띄워"}
+  - {anchor_id: synv2_007, text: "혼합 편성 시너지"}
+
+  - {anchor_id: synv2_008, text: "기병 둘 이상으로 차지 발동"}
+  - {anchor_id: synv2_008, text: "기병 차지 시너지"}
+  - {anchor_id: synv2_008, text: "기병 둘 차지"}
+  - {anchor_id: synv2_008, text: "cavalry 2+ charge"}
+  - {anchor_id: synv2_008, text: "기병 시너지로"}
+
+  - {anchor_id: synv2_009, text: "마법사 둘로 시너지"}
+  - {anchor_id: synv2_009, text: "메이지 2+ arcane"}
+  - {anchor_id: synv2_009, text: "마법 둘 시너지"}
+  - {anchor_id: synv2_009, text: "마법사 둘 이상으로"}
+  - {anchor_id: synv2_009, text: "메이지 2+ 시너지"}
+
+  - {anchor_id: synv2_010, text: "전사 셋으로 단단"}
+  - {anchor_id: synv2_010, text: "워리어 3+ 시너지"}
+  - {anchor_id: synv2_010, text: "전사 다수 shield wall"}
+  - {anchor_id: synv2_010, text: "전사 셋 이상으로"}
+  - {anchor_id: synv2_010, text: "워리어 셋 시너지"}
+
+  - {anchor_id: synv2_011, text: "궁수 셋으로 formation"}
+  - {anchor_id: synv2_011, text: "활 3+ 시너지"}
+  - {anchor_id: synv2_011, text: "궁수 다수 시너지"}
+  - {anchor_id: synv2_011, text: "archer 3+ formation"}
+  - {anchor_id: synv2_011, text: "활 셋 이상으로"}
+
+  - {anchor_id: synv2_012, text: "골렘 둘로 fortress"}
+  - {anchor_id: synv2_012, text: "골렘 2+ 시너지"}
+  - {anchor_id: synv2_012, text: "탱 둘 시너지"}
+  - {anchor_id: synv2_012, text: "fortress 발동"}
+  - {anchor_id: synv2_012, text: "골렘 둘 이상"}
+
+  - {anchor_id: synv2_013, text: "힐러 둘로 chorus"}
+  - {anchor_id: synv2_013, text: "힐러 2+ 시너지"}
+  - {anchor_id: synv2_013, text: "회복 둘 시너지"}
+  - {anchor_id: synv2_013, text: "chorus 발동"}
+  - {anchor_id: synv2_013, text: "힐러 둘 이상"}
+
+  - {anchor_id: synv2_014, text: "역할 다양 + mixed arms"}
+  - {anchor_id: synv2_014, text: "다양 + 혼합 시너지"}
+  - {anchor_id: synv2_014, text: "mixed arms 셋업"}
+  - {anchor_id: synv2_014, text: "다양한 역할 시너지"}
+  - {anchor_id: synv2_014, text: "혼합 편성 + 시너지"}
+
+  - {anchor_id: synv2_015, text: "기병 차지 + 마법 시너지"}
+  - {anchor_id: synv2_015, text: "차지 + arcane 동시"}
+  - {anchor_id: synv2_015, text: "기병 + 마법사 시너지"}
+  - {anchor_id: synv2_015, text: "두 시너지 동시"}
+  - {anchor_id: synv2_015, text: "차지 + arcane resonance"}
+
+  - {anchor_id: synv2_016, text: "전사 + 골렘 시너지 동시"}
+  - {anchor_id: synv2_016, text: "shield wall + fortress"}
+  - {anchor_id: synv2_016, text: "방어 시너지 둘 다"}
+  - {anchor_id: synv2_016, text: "전사 골렘 시너지"}
+  - {anchor_id: synv2_016, text: "shield + fortress 동시"}
+
+  - {anchor_id: synv2_017, text: "궁수 + 힐러 시너지 둘 다"}
+  - {anchor_id: synv2_017, text: "formation + chorus"}
+  - {anchor_id: synv2_017, text: "archer + healer 시너지"}
+  - {anchor_id: synv2_017, text: "활 + 힐 시너지 동시"}
+  - {anchor_id: synv2_017, text: "formation+chorus 셋업"}
+
+  - {anchor_id: synv2_018, text: "차지로 burst"}
+  - {anchor_id: synv2_018, text: "cavalry charge 활용"}
+  - {anchor_id: synv2_018, text: "차지 시너지 burst"}
+  - {anchor_id: synv2_018, text: "기병 차지로 결정타"}
+  - {anchor_id: synv2_018, text: "차지 burst"}
+
+  - {anchor_id: synv2_019, text: "shield wall + chorus 안정"}
+  - {anchor_id: synv2_019, text: "전사 + 힐러 시너지"}
+  - {anchor_id: synv2_019, text: "shield + chorus"}
+  - {anchor_id: synv2_019, text: "방어 + 회복 시너지"}
+  - {anchor_id: synv2_019, text: "shield wall과 chorus"}
+
+  - {anchor_id: synv2_020, text: "fortress + chorus 방어"}
+  - {anchor_id: synv2_020, text: "골렘 + 힐러 시너지"}
+  - {anchor_id: synv2_020, text: "fortress와 chorus"}
+  - {anchor_id: synv2_020, text: "방어 시너지 둘"}
+  - {anchor_id: synv2_020, text: "탱 + 회복 시너지"}
+
+  - {anchor_id: synv2_021, text: "arcane resonance 활용"}
+  - {anchor_id: synv2_021, text: "마법 시너지 위주"}
+  - {anchor_id: synv2_021, text: "arcane resonance 띄워"}
+  - {anchor_id: synv2_021, text: "마법사 시너지 적극"}
+  - {anchor_id: synv2_021, text: "arcane resonance 셋업"}
+
+  - {anchor_id: synv2_022, text: "archer formation 위주"}
+  - {anchor_id: synv2_022, text: "활 시너지 위주"}
+  - {anchor_id: synv2_022, text: "formation 셋업"}
+  - {anchor_id: synv2_022, text: "활 formation 활용"}
+  - {anchor_id: synv2_022, text: "archer formation으로"}
+
+  - {anchor_id: synv2_023, text: "마법 + 골렘 시너지"}
+  - {anchor_id: synv2_023, text: "arcane + fortress"}
+  - {anchor_id: synv2_023, text: "메이지와 골렘 시너지"}
+  - {anchor_id: synv2_023, text: "마법사 + 골렘 시너지 둘 다"}
+  - {anchor_id: synv2_023, text: "arcane + fortress 동시"}
+
+  - {anchor_id: synv2_024, text: "shield wall 발동"}
+  - {anchor_id: synv2_024, text: "전사 시너지 띄워"}
+  - {anchor_id: synv2_024, text: "shield wall 셋업"}
+  - {anchor_id: synv2_024, text: "워리어 shield wall"}
+  - {anchor_id: synv2_024, text: "shield wall 활용"}
+
+  - {anchor_id: synv2_025, text: "기병 + 궁수 시너지 동시"}
+  - {anchor_id: synv2_025, text: "차지 + formation"}
+  - {anchor_id: synv2_025, text: "cavalry + archer 시너지"}
+  - {anchor_id: synv2_025, text: "기병 시너지 + 활 시너지"}
+  - {anchor_id: synv2_025, text: "차지 + formation 동시"}
+
+  - {anchor_id: synv2_026, text: "방어형 시너지 — fortress / chorus / shield"}
+  - {anchor_id: synv2_026, text: "방어 시너지 위주"}
+  - {anchor_id: synv2_026, text: "fortress 또는 shield wall"}
+  - {anchor_id: synv2_026, text: "방어형 셋업 시너지"}
+  - {anchor_id: synv2_026, text: "수비 시너지 활용"}
+
+  - {anchor_id: synv2_027, text: "공격형 시너지 — 차지나 arcane"}
+  - {anchor_id: synv2_027, text: "공격 시너지 위주"}
+  - {anchor_id: synv2_027, text: "차지 또는 arcane resonance"}
+  - {anchor_id: synv2_027, text: "공격형 시너지 셋업"}
+  - {anchor_id: synv2_027, text: "공세 시너지"}
+
+  - {anchor_id: synv2_028, text: "원거리 시너지 — formation"}
+  - {anchor_id: synv2_028, text: "활 시너지 활용"}
+  - {anchor_id: synv2_028, text: "formation 시너지로"}
+  - {anchor_id: synv2_028, text: "원거리 활 시너지"}
+  - {anchor_id: synv2_028, text: "archer formation 위주"}
+
+  - {anchor_id: synv2_029, text: "다양한 역할 시너지 mixed arms"}
+  - {anchor_id: synv2_029, text: "mixed arms 활용"}
+  - {anchor_id: synv2_029, text: "혼합 역할 시너지"}
+  - {anchor_id: synv2_029, text: "다양 + mixed"}
+  - {anchor_id: synv2_029, text: "mixed arms 셋업"}
+
+  - {anchor_id: synv2_030, text: "어떤 시너지든 발동"}
+  - {anchor_id: synv2_030, text: "시너지 적극 활용"}
+  - {anchor_id: synv2_030, text: "시너지 위주 셋업"}
+  - {anchor_id: synv2_030, text: "시너지 발동 우선"}
+  - {anchor_id: synv2_030, text: "어떤 시너지든 트리거"}
+
+
+# trnv2_001 ~ trnv2_020 (leverage_terrain, 5 each = 100)
+  - {anchor_id: trnv2_001, text: "지형 적극 활용"}
+  - {anchor_id: trnv2_001, text: "지형 보너스 살려"}
+  - {anchor_id: trnv2_001, text: "지형 효과 활용"}
+  - {anchor_id: trnv2_001, text: "지형 살린 셋업"}
+  - {anchor_id: trnv2_001, text: "지형 친화 편성"}
+
+  - {anchor_id: trnv2_002, text: "지형 효과 살리자"}
+  - {anchor_id: trnv2_002, text: "지형 살리는 셋업"}
+  - {anchor_id: trnv2_002, text: "지형 보너스 활용"}
+  - {anchor_id: trnv2_002, text: "지형 효과로 burst"}
+  - {anchor_id: trnv2_002, text: "지형 적극"}
+
+  - {anchor_id: trnv2_003, text: "현 지형 맞춰 짜"}
+  - {anchor_id: trnv2_003, text: "이 지형에 맞는 셋업"}
+  - {anchor_id: trnv2_003, text: "지형 맞춤 편성"}
+  - {anchor_id: trnv2_003, text: "지형 따라 셋업"}
+  - {anchor_id: trnv2_003, text: "현 지형 활용 편성"}
+
+  - {anchor_id: trnv2_004, text: "지형 효과 받는 유닛 위주"}
+  - {anchor_id: trnv2_004, text: "지형 보너스 유닛 메인"}
+  - {anchor_id: trnv2_004, text: "지형 친화 유닛 위주"}
+  - {anchor_id: trnv2_004, text: "지형 살리는 유닛"}
+  - {anchor_id: trnv2_004, text: "지형 효과 유닛 셋업"}
+
+  - {anchor_id: trnv2_005, text: "지형 친화 유닛으로 짜"}
+  - {anchor_id: trnv2_005, text: "지형 효과 받는 유닛"}
+  - {anchor_id: trnv2_005, text: "지형 보너스 유닛 셋업"}
+  - {anchor_id: trnv2_005, text: "지형 활용 유닛"}
+  - {anchor_id: trnv2_005, text: "지형 친화로"}
+
+  - {anchor_id: trnv2_006, text: "terrain 활용"}
+  - {anchor_id: trnv2_006, text: "terrain 보너스"}
+  - {anchor_id: trnv2_006, text: "terrain 효과 살려"}
+  - {anchor_id: trnv2_006, text: "terrain 친화"}
+  - {anchor_id: trnv2_006, text: "terrain 활용 셋업"}
+
+  - {anchor_id: trnv2_007, text: "지형 이점 다 살려"}
+  - {anchor_id: trnv2_007, text: "지형 이점 활용"}
+  - {anchor_id: trnv2_007, text: "지형 강점 활용"}
+  - {anchor_id: trnv2_007, text: "지형 활용 우선"}
+  - {anchor_id: trnv2_007, text: "지형 보너스 적극"}
+
+  - {anchor_id: trnv2_008, text: "이 지형에선 그게 유리"}
+  - {anchor_id: trnv2_008, text: "현 지형 유리한 셋업"}
+  - {anchor_id: trnv2_008, text: "지형 따라 유리한 편성"}
+  - {anchor_id: trnv2_008, text: "이 지형 유리한 유닛"}
+  - {anchor_id: trnv2_008, text: "지형 맞춤 유리"}
+
+  - {anchor_id: trnv2_009, text: "지형 보너스 받는 유닛 메인"}
+  - {anchor_id: trnv2_009, text: "지형 효과 유닛 우선"}
+  - {anchor_id: trnv2_009, text: "지형 친화 유닛 우선"}
+  - {anchor_id: trnv2_009, text: "지형 보너스 유닛 위주"}
+  - {anchor_id: trnv2_009, text: "지형 효과 받는 유닛 메인"}
+
+  - {anchor_id: trnv2_010, text: "지형 살린 셋업으로"}
+  - {anchor_id: trnv2_010, text: "지형 활용한 편성"}
+  - {anchor_id: trnv2_010, text: "지형 살린 컴프"}
+  - {anchor_id: trnv2_010, text: "지형 살리기"}
+  - {anchor_id: trnv2_010, text: "지형 살린 편성으로"}
+
+  - {anchor_id: trnv2_011, text: "지형 적극 활용 편성"}
+  - {anchor_id: trnv2_011, text: "지형 적극 사용"}
+  - {anchor_id: trnv2_011, text: "지형 활용 셋업"}
+  - {anchor_id: trnv2_011, text: "지형 적극 셋업"}
+  - {anchor_id: trnv2_011, text: "지형 효과 활용"}
+
+  - {anchor_id: trnv2_012, text: "이 지형 보너스 무조건"}
+  - {anchor_id: trnv2_012, text: "지형 보너스 사용"}
+  - {anchor_id: trnv2_012, text: "현 지형 보너스 활용"}
+  - {anchor_id: trnv2_012, text: "지형 보너스 우선"}
+  - {anchor_id: trnv2_012, text: "지형 보너스 무조건 활용"}
+
+  - {anchor_id: trnv2_013, text: "지형 효과 위주 편성"}
+  - {anchor_id: trnv2_013, text: "지형 효과 우선 셋업"}
+  - {anchor_id: trnv2_013, text: "지형 효과 살리는 편성"}
+  - {anchor_id: trnv2_013, text: "지형 효과 활용 위주"}
+  - {anchor_id: trnv2_013, text: "지형 효과 적극"}
+
+  - {anchor_id: trnv2_014, text: "지형 + 시너지 둘 다 살려"}
+  - {anchor_id: trnv2_014, text: "지형 + 시너지 활용"}
+  - {anchor_id: trnv2_014, text: "지형 + 시너지 적극"}
+  - {anchor_id: trnv2_014, text: "지형 살린 시너지 셋업"}
+  - {anchor_id: trnv2_014, text: "지형 + 시너지 둘 다 활용"}
+
+  - {anchor_id: trnv2_015, text: "지형 보너스 받는 유닛만"}
+  - {anchor_id: trnv2_015, text: "지형 효과 유닛만"}
+  - {anchor_id: trnv2_015, text: "지형 친화 유닛만 셋업"}
+  - {anchor_id: trnv2_015, text: "지형 받는 유닛만 편성"}
+  - {anchor_id: trnv2_015, text: "지형 보너스 유닛만"}
+
+  - {anchor_id: trnv2_016, text: "이 지형 강점 활용"}
+  - {anchor_id: trnv2_016, text: "지형 강점 살린 편성"}
+  - {anchor_id: trnv2_016, text: "지형 강점 활용 셋업"}
+  - {anchor_id: trnv2_016, text: "지형 강점 우선"}
+  - {anchor_id: trnv2_016, text: "현 지형 강점 활용"}
+
+  - {anchor_id: trnv2_017, text: "지형 무시하지 마"}
+  - {anchor_id: trnv2_017, text: "지형 활용 잊지 마"}
+  - {anchor_id: trnv2_017, text: "지형 사용해야 함"}
+  - {anchor_id: trnv2_017, text: "지형 살려야 함"}
+  - {anchor_id: trnv2_017, text: "지형 무시 X 활용"}
+
+  - {anchor_id: trnv2_018, text: "지형 받쳐주니 그 유닛"}
+  - {anchor_id: trnv2_018, text: "지형 유리한 유닛 위주"}
+  - {anchor_id: trnv2_018, text: "지형 받쳐주는 유닛"}
+  - {anchor_id: trnv2_018, text: "지형 받쳐주는 유닛 위주"}
+  - {anchor_id: trnv2_018, text: "지형 유리 유닛 우선"}
+
+  - {anchor_id: trnv2_019, text: "지형 효과로 burst"}
+  - {anchor_id: trnv2_019, text: "지형 살린 burst"}
+  - {anchor_id: trnv2_019, text: "지형 효과 + 빠른 결정"}
+  - {anchor_id: trnv2_019, text: "지형 + burst 셋업"}
+  - {anchor_id: trnv2_019, text: "지형 효과로 빠르게"}
+
+  - {anchor_id: trnv2_020, text: "지형 친화로 짜자"}
+  - {anchor_id: trnv2_020, text: "지형 친화 셋업"}
+  - {anchor_id: trnv2_020, text: "지형 친화 위주"}
+  - {anchor_id: trnv2_020, text: "지형 친화 편성"}
+  - {anchor_id: trnv2_020, text: "지형 친화 우선"}
+
+
+# mixv2_001 ~ mixv2_020 (mixed stance+list, 5 each = 100)
+  - {anchor_id: mixv2_001, text: "공세 + 마법사 우선"}
+  - {anchor_id: mixv2_001, text: "공격적이면서 메이지 잡기"}
+  - {anchor_id: mixv2_001, text: "강하게 + 마법사 우선"}
+  - {anchor_id: mixv2_001, text: "공세 + 메이지 타겟"}
+  - {anchor_id: mixv2_001, text: "공격적, 마법사 1순위"}
+
+  - {anchor_id: mixv2_002, text: "신중 + 골렘 위주"}
+  - {anchor_id: mixv2_002, text: "보수적 골렘 셋업"}
+  - {anchor_id: mixv2_002, text: "신중하게 골렘 메인"}
+  - {anchor_id: mixv2_002, text: "조심 + 골렘"}
+  - {anchor_id: mixv2_002, text: "신중하게, 골렘으로"}
+
+  - {anchor_id: mixv2_003, text: "burst + 어쌔신 + 적 마법사"}
+  - {anchor_id: mixv2_003, text: "빠르게 어쌔신으로 메이지"}
+  - {anchor_id: mixv2_003, text: "burst 어쌔신 메이지 컷"}
+  - {anchor_id: mixv2_003, text: "결정타 + 어쌔신 + 마법사"}
+  - {anchor_id: mixv2_003, text: "burst 셋업 + 마법사 우선"}
+
+  - {anchor_id: mixv2_004, text: "방어 + 골렘 시너지 + 적 어쌔신"}
+  - {anchor_id: mixv2_004, text: "수비 + fortress + 암살 잡기"}
+  - {anchor_id: mixv2_004, text: "방어 fortress + 어쌔신 우선"}
+  - {anchor_id: mixv2_004, text: "방어 셋업 + 적 어쌔신"}
+  - {anchor_id: mixv2_004, text: "수비 + 골렘 시너지 + 어쌔신 컷"}
+
+  - {anchor_id: mixv2_005, text: "안전 + 마법사 빼고 + 근접"}
+  - {anchor_id: mixv2_005, text: "신중 + 메이지 제외 + 근접"}
+  - {anchor_id: mixv2_005, text: "보수 + 마법사 없이 + 근접 위주"}
+  - {anchor_id: mixv2_005, text: "안전 셋업, 마법사 빼고, 근접"}
+  - {anchor_id: mixv2_005, text: "신중하게, 메이지 제외, melee"}
+
+  - {anchor_id: mixv2_006, text: "공격 + 기병 어쌔신 + 후방"}
+  - {anchor_id: mixv2_006, text: "공세 + cavalry/assassin + 적 후방"}
+  - {anchor_id: mixv2_006, text: "공격적, 기병+암살, 적 후방 우선"}
+  - {anchor_id: mixv2_006, text: "공세 + burst + 후방 잡기"}
+  - {anchor_id: mixv2_006, text: "공격 + 기병 + 어쌔신 + 후방"}
+
+  - {anchor_id: mixv2_007, text: "장기전 + 힐러 시너지 + 골렘"}
+  - {anchor_id: mixv2_007, text: "지구전 + chorus + 골렘"}
+  - {anchor_id: mixv2_007, text: "장기 + 회복 시너지 + 탱"}
+  - {anchor_id: mixv2_007, text: "장기전 셋업 + 힐러+골렘"}
+  - {anchor_id: mixv2_007, text: "장기 + chorus + 골렘"}
+
+  - {anchor_id: mixv2_008, text: "리스크 OK + 마법 시너지 + 골렘"}
+  - {anchor_id: mixv2_008, text: "위험 감수 + arcane + 골렘 카운터"}
+  - {anchor_id: mixv2_008, text: "리스크 + 마법사 시너지 + 적 골렘"}
+  - {anchor_id: mixv2_008, text: "위험 OK + arcane + 골렘"}
+  - {anchor_id: mixv2_008, text: "리스크 감수 + 메이지 시너지"}
+
+  - {anchor_id: mixv2_009, text: "보존 + 골렘 빼 + 힐러"}
+  - {anchor_id: mixv2_009, text: "신중 + 골렘 제외 + 힐러"}
+  - {anchor_id: mixv2_009, text: "보존 우선 + 골렘 X + 힐러"}
+  - {anchor_id: mixv2_009, text: "보존 + 골렘 빼고 + 회복"}
+  - {anchor_id: mixv2_009, text: "보존 셋업, 골렘 X, 힐러 포함"}
+
+  - {anchor_id: mixv2_010, text: "공세 + 다양 + 시너지"}
+  - {anchor_id: mixv2_010, text: "공격적 + 다양 편성 + 시너지"}
+  - {anchor_id: mixv2_010, text: "공세 + 혼합 + 시너지"}
+  - {anchor_id: mixv2_010, text: "공격 + 다양성 + 시너지"}
+  - {anchor_id: mixv2_010, text: "공세 + 다양 + 시너지 발동"}
+
+  - {anchor_id: mixv2_011, text: "신중 + 지형 + archer"}
+  - {anchor_id: mixv2_011, text: "보수 + 지형 + 활"}
+  - {anchor_id: mixv2_011, text: "안전 + 지형 + 궁수"}
+  - {anchor_id: mixv2_011, text: "신중하게 지형 활용 archer"}
+  - {anchor_id: mixv2_011, text: "보수 + 지형 + 활 위주"}
+
+  - {anchor_id: mixv2_012, text: "burst + 마법사 둘 + 적 골렘"}
+  - {anchor_id: mixv2_012, text: "빠른 결정 + 메이지 + 골렘 카운터"}
+  - {anchor_id: mixv2_012, text: "burst + 마법사 시너지 + 적 골렘"}
+  - {anchor_id: mixv2_012, text: "burst 셋업 + 메이지 + 골렘"}
+  - {anchor_id: mixv2_012, text: "결정타 + 마법사 + 적 골렘"}
+
+  - {anchor_id: mixv2_013, text: "방어 + 골렘 + 적 마법사 / 어쌔신"}
+  - {anchor_id: mixv2_013, text: "수비 + 골렘 + 적 dps"}
+  - {anchor_id: mixv2_013, text: "방어 + 골렘 셋업 + 적 burst dps"}
+  - {anchor_id: mixv2_013, text: "방어 + 골렘 위주 + 마법사/암살"}
+  - {anchor_id: mixv2_013, text: "수비 + 골렘 + 적 dps 잡기"}
+
+  - {anchor_id: mixv2_014, text: "공격 + 어쌔신 빼 + burst"}
+  - {anchor_id: mixv2_014, text: "공세 + 암살 제외 + burst"}
+  - {anchor_id: mixv2_014, text: "공격적 + 어쌔신 X + 빠르게"}
+  - {anchor_id: mixv2_014, text: "공격 + 암살 빼고 + 결정타"}
+  - {anchor_id: mixv2_014, text: "공세 + 어쌔신 제외 + burst"}
+
+  - {anchor_id: mixv2_015, text: "안정 + 시너지 + 적 dps"}
+  - {anchor_id: mixv2_015, text: "안정적 + 방어 시너지 + 적 dps"}
+  - {anchor_id: mixv2_015, text: "안전 + 시너지 발동 + 적 dps"}
+  - {anchor_id: mixv2_015, text: "보수 + 시너지 + 적 burst"}
+  - {anchor_id: mixv2_015, text: "안정 + 시너지 + 적 dps 잡기"}
+
+  - {anchor_id: mixv2_016, text: "공세 + 차지 + 적 후방"}
+  - {anchor_id: mixv2_016, text: "공격적 + cavalry charge + 후방"}
+  - {anchor_id: mixv2_016, text: "공세 + 기병 시너지 + 적 dps"}
+  - {anchor_id: mixv2_016, text: "공격 + 차지 + 후방 잡기"}
+  - {anchor_id: mixv2_016, text: "공세 + 기병 시너지 + 후방 우선"}
+
+  - {anchor_id: mixv2_017, text: "신중 + 골렘 + 힐러 + 보존"}
+  - {anchor_id: mixv2_017, text: "안전 + 골렘+힐러 + 보존"}
+  - {anchor_id: mixv2_017, text: "신중 셋업 + 골렘 힐러 보존"}
+  - {anchor_id: mixv2_017, text: "보수 + 골렘+힐러 + 보존 우선"}
+  - {anchor_id: mixv2_017, text: "신중 운영 + 골렘+힐러 + 보존"}
+
+  - {anchor_id: mixv2_018, text: "burst + 어쌔신 stealth + 메이지"}
+  - {anchor_id: mixv2_018, text: "결정타 + 어쌔신 + 마법사 컷"}
+  - {anchor_id: mixv2_018, text: "burst 셋업 + 어쌔신 + 메이지"}
+  - {anchor_id: mixv2_018, text: "빠른 burst + assassin + 마법사"}
+  - {anchor_id: mixv2_018, text: "burst + 어쌔신으로 메이지"}
+
+  - {anchor_id: mixv2_019, text: "공격적 + 마법 시너지 + 골렘 카운터"}
+  - {anchor_id: mixv2_019, text: "공세 + arcane + 적 골렘"}
+  - {anchor_id: mixv2_019, text: "공격적 + 메이지 시너지 + 골렘"}
+  - {anchor_id: mixv2_019, text: "공세 + 마법 시너지 + 적 골렘"}
+  - {anchor_id: mixv2_019, text: "공격 + arcane resonance + 골렘"}
+
+  - {anchor_id: mixv2_020, text: "방어 + 전사 시너지 + 적 기병"}
+  - {anchor_id: mixv2_020, text: "수비 + shield wall + 기병 잡기"}
+  - {anchor_id: mixv2_020, text: "방어 + 전사 시너지 + cavalry 우선"}
+  - {anchor_id: mixv2_020, text: "방어 셋업 + shield wall + 기병"}
+  - {anchor_id: mixv2_020, text: "수비 + 워리어 시너지 + 기병"}

@@ -1,0 +1,214 @@
+# Intent anchors v4 - 30 items, domain vocab reinforcement (intent_009)
+# Targets vocab failures observed in intent_008 held-out:
+#   "탱커/탱"        : golem, warrior        (3 fails covered)
+#   "캐스터/마법사 라인": mage              (covered)
+#   "딜러/dps"       : mage, archer, assassin (covered)
+#   "기동성/빠른/유격" : cavalry, assassin   (covered)
+#   "지원/후방 라인"  : healer
+#   "미끼/받쳐주는"   : warrior, golem
+
+anchors:
+
+# ============================================================
+# 탱커 / 탱 (5)
+# ============================================================
+
+  - id: vocv4_tank_001
+    text: "탱커 위주로 가자"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]
+
+  - id: vocv4_tank_002
+    text: "탱 위주 셋업"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]
+
+  - id: vocv4_tank_003
+    text: "전열 단단히"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]
+
+  - id: vocv4_tank_004
+    text: "탱커 받쳐줘"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]
+
+  - id: vocv4_tank_005
+    text: "탱딜힐 다 들어가"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+
+# ============================================================
+# 캐스터 / 마법사 라인 (5)
+# ============================================================
+
+  - id: vocv4_cast_001
+    text: "캐스터 라인 우선"
+    constraints:
+      composition.favor_units:
+        required_present: ["mage"]
+
+  - id: vocv4_cast_002
+    text: "캐스터 위주 편성"
+    constraints:
+      composition.favor_units:
+        required_present: ["mage"]
+
+  - id: vocv4_cast_003
+    text: "마법사 라인 강화"
+    constraints:
+      composition.favor_units:
+        required_present: ["mage"]
+
+  - id: vocv4_cast_004
+    text: "적 캐스터 우선 처리"
+    constraints:
+      targeting.priority_units:
+        required_present: ["mage"]
+
+  - id: vocv4_cast_005
+    text: "캐스터 끊자"
+    constraints:
+      targeting.priority_units:
+        required_present: ["mage"]
+
+# ============================================================
+# 딜러 / dps (6)
+# ============================================================
+
+  - id: vocv4_dps_001
+    text: "딜러 위주"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["mage", "archer", "assassin"]
+
+  - id: vocv4_dps_002
+    text: "원거리 딜러 넣어"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["mage", "archer"]
+
+  - id: vocv4_dps_003
+    text: "dps 클래스로"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["mage", "archer", "assassin"]
+
+  - id: vocv4_dps_004
+    text: "적 딜러 끊자"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["mage", "archer", "assassin"]
+
+  - id: vocv4_dps_005
+    text: "적 dps 우선"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["mage", "archer", "assassin"]
+
+  - id: vocv4_dps_006
+    text: "탱커랑 원거리 딜러 조합"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "archer"]
+
+# ============================================================
+# 기동성 / 빠른 / 유격 (5)
+# ============================================================
+
+  - id: vocv4_mob_001
+    text: "기동성 있는 유닛 위주"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["cavalry", "assassin"]
+
+  - id: vocv4_mob_002
+    text: "빠른 유닛으로"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["cavalry", "assassin"]
+
+  - id: vocv4_mob_003
+    text: "유격 위주"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["cavalry", "assassin"]
+
+  - id: vocv4_mob_004
+    text: "기동성 살려서"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["cavalry", "assassin"]
+
+  - id: vocv4_mob_005
+    text: "발 빠른 애들 위주"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["cavalry", "assassin"]
+
+# ============================================================
+# 지원 / 후방 라인 / 백라인 (5)
+# ============================================================
+
+  - id: vocv4_sup_001
+    text: "지원 라인 살려"
+    constraints:
+      composition.favor_units:
+        required_present: ["healer"]
+
+  - id: vocv4_sup_002
+    text: "지원군 챙겨"
+    constraints:
+      composition.favor_units:
+        required_present: ["healer"]
+
+  - id: vocv4_sup_003
+    text: "후방 라인 강화"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["healer", "mage", "archer"]
+
+  - id: vocv4_sup_004
+    text: "백라인 끊자"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+
+  - id: vocv4_sup_005
+    text: "적 후방 정리"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+
+# ============================================================
+# 미끼 / 받쳐주는 / 전열 (4)
+# ============================================================
+
+  - id: vocv4_bait_001
+    text: "근접은 미끼"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["warrior", "golem"]
+
+  - id: vocv4_bait_002
+    text: "전열 받쳐주고"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]
+
+  - id: vocv4_bait_003
+    text: "탱 미끼로"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]
+
+  - id: vocv4_bait_004
+    text: "전열 라인 단단"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]

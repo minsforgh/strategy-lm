@@ -1,0 +1,727 @@
+# Intent paraphrases v3 - 600 items (5 per v3 anchor)
+# Inherits constraints from intent_anchors_v3.yaml.
+
+paraphrases:
+
+# === avoid_engaging (avdv3_001 ~ 040) — 200 ===
+  - {anchor_id: avdv3_001, text: "골렘 교전 금지"}
+  - {anchor_id: avdv3_001, text: "탱커 상대 안 함"}
+  - {anchor_id: avdv3_001, text: "golem 회피"}
+  - {anchor_id: avdv3_001, text: "골렘은 패스"}
+  - {anchor_id: avdv3_001, text: "골렘 건들지 마"}
+
+  - {anchor_id: avdv3_002, text: "warrior 무시"}
+  - {anchor_id: avdv3_002, text: "전사는 건너뛰어"}
+  - {anchor_id: avdv3_002, text: "전사 패스"}
+  - {anchor_id: avdv3_002, text: "전사 상대 X"}
+  - {anchor_id: avdv3_002, text: "전사 놔두고 가"}
+
+  - {anchor_id: avdv3_003, text: "cavalry 회피"}
+  - {anchor_id: avdv3_003, text: "기병 상대하지 마"}
+  - {anchor_id: avdv3_003, text: "기병 엮이지 마"}
+  - {anchor_id: avdv3_003, text: "기병 피해"}
+  - {anchor_id: avdv3_003, text: "기병 멀리해"}
+
+  - {anchor_id: avdv3_004, text: "mage 무시"}
+  - {anchor_id: avdv3_004, text: "마법사 놔둬"}
+  - {anchor_id: avdv3_004, text: "마법사 건드리지 마"}
+  - {anchor_id: avdv3_004, text: "마법사 회피"}
+  - {anchor_id: avdv3_004, text: "마법사 그냥 둬"}
+
+  - {anchor_id: avdv3_005, text: "assassin 피해"}
+  - {anchor_id: avdv3_005, text: "어쌔신 상대 안 해"}
+  - {anchor_id: avdv3_005, text: "암살자 회피"}
+  - {anchor_id: avdv3_005, text: "어쌔신 건드리지 마"}
+  - {anchor_id: avdv3_005, text: "암살자 무시"}
+
+  - {anchor_id: avdv3_006, text: "healer 회피"}
+  - {anchor_id: avdv3_006, text: "힐러 상대 안 해"}
+  - {anchor_id: avdv3_006, text: "힐러 피해"}
+  - {anchor_id: avdv3_006, text: "힐러 건드리지 마"}
+  - {anchor_id: avdv3_006, text: "힐러 무시"}
+
+  - {anchor_id: avdv3_007, text: "archer 회피"}
+  - {anchor_id: avdv3_007, text: "궁수 무시"}
+  - {anchor_id: avdv3_007, text: "궁수 피해"}
+  - {anchor_id: avdv3_007, text: "궁수 건드리지 마"}
+  - {anchor_id: avdv3_007, text: "궁수 상대 안 해"}
+
+  - {anchor_id: avdv3_008, text: "골렘 교전 회피"}
+  - {anchor_id: avdv3_008, text: "탱커 안 건드려"}
+  - {anchor_id: avdv3_008, text: "golem 상대 금지"}
+  - {anchor_id: avdv3_008, text: "골렘 상대하면 안 됨"}
+  - {anchor_id: avdv3_008, text: "골렘 교전 제외"}
+
+  - {anchor_id: avdv3_009, text: "전사, 마법사 회피"}
+  - {anchor_id: avdv3_009, text: "warrior + mage 무시"}
+  - {anchor_id: avdv3_009, text: "전사 마법사 건드리지 마"}
+  - {anchor_id: avdv3_009, text: "전사하고 마법사 피해"}
+  - {anchor_id: avdv3_009, text: "전사/마법사 상대 안 함"}
+
+  - {anchor_id: avdv3_010, text: "기병 교전 금지"}
+  - {anchor_id: avdv3_010, text: "cavalry 무시"}
+  - {anchor_id: avdv3_010, text: "기병 엮이지 말아"}
+  - {anchor_id: avdv3_010, text: "기병 회피"}
+  - {anchor_id: avdv3_010, text: "기병 건드리면 안 돼"}
+
+  - {anchor_id: avdv3_011, text: "어쌔신 상대 X"}
+  - {anchor_id: avdv3_011, text: "암살자 피해"}
+  - {anchor_id: avdv3_011, text: "assassin 상대 안 해"}
+  - {anchor_id: avdv3_011, text: "어쌔신 교전 X"}
+  - {anchor_id: avdv3_011, text: "암살자 건드리지 마"}
+
+  - {anchor_id: avdv3_012, text: "힐러 나중에"}
+  - {anchor_id: avdv3_012, text: "healer 우선도 낮음"}
+  - {anchor_id: avdv3_012, text: "힐러 후순위"}
+  - {anchor_id: avdv3_012, text: "힐러 건너뛰어"}
+  - {anchor_id: avdv3_012, text: "힐러 패스"}
+
+  - {anchor_id: avdv3_013, text: "골렘 놔두자"}
+  - {anchor_id: avdv3_013, text: "탱커 놔두고 딜러 처리"}
+  - {anchor_id: avdv3_013, text: "golem 우회"}
+  - {anchor_id: avdv3_013, text: "골렘 스킵하고 나머지"}
+  - {anchor_id: avdv3_013, text: "골렘 두고 가자"}
+
+  - {anchor_id: avdv3_014, text: "탱커 교전 회피"}
+  - {anchor_id: avdv3_014, text: "탱 안 건드려"}
+  - {anchor_id: avdv3_014, text: "tank 무시"}
+  - {anchor_id: avdv3_014, text: "탱커 상대 안 함"}
+  - {anchor_id: avdv3_014, text: "탱커 피해"}
+
+  - {anchor_id: avdv3_015, text: "마법사 + 궁수 회피"}
+  - {anchor_id: avdv3_015, text: "mage, archer 무시"}
+  - {anchor_id: avdv3_015, text: "원딜, 마법사 피해"}
+  - {anchor_id: avdv3_015, text: "마법사랑 궁수 건드리지 마"}
+  - {anchor_id: avdv3_015, text: "마법사 궁수 상대 안 해"}
+
+  - {anchor_id: avdv3_016, text: "힐러, 궁수 피해"}
+  - {anchor_id: avdv3_016, text: "healer + archer 회피"}
+  - {anchor_id: avdv3_016, text: "힐러랑 궁수 상대 안 해"}
+  - {anchor_id: avdv3_016, text: "힐러/궁수 건드리지 마"}
+  - {anchor_id: avdv3_016, text: "힐러 궁수 패스"}
+
+  - {anchor_id: avdv3_017, text: "전사 회피"}
+  - {anchor_id: avdv3_017, text: "warrior 상대 안 해"}
+  - {anchor_id: avdv3_017, text: "전사 교전 안 함"}
+  - {anchor_id: avdv3_017, text: "전사랑 안 붙음"}
+  - {anchor_id: avdv3_017, text: "전사 엮이지 마"}
+
+  - {anchor_id: avdv3_018, text: "cavalry 패스"}
+  - {anchor_id: avdv3_018, text: "기병 무시하고 가"}
+  - {anchor_id: avdv3_018, text: "기병 건드리지 마"}
+  - {anchor_id: avdv3_018, text: "기병 상대 X"}
+  - {anchor_id: avdv3_018, text: "기병 회피"}
+
+  - {anchor_id: avdv3_019, text: "골렘 건너뛰어"}
+  - {anchor_id: avdv3_019, text: "탱커 스킵"}
+  - {anchor_id: avdv3_019, text: "golem 넘겨"}
+  - {anchor_id: avdv3_019, text: "골렘 두고 진행"}
+  - {anchor_id: avdv3_019, text: "골렘 상대 안 함"}
+
+  - {anchor_id: avdv3_020, text: "어쌔신 건드리지 마"}
+  - {anchor_id: avdv3_020, text: "assassin 놔둬"}
+  - {anchor_id: avdv3_020, text: "암살자 손대지 마"}
+  - {anchor_id: avdv3_020, text: "어쌔신 회피"}
+  - {anchor_id: avdv3_020, text: "암살자 건들지 마"}
+
+  - {anchor_id: avdv3_021, text: "힐러 놔두고 가"}
+  - {anchor_id: avdv3_021, text: "healer 스킵"}
+  - {anchor_id: avdv3_021, text: "힐러 건너뛰고 진행"}
+  - {anchor_id: avdv3_021, text: "힐러 피하고 진격"}
+  - {anchor_id: avdv3_021, text: "힐러 패스하자"}
+
+  - {anchor_id: avdv3_022, text: "마법사 접근 금지"}
+  - {anchor_id: avdv3_022, text: "mage 회피"}
+  - {anchor_id: avdv3_022, text: "마법사 지역 피해"}
+  - {anchor_id: avdv3_022, text: "마법사 멀리"}
+  - {anchor_id: avdv3_022, text: "마법사 상대 안 함"}
+
+  - {anchor_id: avdv3_023, text: "궁수, 마법사 피해"}
+  - {anchor_id: avdv3_023, text: "archer + mage 회피"}
+  - {anchor_id: avdv3_023, text: "궁수랑 마법사 무시"}
+  - {anchor_id: avdv3_023, text: "궁수/마법사 건드리지 마"}
+  - {anchor_id: avdv3_023, text: "궁수 마법사 상대 X"}
+
+  - {anchor_id: avdv3_024, text: "전사 뒤로 돌아"}
+  - {anchor_id: avdv3_024, text: "warrior 회피하고 후방"}
+  - {anchor_id: avdv3_024, text: "전사 피해서 돌아"}
+  - {anchor_id: avdv3_024, text: "전사 우회"}
+  - {anchor_id: avdv3_024, text: "전사 피하고 진입"}
+
+  - {anchor_id: avdv3_025, text: "기병 건들지 마"}
+  - {anchor_id: avdv3_025, text: "cavalry 놔둬"}
+  - {anchor_id: avdv3_025, text: "기병 손대지 마"}
+  - {anchor_id: avdv3_025, text: "기병 회피"}
+  - {anchor_id: avdv3_025, text: "기병 상대 X"}
+
+  - {anchor_id: avdv3_026, text: "골렘, 어쌔신 회피"}
+  - {anchor_id: avdv3_026, text: "golem + assassin 무시"}
+  - {anchor_id: avdv3_026, text: "골렘 암살자 피해"}
+  - {anchor_id: avdv3_026, text: "골렘/어쌔신 패스"}
+  - {anchor_id: avdv3_026, text: "골렘이랑 어쌔신 건드리지 마"}
+
+  - {anchor_id: avdv3_027, text: "healer 교전 안 해"}
+  - {anchor_id: avdv3_027, text: "힐러 상대 X"}
+  - {anchor_id: avdv3_027, text: "힐러 회피"}
+  - {anchor_id: avdv3_027, text: "힐러 안 붙어"}
+  - {anchor_id: avdv3_027, text: "힐러 엮이지 마"}
+
+  - {anchor_id: avdv3_028, text: "궁수 후순위"}
+  - {anchor_id: avdv3_028, text: "archer 나중에"}
+  - {anchor_id: avdv3_028, text: "궁수 뒤로"}
+  - {anchor_id: avdv3_028, text: "궁수 스킵하고 다른 거"}
+  - {anchor_id: avdv3_028, text: "궁수 건너뛰고 진행"}
+
+  - {anchor_id: avdv3_029, text: "전사 교전 금지"}
+  - {anchor_id: avdv3_029, text: "warrior 회피"}
+  - {anchor_id: avdv3_029, text: "전사랑 싸우지 마"}
+  - {anchor_id: avdv3_029, text: "전사 엮이지 마"}
+  - {anchor_id: avdv3_029, text: "전사 피해"}
+
+  - {anchor_id: avdv3_030, text: "mage 놔두자"}
+  - {anchor_id: avdv3_030, text: "마법사 무시하고 진행"}
+  - {anchor_id: avdv3_030, text: "마법사 스킵"}
+  - {anchor_id: avdv3_030, text: "마법사 건드리지 말고"}
+  - {anchor_id: avdv3_030, text: "마법사 패스"}
+
+  - {anchor_id: avdv3_031, text: "assassin 스킵"}
+  - {anchor_id: avdv3_031, text: "어쌔신 건너뛰어"}
+  - {anchor_id: avdv3_031, text: "암살자 패스"}
+  - {anchor_id: avdv3_031, text: "어쌔신 우회"}
+  - {anchor_id: avdv3_031, text: "암살자 회피"}
+
+  - {anchor_id: avdv3_032, text: "기병, 전사 회피"}
+  - {anchor_id: avdv3_032, text: "cavalry + warrior 무시"}
+  - {anchor_id: avdv3_032, text: "기병이랑 전사 피해"}
+  - {anchor_id: avdv3_032, text: "기병 전사 상대 X"}
+  - {anchor_id: avdv3_032, text: "기병/전사 건드리지 마"}
+
+  - {anchor_id: avdv3_033, text: "골렘 교전 X"}
+  - {anchor_id: avdv3_033, text: "탱커 상대 안 함"}
+  - {anchor_id: avdv3_033, text: "golem 회피"}
+  - {anchor_id: avdv3_033, text: "골렘 엮이지 마"}
+  - {anchor_id: avdv3_033, text: "골렘 놔두자"}
+
+  - {anchor_id: avdv3_034, text: "힐러, 마법사 회피"}
+  - {anchor_id: avdv3_034, text: "healer + mage 무시"}
+  - {anchor_id: avdv3_034, text: "힐러랑 마법사 피해"}
+  - {anchor_id: avdv3_034, text: "힐러/마법사 상대 안 해"}
+  - {anchor_id: avdv3_034, text: "힐러 마법사 건드리지 마"}
+
+  - {anchor_id: avdv3_035, text: "archer 상대 안 해"}
+  - {anchor_id: avdv3_035, text: "궁수 피해"}
+  - {anchor_id: avdv3_035, text: "궁수 무시"}
+  - {anchor_id: avdv3_035, text: "궁수 회피"}
+  - {anchor_id: avdv3_035, text: "궁수 건들지 마"}
+
+  - {anchor_id: avdv3_036, text: "어쌔신, 힐러 회피"}
+  - {anchor_id: avdv3_036, text: "assassin + healer 무시"}
+  - {anchor_id: avdv3_036, text: "암살자 힐러 피해"}
+  - {anchor_id: avdv3_036, text: "어쌔신/힐러 상대 X"}
+  - {anchor_id: avdv3_036, text: "어쌔신이랑 힐러 건드리지 마"}
+
+  - {anchor_id: avdv3_037, text: "탱커 교전 X"}
+  - {anchor_id: avdv3_037, text: "탱 상대 안 함"}
+  - {anchor_id: avdv3_037, text: "tank 회피"}
+  - {anchor_id: avdv3_037, text: "탱커 건들지 마"}
+  - {anchor_id: avdv3_037, text: "탱 무시"}
+
+  - {anchor_id: avdv3_038, text: "마법사 후방 안 건드려"}
+  - {anchor_id: avdv3_038, text: "mage 뒷라인 회피"}
+  - {anchor_id: avdv3_038, text: "마법사 놔두자"}
+  - {anchor_id: avdv3_038, text: "마법사 무시"}
+  - {anchor_id: avdv3_038, text: "마법사 손대지 마"}
+
+  - {anchor_id: avdv3_039, text: "전사 건너뛰어"}
+  - {anchor_id: avdv3_039, text: "warrior 패스"}
+  - {anchor_id: avdv3_039, text: "전사 놔두고 뒤"}
+  - {anchor_id: avdv3_039, text: "전사 우회"}
+  - {anchor_id: avdv3_039, text: "전사 스킵하고 뒤로"}
+
+  - {anchor_id: avdv3_040, text: "cavalry 회피"}
+  - {anchor_id: avdv3_040, text: "기병 무시"}
+  - {anchor_id: avdv3_040, text: "기병 상대 안 해"}
+  - {anchor_id: avdv3_040, text: "기병 건드리지 마"}
+  - {anchor_id: avdv3_040, text: "기병 교전 X"}
+
+# === leverage_terrain (trnv3_001 ~ 040) — 200 ===
+  - {anchor_id: trnv3_001, text: "숲 활용"}
+  - {anchor_id: trnv3_001, text: "숲 안에서 전투"}
+  - {anchor_id: trnv3_001, text: "숲 이용"}
+  - {anchor_id: trnv3_001, text: "수풀 활용"}
+  - {anchor_id: trnv3_001, text: "숲 지형 써"}
+
+  - {anchor_id: trnv3_002, text: "고지 장악"}
+  - {anchor_id: trnv3_002, text: "언덕 점령"}
+  - {anchor_id: trnv3_002, text: "고지대 확보"}
+  - {anchor_id: trnv3_002, text: "높은 곳 차지"}
+  - {anchor_id: trnv3_002, text: "고지에서 대기"}
+
+  - {anchor_id: trnv3_003, text: "언덕 위 방어"}
+  - {anchor_id: trnv3_003, text: "고지 수성"}
+  - {anchor_id: trnv3_003, text: "언덕 지형 고수"}
+  - {anchor_id: trnv3_003, text: "고지 지역 유지"}
+  - {anchor_id: trnv3_003, text: "언덕 버티기"}
+
+  - {anchor_id: trnv3_004, text: "엄폐 활용"}
+  - {anchor_id: trnv3_004, text: "엄폐물 이용"}
+  - {anchor_id: trnv3_004, text: "커버 써"}
+  - {anchor_id: trnv3_004, text: "cover 활용"}
+  - {anchor_id: trnv3_004, text: "엄폐 확보"}
+
+  - {anchor_id: trnv3_005, text: "지형 활용"}
+  - {anchor_id: trnv3_005, text: "terrain 이용"}
+  - {anchor_id: trnv3_005, text: "지형 이득 봐"}
+  - {anchor_id: trnv3_005, text: "지형 유리하게"}
+  - {anchor_id: trnv3_005, text: "지형 이점 살려"}
+
+  - {anchor_id: trnv3_006, text: "숲 끼고 진행"}
+  - {anchor_id: trnv3_006, text: "숲 옆으로 붙어"}
+  - {anchor_id: trnv3_006, text: "수풀 따라 이동"}
+  - {anchor_id: trnv3_006, text: "숲 경계 활용"}
+  - {anchor_id: trnv3_006, text: "숲 라인 이용"}
+
+  - {anchor_id: trnv3_007, text: "고지대 유지 필수"}
+  - {anchor_id: trnv3_007, text: "고지 버텨"}
+  - {anchor_id: trnv3_007, text: "높은 지대 사수"}
+  - {anchor_id: trnv3_007, text: "언덕 지속 점령"}
+  - {anchor_id: trnv3_007, text: "고지 고수"}
+
+  - {anchor_id: trnv3_008, text: "지형 살린 전투"}
+  - {anchor_id: trnv3_008, text: "terrain 이득 전투"}
+  - {anchor_id: trnv3_008, text: "지형 활용 교전"}
+  - {anchor_id: trnv3_008, text: "지형 이점 전투"}
+  - {anchor_id: trnv3_008, text: "지형 써서 싸워"}
+
+  - {anchor_id: trnv3_009, text: "숲으로 끌어들여"}
+  - {anchor_id: trnv3_009, text: "수풀로 유인"}
+  - {anchor_id: trnv3_009, text: "숲 지역으로 꼬셔"}
+  - {anchor_id: trnv3_009, text: "숲 안쪽 유도"}
+  - {anchor_id: trnv3_009, text: "숲 지형으로 당겨"}
+
+  - {anchor_id: trnv3_010, text: "고지 사격"}
+  - {anchor_id: trnv3_010, text: "언덕 위 사격"}
+  - {anchor_id: trnv3_010, text: "고지대 원거리"}
+  - {anchor_id: trnv3_010, text: "높은 곳에서 사격"}
+  - {anchor_id: trnv3_010, text: "고지에서 deal"}
+
+  - {anchor_id: trnv3_011, text: "지형 효과 풀 활용"}
+  - {anchor_id: trnv3_011, text: "terrain 효과 극대화"}
+  - {anchor_id: trnv3_011, text: "지형 보너스 최대"}
+  - {anchor_id: trnv3_011, text: "지형 이점 극대"}
+  - {anchor_id: trnv3_011, text: "지형 풀 활용"}
+
+  - {anchor_id: trnv3_012, text: "지형 이용 전략"}
+  - {anchor_id: trnv3_012, text: "terrain 이용 유리"}
+  - {anchor_id: trnv3_012, text: "지형 활용해 우위"}
+  - {anchor_id: trnv3_012, text: "지형 이득"}
+  - {anchor_id: trnv3_012, text: "지형 전략"}
+
+  - {anchor_id: trnv3_013, text: "숲 매복"}
+  - {anchor_id: trnv3_013, text: "수풀 매복"}
+  - {anchor_id: trnv3_013, text: "숲에서 기습"}
+  - {anchor_id: trnv3_013, text: "숲 안 매복"}
+  - {anchor_id: trnv3_013, text: "ambush in forest"}
+
+  - {anchor_id: trnv3_014, text: "지형지물 활용"}
+  - {anchor_id: trnv3_014, text: "지물 이용"}
+  - {anchor_id: trnv3_014, text: "지형 구조물 써"}
+  - {anchor_id: trnv3_014, text: "지형지물 이득"}
+  - {anchor_id: trnv3_014, text: "구조물 엄폐"}
+
+  - {anchor_id: trnv3_015, text: "언덕 확보"}
+  - {anchor_id: trnv3_015, text: "고지 장악"}
+  - {anchor_id: trnv3_015, text: "언덕 점거"}
+  - {anchor_id: trnv3_015, text: "언덕 차지"}
+  - {anchor_id: trnv3_015, text: "hill 점령"}
+
+  - {anchor_id: trnv3_016, text: "숲 거점"}
+  - {anchor_id: trnv3_016, text: "숲 지역 확보"}
+  - {anchor_id: trnv3_016, text: "수풀 장악"}
+  - {anchor_id: trnv3_016, text: "숲 베이스"}
+  - {anchor_id: trnv3_016, text: "숲 지대 점거"}
+
+  - {anchor_id: trnv3_017, text: "고지 선점"}
+  - {anchor_id: trnv3_017, text: "언덕 먼저 장악"}
+  - {anchor_id: trnv3_017, text: "고지 먼저"}
+  - {anchor_id: trnv3_017, text: "고지대 선확보"}
+  - {anchor_id: trnv3_017, text: "높은 곳 먼저"}
+
+  - {anchor_id: trnv3_018, text: "지형 방어"}
+  - {anchor_id: trnv3_018, text: "지형 끼고 버텨"}
+  - {anchor_id: trnv3_018, text: "지형 이용 수성"}
+  - {anchor_id: trnv3_018, text: "terrain 방어"}
+  - {anchor_id: trnv3_018, text: "지형 써서 수비"}
+
+  - {anchor_id: trnv3_019, text: "숲 라인 이용"}
+  - {anchor_id: trnv3_019, text: "숲 측면 활용"}
+  - {anchor_id: trnv3_019, text: "숲 경계 써"}
+  - {anchor_id: trnv3_019, text: "수풀 라인"}
+  - {anchor_id: trnv3_019, text: "숲 가장자리 활용"}
+
+  - {anchor_id: trnv3_020, text: "언덕 올라가"}
+  - {anchor_id: trnv3_020, text: "고지 위로"}
+  - {anchor_id: trnv3_020, text: "언덕 위에서 교전"}
+  - {anchor_id: trnv3_020, text: "고지 위 전투"}
+  - {anchor_id: trnv3_020, text: "고지대 올라"}
+
+  - {anchor_id: trnv3_021, text: "엄폐 후 진입"}
+  - {anchor_id: trnv3_021, text: "커버 확보 교전"}
+  - {anchor_id: trnv3_021, text: "엄폐물 확보 후 교전"}
+  - {anchor_id: trnv3_021, text: "엄폐 잡고 싸워"}
+  - {anchor_id: trnv3_021, text: "cover 잡고 교전"}
+
+  - {anchor_id: trnv3_022, text: "평지 정면"}
+  - {anchor_id: trnv3_022, text: "지형 이용 안 함"}
+  - {anchor_id: trnv3_022, text: "평지에서 붙어"}
+  - {anchor_id: trnv3_022, text: "지형 무시 평지"}
+  - {anchor_id: trnv3_022, text: "탁 트인 곳 정면"}
+
+  - {anchor_id: trnv3_023, text: "평원 정면"}
+  - {anchor_id: trnv3_023, text: "평지 정공"}
+  - {anchor_id: trnv3_023, text: "탁 트인 전투"}
+  - {anchor_id: trnv3_023, text: "평지에서 교전"}
+  - {anchor_id: trnv3_023, text: "개활지 정면"}
+
+  - {anchor_id: trnv3_024, text: "지형 무시 정공"}
+  - {anchor_id: trnv3_024, text: "정면 돌파"}
+  - {anchor_id: trnv3_024, text: "지형 안 써 정공"}
+  - {anchor_id: trnv3_024, text: "정공법 유지"}
+  - {anchor_id: trnv3_024, text: "지형 활용 X"}
+
+  - {anchor_id: trnv3_025, text: "개활지 전투"}
+  - {anchor_id: trnv3_025, text: "평지 교전"}
+  - {anchor_id: trnv3_025, text: "열린 지형"}
+  - {anchor_id: trnv3_025, text: "탁 트인 곳 교전"}
+  - {anchor_id: trnv3_025, text: "평원 전투"}
+
+  - {anchor_id: trnv3_026, text: "숲 피하고 평지"}
+  - {anchor_id: trnv3_026, text: "수풀 회피"}
+  - {anchor_id: trnv3_026, text: "평지 위주 전투"}
+  - {anchor_id: trnv3_026, text: "숲 안 들어가"}
+  - {anchor_id: trnv3_026, text: "평야 교전"}
+
+  - {anchor_id: trnv3_027, text: "지형 보너스 포기"}
+  - {anchor_id: trnv3_027, text: "terrain 효과 X"}
+  - {anchor_id: trnv3_027, text: "지형 안 씀"}
+  - {anchor_id: trnv3_027, text: "지형 활용 안 함"}
+  - {anchor_id: trnv3_027, text: "지형 무시"}
+
+  - {anchor_id: trnv3_028, text: "엄폐 포기 돌진"}
+  - {anchor_id: trnv3_028, text: "엄폐 없이 전진"}
+  - {anchor_id: trnv3_028, text: "커버 무시 돌격"}
+  - {anchor_id: trnv3_028, text: "cover 없이 러쉬"}
+  - {anchor_id: trnv3_028, text: "엄폐 X 돌격"}
+
+  - {anchor_id: trnv3_029, text: "고지 포기"}
+  - {anchor_id: trnv3_029, text: "언덕 버리고 진격"}
+  - {anchor_id: trnv3_029, text: "고지 양보하고 전진"}
+  - {anchor_id: trnv3_029, text: "고지대 포기"}
+  - {anchor_id: trnv3_029, text: "언덕 포기 전진"}
+
+  - {anchor_id: trnv3_030, text: "평지 결판"}
+  - {anchor_id: trnv3_030, text: "평원 결투"}
+  - {anchor_id: trnv3_030, text: "개활지에서 끝내"}
+  - {anchor_id: trnv3_030, text: "탁 트인 곳 결전"}
+  - {anchor_id: trnv3_030, text: "평지에서 결판"}
+
+  - {anchor_id: trnv3_031, text: "숲길 이동"}
+  - {anchor_id: trnv3_031, text: "수풀 따라 진군"}
+  - {anchor_id: trnv3_031, text: "숲 경로 사용"}
+  - {anchor_id: trnv3_031, text: "숲 이용 이동"}
+  - {anchor_id: trnv3_031, text: "숲 길 이용"}
+
+  - {anchor_id: trnv3_032, text: "측면 지형 활용"}
+  - {anchor_id: trnv3_032, text: "지형 이용 측면"}
+  - {anchor_id: trnv3_032, text: "측면 우회 지형"}
+  - {anchor_id: trnv3_032, text: "지형 이용 flank"}
+  - {anchor_id: trnv3_032, text: "flank 지형"}
+
+  - {anchor_id: trnv3_033, text: "고지 최우선 점거"}
+  - {anchor_id: trnv3_033, text: "언덕 우선 장악"}
+  - {anchor_id: trnv3_033, text: "고지 먼저 잡아"}
+  - {anchor_id: trnv3_033, text: "고지 선점 최우선"}
+  - {anchor_id: trnv3_033, text: "고지대 최우선"}
+
+  - {anchor_id: trnv3_034, text: "숲 안 거점"}
+  - {anchor_id: trnv3_034, text: "숲 베이스 확보"}
+  - {anchor_id: trnv3_034, text: "수풀 안 진지"}
+  - {anchor_id: trnv3_034, text: "숲 내부 거점"}
+  - {anchor_id: trnv3_034, text: "숲 장악 거점"}
+
+  - {anchor_id: trnv3_035, text: "지형 유리하게 유도"}
+  - {anchor_id: trnv3_035, text: "적을 지형 쪽으로 유인"}
+  - {anchor_id: trnv3_035, text: "유리 지형 유도"}
+  - {anchor_id: trnv3_035, text: "terrain 유도"}
+  - {anchor_id: trnv3_035, text: "지형 쪽 끌고 와"}
+
+  - {anchor_id: trnv3_036, text: "엄폐 이용 접근"}
+  - {anchor_id: trnv3_036, text: "커버 따라 접근"}
+  - {anchor_id: trnv3_036, text: "엄폐물 따라 진입"}
+  - {anchor_id: trnv3_036, text: "cover 이동"}
+  - {anchor_id: trnv3_036, text: "엄폐 써서 접근"}
+
+  - {anchor_id: trnv3_037, text: "고지 방어 진형"}
+  - {anchor_id: trnv3_037, text: "언덕 방어선"}
+  - {anchor_id: trnv3_037, text: "고지 수비 구축"}
+  - {anchor_id: trnv3_037, text: "고지대 방어진"}
+  - {anchor_id: trnv3_037, text: "고지 수성 진형"}
+
+  - {anchor_id: trnv3_038, text: "숲 수비"}
+  - {anchor_id: trnv3_038, text: "숲 안 방어"}
+  - {anchor_id: trnv3_038, text: "수풀 방어"}
+  - {anchor_id: trnv3_038, text: "숲 지대 수성"}
+  - {anchor_id: trnv3_038, text: "숲 거점 수비"}
+
+  - {anchor_id: trnv3_039, text: "유리 지형 선점"}
+  - {anchor_id: trnv3_039, text: "지형 우세 확보"}
+  - {anchor_id: trnv3_039, text: "유리한 지형 먼저"}
+  - {anchor_id: trnv3_039, text: "지형 우위 확보"}
+  - {anchor_id: trnv3_039, text: "우세 지형 장악"}
+
+  - {anchor_id: trnv3_040, text: "언덕 유지"}
+  - {anchor_id: trnv3_040, text: "고지 고수"}
+  - {anchor_id: trnv3_040, text: "언덕 지형 유지"}
+  - {anchor_id: trnv3_040, text: "언덕 지키기"}
+  - {anchor_id: trnv3_040, text: "hill 유지"}
+
+# === diversity (divv3_001 ~ 040) — 200 ===
+  - {anchor_id: divv3_001, text: "여러 유닛 섞어"}
+  - {anchor_id: divv3_001, text: "다양하게 구성"}
+  - {anchor_id: divv3_001, text: "여러 종류 조합"}
+  - {anchor_id: divv3_001, text: "다양 편성"}
+  - {anchor_id: divv3_001, text: "섞어서 편성"}
+
+  - {anchor_id: divv3_002, text: "여러 종류 포함"}
+  - {anchor_id: divv3_002, text: "다 쓰자"}
+  - {anchor_id: divv3_002, text: "종류 다양하게"}
+  - {anchor_id: divv3_002, text: "여러 타입 다 넣어"}
+  - {anchor_id: divv3_002, text: "모든 종류"}
+
+  - {anchor_id: divv3_003, text: "한 종류 집중"}
+  - {anchor_id: divv3_003, text: "같은 유닛만"}
+  - {anchor_id: divv3_003, text: "단일 종류"}
+  - {anchor_id: divv3_003, text: "한 타입만 뽑아"}
+  - {anchor_id: divv3_003, text: "하나만 뽑아"}
+
+  - {anchor_id: divv3_004, text: "단일 유닛"}
+  - {anchor_id: divv3_004, text: "한 종류 빌드"}
+  - {anchor_id: divv3_004, text: "solo type 구성"}
+  - {anchor_id: divv3_004, text: "한 종류 편성"}
+  - {anchor_id: divv3_004, text: "단일 타입"}
+
+  - {anchor_id: divv3_005, text: "다양한 조합"}
+  - {anchor_id: divv3_005, text: "조합 섞어"}
+  - {anchor_id: divv3_005, text: "다채 조합"}
+  - {anchor_id: divv3_005, text: "다양 조합"}
+  - {anchor_id: divv3_005, text: "조합 다양"}
+
+  - {anchor_id: divv3_006, text: "통일된 구성"}
+  - {anchor_id: divv3_006, text: "같은 거로만"}
+  - {anchor_id: divv3_006, text: "한 유닛 통일"}
+  - {anchor_id: divv3_006, text: "동일 유닛 편성"}
+  - {anchor_id: divv3_006, text: "같은 타입"}
+
+  - {anchor_id: divv3_007, text: "다양 타입"}
+  - {anchor_id: divv3_007, text: "여러 종류 골고루"}
+  - {anchor_id: divv3_007, text: "모든 타입 섞어"}
+  - {anchor_id: divv3_007, text: "타입 골고루 편성"}
+  - {anchor_id: divv3_007, text: "다양성 있게"}
+
+  - {anchor_id: divv3_008, text: "단일 타입 스팸"}
+  - {anchor_id: divv3_008, text: "한 종류 스팸"}
+  - {anchor_id: divv3_008, text: "같은 유닛 스팸"}
+  - {anchor_id: divv3_008, text: "한 종류만 쏟아"}
+  - {anchor_id: divv3_008, text: "동일 유닛 스팸"}
+
+  - {anchor_id: divv3_009, text: "유닛 다양"}
+  - {anchor_id: divv3_009, text: "종류 여러 개"}
+  - {anchor_id: divv3_009, text: "다양 유닛"}
+  - {anchor_id: divv3_009, text: "여러 유닛 타입"}
+  - {anchor_id: divv3_009, text: "종류 다양하게"}
+
+  - {anchor_id: divv3_010, text: "한 종류 다량"}
+  - {anchor_id: divv3_010, text: "같은 거 많이"}
+  - {anchor_id: divv3_010, text: "단일 종류 대량"}
+  - {anchor_id: divv3_010, text: "동일 유닛 많이"}
+  - {anchor_id: divv3_010, text: "종류 적게"}
+
+  - {anchor_id: divv3_011, text: "균형 잡힌 조합"}
+  - {anchor_id: divv3_011, text: "밸런스 편성"}
+  - {anchor_id: divv3_011, text: "균형 구성"}
+  - {anchor_id: divv3_011, text: "균형 조합"}
+  - {anchor_id: divv3_011, text: "밸런스 있게"}
+
+  - {anchor_id: divv3_012, text: "범용 편성"}
+  - {anchor_id: divv3_012, text: "범용적 조합"}
+  - {anchor_id: divv3_012, text: "만능 조합"}
+  - {anchor_id: divv3_012, text: "일반적인 조합"}
+  - {anchor_id: divv3_012, text: "표준 조합"}
+
+  - {anchor_id: divv3_013, text: "단조 구성"}
+  - {anchor_id: divv3_013, text: "단순 빌드"}
+  - {anchor_id: divv3_013, text: "한 종류 단조"}
+  - {anchor_id: divv3_013, text: "단조로운 빌드"}
+  - {anchor_id: divv3_013, text: "단일 단조"}
+
+  - {anchor_id: divv3_014, text: "다채 편성"}
+  - {anchor_id: divv3_014, text: "다채롭게"}
+  - {anchor_id: divv3_014, text: "다양 편성"}
+  - {anchor_id: divv3_014, text: "다채 구성"}
+  - {anchor_id: divv3_014, text: "다양하게"}
+
+  - {anchor_id: divv3_015, text: "한두 타입"}
+  - {anchor_id: divv3_015, text: "1-2 종류만"}
+  - {anchor_id: divv3_015, text: "적은 종류"}
+  - {anchor_id: divv3_015, text: "두세 종류만"}
+  - {anchor_id: divv3_015, text: "몇 종류만"}
+
+  - {anchor_id: divv3_016, text: "다양성 최대"}
+  - {anchor_id: divv3_016, text: "다양성 높게"}
+  - {anchor_id: divv3_016, text: "최대 다양"}
+  - {anchor_id: divv3_016, text: "극한 다양"}
+  - {anchor_id: divv3_016, text: "다양성 MAX"}
+
+  - {anchor_id: divv3_017, text: "단일화"}
+  - {anchor_id: divv3_017, text: "하나로 통일"}
+  - {anchor_id: divv3_017, text: "한 종류 집약"}
+  - {anchor_id: divv3_017, text: "단일 집중"}
+  - {anchor_id: divv3_017, text: "모노 빌드"}
+
+  - {anchor_id: divv3_018, text: "유닛 혼합"}
+  - {anchor_id: divv3_018, text: "여러 유닛 혼성"}
+  - {anchor_id: divv3_018, text: "다종 혼합"}
+  - {anchor_id: divv3_018, text: "혼성 편성"}
+  - {anchor_id: divv3_018, text: "mix 편성"}
+
+  - {anchor_id: divv3_019, text: "모노 구성"}
+  - {anchor_id: divv3_019, text: "솔로 타입"}
+  - {anchor_id: divv3_019, text: "mono build"}
+  - {anchor_id: divv3_019, text: "한 종류 빌드"}
+  - {anchor_id: divv3_019, text: "단일 타입 빌드"}
+
+  - {anchor_id: divv3_020, text: "다양 배치"}
+  - {anchor_id: divv3_020, text: "골고루 배치"}
+  - {anchor_id: divv3_020, text: "다양하게 배치"}
+  - {anchor_id: divv3_020, text: "여러 타입 배치"}
+  - {anchor_id: divv3_020, text: "다양 편성 배치"}
+
+  - {anchor_id: divv3_021, text: "통일 구성"}
+  - {anchor_id: divv3_021, text: "종류 고정"}
+  - {anchor_id: divv3_021, text: "하나로 통일"}
+  - {anchor_id: divv3_021, text: "한 종류 고정"}
+  - {anchor_id: divv3_021, text: "동일 종류"}
+
+  - {anchor_id: divv3_022, text: "다종다양"}
+  - {anchor_id: divv3_022, text: "풀 다양"}
+  - {anchor_id: divv3_022, text: "종류 풍부"}
+  - {anchor_id: divv3_022, text: "다양성 풍부"}
+  - {anchor_id: divv3_022, text: "다양 풍부 편성"}
+
+  - {anchor_id: divv3_023, text: "한 유닛 집약"}
+  - {anchor_id: divv3_023, text: "단일 집중"}
+  - {anchor_id: divv3_023, text: "한 종류 집중"}
+  - {anchor_id: divv3_023, text: "하나 집중"}
+  - {anchor_id: divv3_023, text: "한 유닛 올인"}
+
+  - {anchor_id: divv3_024, text: "유닛 폭넓게"}
+  - {anchor_id: divv3_024, text: "구성 범위 넓게"}
+  - {anchor_id: divv3_024, text: "다양한 종류 편성"}
+  - {anchor_id: divv3_024, text: "폭넓은 편성"}
+  - {anchor_id: divv3_024, text: "범위 넓은 구성"}
+
+  - {anchor_id: divv3_025, text: "간단 구성"}
+  - {anchor_id: divv3_025, text: "단순 편성"}
+  - {anchor_id: divv3_025, text: "기본 구성"}
+  - {anchor_id: divv3_025, text: "simple build"}
+  - {anchor_id: divv3_025, text: "단조 편성"}
+
+  - {anchor_id: divv3_026, text: "복합 조합"}
+  - {anchor_id: divv3_026, text: "복합 구성"}
+  - {anchor_id: divv3_026, text: "다양 복합"}
+  - {anchor_id: divv3_026, text: "복합 타입"}
+  - {anchor_id: divv3_026, text: "복합 편성"}
+
+  - {anchor_id: divv3_027, text: "완전 다양"}
+  - {anchor_id: divv3_027, text: "full 다양"}
+  - {anchor_id: divv3_027, text: "최고 다양성"}
+  - {anchor_id: divv3_027, text: "극한 다양성"}
+  - {anchor_id: divv3_027, text: "다양 풀옵"}
+
+  - {anchor_id: divv3_028, text: "스팸 전략"}
+  - {anchor_id: divv3_028, text: "한 종류 스팸"}
+  - {anchor_id: divv3_028, text: "같은 유닛 스팸"}
+  - {anchor_id: divv3_028, text: "단일 스팸"}
+  - {anchor_id: divv3_028, text: "한 유닛 쏟아"}
+
+  - {anchor_id: divv3_029, text: "유닛 풀 넓게"}
+  - {anchor_id: divv3_029, text: "유닛 선택 풍부"}
+  - {anchor_id: divv3_029, text: "종류 많이 써"}
+  - {anchor_id: divv3_029, text: "다양한 pool"}
+  - {anchor_id: divv3_029, text: "유닛 풀 다양"}
+
+  - {anchor_id: divv3_030, text: "한 가지 집중"}
+  - {anchor_id: divv3_030, text: "하나로 밀어"}
+  - {anchor_id: divv3_030, text: "한 유닛 밀어"}
+  - {anchor_id: divv3_030, text: "단일 푸쉬"}
+  - {anchor_id: divv3_030, text: "한 종류 밀어붙여"}
+
+  - {anchor_id: divv3_031, text: "다양성 극대"}
+  - {anchor_id: divv3_031, text: "다양 최대치"}
+  - {anchor_id: divv3_031, text: "다양성 극한"}
+  - {anchor_id: divv3_031, text: "다양성 풀"}
+  - {anchor_id: divv3_031, text: "유닛 다양 최대"}
+
+  - {anchor_id: divv3_032, text: "동일 유닛 구성"}
+  - {anchor_id: divv3_032, text: "같은 것 반복"}
+  - {anchor_id: divv3_032, text: "동일 종류 반복"}
+  - {anchor_id: divv3_032, text: "같은 유닛 반복"}
+  - {anchor_id: divv3_032, text: "반복 편성"}
+
+  - {anchor_id: divv3_033, text: "이것저것 다 편성"}
+  - {anchor_id: divv3_033, text: "다 넣기"}
+  - {anchor_id: divv3_033, text: "여러 가지 다"}
+  - {anchor_id: divv3_033, text: "종류 다 넣어"}
+  - {anchor_id: divv3_033, text: "잡다 편성"}
+
+  - {anchor_id: divv3_034, text: "하나만 밀기"}
+  - {anchor_id: divv3_034, text: "한 종류로 밀어"}
+  - {anchor_id: divv3_034, text: "단일 푸쉬"}
+  - {anchor_id: divv3_034, text: "하나만 쏟아"}
+  - {anchor_id: divv3_034, text: "하나로 공세"}
+
+  - {anchor_id: divv3_035, text: "섞어 구성"}
+  - {anchor_id: divv3_035, text: "다양 믹스"}
+  - {anchor_id: divv3_035, text: "mix up 편성"}
+  - {anchor_id: divv3_035, text: "구성 섞기"}
+  - {anchor_id: divv3_035, text: "여러 종류 섞어"}
+
+  - {anchor_id: divv3_036, text: "종족 통일"}
+  - {anchor_id: divv3_036, text: "한 종류 고정"}
+  - {anchor_id: divv3_036, text: "동일 종족"}
+  - {anchor_id: divv3_036, text: "종류 고정 편성"}
+  - {anchor_id: divv3_036, text: "한 종족만"}
+
+  - {anchor_id: divv3_037, text: "조합 풍부"}
+  - {anchor_id: divv3_037, text: "풍부한 조합"}
+  - {anchor_id: divv3_037, text: "조합 다양"}
+  - {anchor_id: divv3_037, text: "풍부 편성"}
+  - {anchor_id: divv3_037, text: "조합 다채"}
+
+  - {anchor_id: divv3_038, text: "단일 편성"}
+  - {anchor_id: divv3_038, text: "solo build"}
+  - {anchor_id: divv3_038, text: "한 종류 빌드"}
+  - {anchor_id: divv3_038, text: "단일 구성"}
+  - {anchor_id: divv3_038, text: "단일 빌드 편성"}
+
+  - {anchor_id: divv3_039, text: "멀티 타입"}
+  - {anchor_id: divv3_039, text: "다중 타입 편성"}
+  - {anchor_id: divv3_039, text: "여러 타입 편성"}
+  - {anchor_id: divv3_039, text: "multi type 편성"}
+  - {anchor_id: divv3_039, text: "다중 타입"}
+
+  - {anchor_id: divv3_040, text: "종류 최대"}
+  - {anchor_id: divv3_040, text: "유닛 종류 풍부"}
+  - {anchor_id: divv3_040, text: "종류 극대"}
+  - {anchor_id: divv3_040, text: "타입 최대"}
+  - {anchor_id: divv3_040, text: "최대 다양성"}

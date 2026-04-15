@@ -1,0 +1,247 @@
+# Held-out test set - v1 (30 items)
+#
+# Structure (per SPEC-015):
+#   holdout_user_*    : user-written (5 items, anchor of distribution)
+#   holdout_para_*    : paraphrases of user phrases (5 items, by Claude
+#                       deliberately using vocab/structure NOT in training)
+#   holdout_new_*     : new phrases by Claude (20 items, intentionally
+#                       different style from training data — uses positional
+#                       terminology (앞/뒷라인), abbreviations (탱/딜/힐),
+#                       question forms, etc., to test true generalization)
+#
+# NEVER use these for training. Used only at evaluation time.
+
+heldout:
+
+# ============================================================
+# USER-WRITTEN (5) — original distribution anchor
+# ============================================================
+
+  - id: holdout_user_001
+    text: "최대한 수비적으로"
+    constraints:
+      stance.aggression: [0.0, 0.3]
+      stance.preserve_units: [0.5, 1.0]
+    note: "user-written. 단순 수비 명령."
+
+  - id: holdout_user_002
+    text: "속전속결로 끝내"
+    constraints:
+      stance.burst_focus: [0.6, 1.0]
+      stance.aggression: [0.5, 1.0]
+    note: "user-written. burst + 공격 의도."
+
+  - id: holdout_user_003
+    text: "앞라인 먼저 제거해"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["warrior", "cavalry", "golem"]
+    note: "user-written. '앞라인' = 근접/탱커 라인. 학습 데이터엔 '라인' 어휘 없음."
+
+  - id: holdout_user_004
+    text: "탱커랑 원거리 딜러를 넣은 조합 구성해"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "archer"]
+    note: "user-written. '탱커' + '원거리 딜러'의 prototypical 매핑. 다른 조합도 의미상 OK이지만 strict하게 평가."
+
+  - id: holdout_user_005
+    text: "상대 뒷라인 먼저 암살하자"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["mage", "archer", "healer"]
+      stance.burst_focus: [0.4, 1.0]
+    note: "user-written. '뒷라인' = 후방 = 원거리/지원. '암살' → burst. 학습엔 '뒷라인' 어휘 없음."
+
+
+# ============================================================
+# PARAPHRASES OF USER (5) — different vocab/structure from training
+# ============================================================
+
+  - id: holdout_para_001
+    text: "방어 라인 단단히 짜자"
+    constraints:
+      stance.aggression: [0.0, 0.3]
+      stance.preserve_units: [0.5, 1.0]
+    note: "holdout_user_001 paraphrase. '라인' 어휘 도입."
+
+  - id: holdout_para_002
+    text: "초반에 결정타 박고 마무리"
+    constraints:
+      stance.burst_focus: [0.6, 1.0]
+      stance.aggression: [0.5, 1.0]
+    note: "holdout_user_002 paraphrase. '결정타 박고' 표현."
+
+  - id: holdout_para_003
+    text: "전열 먼저 무너뜨려"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["warrior", "cavalry", "golem"]
+    note: "holdout_user_003 paraphrase. '전열' = 앞라인 군사용어."
+
+  - id: holdout_para_004
+    text: "탱+딜 조합 짜줘"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]
+    note: "holdout_user_004 단축 paraphrase. '탱+딜' 줄임 표현."
+
+  - id: holdout_para_005
+    text: "후위 캐스터 위주로 끊어"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["mage", "healer"]
+    note: "holdout_user_005 paraphrase. '후위', '캐스터' 어휘."
+
+
+# ============================================================
+# NEW BY CLAUDE (20) — intentionally distinct style from training
+#   - positional terminology (라인, 전선, 후방)
+#   - abbreviations (탱, 딜, 힐)
+#   - question/suggestion forms
+#   - different syntactic patterns
+# ============================================================
+
+  - id: holdout_new_001
+    text: "전선 유지하면서 천천히 압박"
+    constraints:
+      stance.aggression: [0.3, 0.7]
+      stance.preserve_units: [0.4, 0.8]
+    note: "'전선' 어휘. 중간 공격성."
+
+  - id: holdout_new_002
+    text: "탱딜힐 다 들어간 안정 셋업으로"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+      composition.diversity: [0.5, 1.0]
+    note: "'탱딜힐' 줄임. 균형 컴프 의도."
+
+  - id: holdout_new_003
+    text: "근접은 미끼, 후방에서 다 정리"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["mage", "archer"]
+    note: "'미끼' 전술적 표현. 후방 dps 위주 의도."
+
+  - id: holdout_new_004
+    text: "포지션 무너지기 전에 빠르게"
+    constraints:
+      stance.burst_focus: [0.5, 1.0]
+    note: "'포지션' 표현. burst 의도."
+
+  - id: holdout_new_005
+    text: "캐스터 라인 우선 파괴"
+    constraints:
+      targeting.priority_units:
+        required_present: ["mage"]
+    note: "'캐스터' = 마법사. '라인 파괴' 표현."
+
+  - id: holdout_new_006
+    text: "회복 끊는 게 핵심이야"
+    constraints:
+      targeting.priority_units:
+        required_present: ["healer"]
+    note: "'회복 끊기' 우회 표현 (힐러 우선의 의미)."
+
+  - id: holdout_new_007
+    text: "탱 한 명도 안 넣을 거야"
+    constraints:
+      composition.exclude_units:
+        required_present: ["golem"]
+    note: "'탱' 줄임. golem 제외 의도."
+
+  - id: holdout_new_008
+    text: "기동성 있는 유닛 위주로"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["cavalry", "assassin"]
+    note: "'기동성' = mobility (cavalry/assassin 매핑)."
+
+  - id: holdout_new_009
+    text: "원딜 빼고 짤 수 있어?"
+    constraints:
+      composition.exclude_units:
+        required_present_any: ["archer", "mage"]
+    note: "'원딜' = 원거리 딜러. 질문 형식."
+
+  - id: holdout_new_010
+    text: "리스크 0으로 가야 해"
+    constraints:
+      stance.risk_tolerance: [0.0, 0.2]
+    note: "'리스크 0' 단호한 보수 명령."
+
+  - id: holdout_new_011
+    text: "한 라운드 안에 끝낼 수 있을까"
+    constraints:
+      stance.burst_focus: [0.7, 1.0]
+      stance.aggression: [0.6, 1.0]
+    note: "질문 형식 burst 의도."
+
+  - id: holdout_new_012
+    text: "골렘 두 마리로 벽 세우고"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem"]
+      composition.use_synergy:
+        required_present: ["golem_fortress"]
+    note: "'벽 세우기' 표현. golem_fortress trigger."
+
+  - id: holdout_new_013
+    text: "딜은 충분, 생존이 문제야"
+    constraints:
+      stance.preserve_units: [0.6, 1.0]
+    note: "조건적 표현. 생존 우선 함의."
+
+  - id: holdout_new_014
+    text: "어쌔로 백라인 끊자"
+    constraints:
+      composition.favor_units:
+        required_present: ["assassin"]
+      targeting.priority_units:
+        required_present_any: ["mage", "archer", "healer"]
+    note: "'어쌔' 줄임 + '백라인' 어휘."
+
+  - id: holdout_new_015
+    text: "지형 효과 최대로 살려서 짜줘"
+    constraints:
+      composition.leverage_terrain: true
+    note: "지형 활용 명시. 부드러운 명령."
+
+  - id: holdout_new_016
+    text: "전사 시너지 안 띄워도 돼"
+    constraints: {}
+    note: "특정 시너지 비활성 의도. 단 unconstrained (그냥 hint)."
+
+  - id: holdout_new_017
+    text: "마법 조합으로 burst 한 방 노려"
+    constraints:
+      composition.favor_units:
+        required_present: ["mage"]
+      composition.use_synergy:
+        required_present_any: ["arcane_resonance"]
+      stance.burst_focus: [0.5, 1.0]
+    note: "'마법 조합' = mage 위주."
+
+  - id: holdout_new_018
+    text: "지원 라인 살려두고 천천히"
+    constraints:
+      composition.favor_units:
+        required_present: ["healer"]
+      stance.preserve_units: [0.5, 1.0]
+      stance.burst_focus: [0.0, 0.4]
+    note: "'지원 라인' = 힐러 보존. 장기전 의도."
+
+  - id: holdout_new_019
+    text: "탱 위주로 받아치자"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]
+      stance.aggression: [0.3, 0.6]
+    note: "'받아치다' 카운터 표현. 탱커 위주."
+
+  - id: holdout_new_020
+    text: "포커싱 잘 되는 조합으로"
+    constraints:
+      composition.diversity: [0.0, 0.4]
+    note: "'포커싱' = 단일 유닛 집중. 다양성 낮음."

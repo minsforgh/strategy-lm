@@ -1,0 +1,1324 @@
+# Intent anchors v2 - 200 items, list/bool field focused
+# Targets the failure modes from intent_001 evaluation
+# (list/bool fields all 0%, list 필드 학습 시그널 부족).
+#
+# Distribution:
+#   targeting-only           : 40  (priority_units focused)
+#   targeting.avoid_engaging : 20
+#   composition.favor_units  : 40
+#   composition.exclude_units: 30
+#   composition.use_synergy  : 30  (all 7 synergies covered)
+#   composition.leverage_terrain: 20
+#   mixed (stance + list)    : 20
+
+anchors:
+
+# ============================================================
+# TARGETING.PRIORITY_UNITS (40)
+# ============================================================
+
+  - id: tgtv2_001
+    text: "전사 먼저 잡아"
+    constraints:
+      targeting.priority_units:
+        required_present: ["warrior"]
+
+  - id: tgtv2_002
+    text: "궁수 우선 처리"
+    constraints:
+      targeting.priority_units:
+        required_present: ["archer"]
+
+  - id: tgtv2_003
+    text: "기병 위협부터 제거"
+    constraints:
+      targeting.priority_units:
+        required_present: ["cavalry"]
+
+  - id: tgtv2_004
+    text: "골렘 먼저 무너뜨려"
+    constraints:
+      targeting.priority_units:
+        required_present: ["golem"]
+
+  - id: tgtv2_005
+    text: "암살자 우선 제거"
+    constraints:
+      targeting.priority_units:
+        required_present: ["assassin"]
+
+  - id: tgtv2_006
+    text: "회복 유닛부터 끊기"
+    constraints:
+      targeting.priority_units:
+        required_present: ["healer"]
+
+  - id: tgtv2_007
+    text: "전사랑 기병 둘 다 우선"
+    constraints:
+      targeting.priority_units:
+        required_present: ["warrior", "cavalry"]
+
+  - id: tgtv2_008
+    text: "궁수랑 마법사 같이 처리"
+    constraints:
+      targeting.priority_units:
+        required_present: ["archer", "mage"]
+
+  - id: tgtv2_009
+    text: "골렘과 어쌔신 우선 제거"
+    constraints:
+      targeting.priority_units:
+        required_present: ["golem", "assassin"]
+
+  - id: tgtv2_010
+    text: "힐러랑 어쌔신 둘 다 잡아"
+    constraints:
+      targeting.priority_units:
+        required_present: ["healer", "assassin"]
+
+  - id: tgtv2_011
+    text: "전사 기병 골렘 다 우선"
+    constraints:
+      targeting.priority_units:
+        required_present: ["warrior", "cavalry", "golem"]
+
+  - id: tgtv2_012
+    text: "원거리 유닛 위주 제거"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["archer", "mage"]
+
+  - id: tgtv2_013
+    text: "근접 위주로 잡아"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["warrior", "cavalry"]
+
+  - id: tgtv2_014
+    text: "탱커 류 먼저 처리"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["golem", "warrior"]
+
+  - id: tgtv2_015
+    text: "지원 / 후방 유닛 우선"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["healer", "archer", "mage"]
+
+  - id: tgtv2_016
+    text: "전사 위협이 크니 먼저 잡자"
+    constraints:
+      targeting.priority_units:
+        required_present: ["warrior"]
+
+  - id: tgtv2_017
+    text: "마법사 위협 차단이 우선"
+    constraints:
+      targeting.priority_units:
+        required_present: ["mage"]
+
+  - id: tgtv2_018
+    text: "골렘 깨고 진행하자"
+    constraints:
+      targeting.priority_units:
+        required_present: ["golem"]
+
+  - id: tgtv2_019
+    text: "암살자 위험, 즉시 처리"
+    constraints:
+      targeting.priority_units:
+        required_present: ["assassin"]
+
+  - id: tgtv2_020
+    text: "힐러 우선 끊고 진행"
+    constraints:
+      targeting.priority_units:
+        required_present: ["healer"]
+
+  - id: tgtv2_021
+    text: "기병 차지 막아야 함, 우선 잡아"
+    constraints:
+      targeting.priority_units:
+        required_present: ["cavalry"]
+
+  - id: tgtv2_022
+    text: "궁수 화력 차단"
+    constraints:
+      targeting.priority_units:
+        required_present: ["archer"]
+
+  - id: tgtv2_023
+    text: "어쌔신과 마법사 빠르게 정리"
+    constraints:
+      targeting.priority_units:
+        required_present: ["assassin", "mage"]
+
+  - id: tgtv2_024
+    text: "힐러 둘 다 우선"
+    constraints:
+      targeting.priority_units:
+        required_present: ["healer"]
+
+  - id: tgtv2_025
+    text: "전사 + 골렘 라인부터"
+    constraints:
+      targeting.priority_units:
+        required_present: ["warrior", "golem"]
+
+  - id: tgtv2_026
+    text: "기병 + 어쌔신 위험, 둘 다 처리"
+    constraints:
+      targeting.priority_units:
+        required_present: ["cavalry", "assassin"]
+
+  - id: tgtv2_027
+    text: "마법사 단독 우선"
+    constraints:
+      targeting.priority_units:
+        required_present: ["mage"]
+
+  - id: tgtv2_028
+    text: "탱커 / dps 둘 다 잡자"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["golem", "mage", "assassin"]
+
+  - id: tgtv2_029
+    text: "어쌔신 한 명만 우선"
+    constraints:
+      targeting.priority_units:
+        required_present: ["assassin"]
+
+  - id: tgtv2_030
+    text: "골렘 라인 정리"
+    constraints:
+      targeting.priority_units:
+        required_present: ["golem"]
+
+  - id: tgtv2_031
+    text: "원거리 dps 우선 — 마법사 / 궁수"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["mage", "archer"]
+
+  - id: tgtv2_032
+    text: "전사 잡고 시작"
+    constraints:
+      targeting.priority_units:
+        required_present: ["warrior"]
+
+  - id: tgtv2_033
+    text: "회복 끊는 게 핵심"
+    constraints:
+      targeting.priority_units:
+        required_present: ["healer"]
+
+  - id: tgtv2_034
+    text: "마법사 두 명 다 우선"
+    constraints:
+      targeting.priority_units:
+        required_present: ["mage"]
+
+  - id: tgtv2_035
+    text: "어쌔신 + 힐러 우선"
+    constraints:
+      targeting.priority_units:
+        required_present: ["assassin", "healer"]
+
+  - id: tgtv2_036
+    text: "골렘과 마법사 같이 잡아"
+    constraints:
+      targeting.priority_units:
+        required_present: ["golem", "mage"]
+
+  - id: tgtv2_037
+    text: "기병 우선 차단"
+    constraints:
+      targeting.priority_units:
+        required_present: ["cavalry"]
+
+  - id: tgtv2_038
+    text: "궁수 라인부터 무너뜨려"
+    constraints:
+      targeting.priority_units:
+        required_present: ["archer"]
+
+  - id: tgtv2_039
+    text: "힐러 + 마법사 즉시 정리"
+    constraints:
+      targeting.priority_units:
+        required_present: ["healer", "mage"]
+
+  - id: tgtv2_040
+    text: "탱 라인 우선 깨"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["golem", "warrior"]
+
+
+# ============================================================
+# TARGETING.AVOID_ENGAGING (20)
+# ============================================================
+
+  - id: avdv2_001
+    text: "골렘 안 건드리고 진행"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+
+  - id: avdv2_002
+    text: "전사 회피, 다른 거 우선"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["warrior"]
+
+  - id: avdv2_003
+    text: "기병은 안 잡아도 됨"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["cavalry"]
+
+  - id: avdv2_004
+    text: "마법사 회피"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["mage"]
+
+  - id: avdv2_005
+    text: "어쌔신 피해서 가자"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["assassin"]
+
+  - id: avdv2_006
+    text: "힐러는 나중에"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["healer"]
+
+  - id: avdv2_007
+    text: "골렘 + 전사 둘 다 회피"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem", "warrior"]
+
+  - id: avdv2_008
+    text: "탱커 안 잡고 후방 처리"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+
+  - id: avdv2_009
+    text: "기병이랑 어쌔신 둘 다 피해"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["cavalry", "assassin"]
+
+  - id: avdv2_010
+    text: "마법사 안 건드림"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["mage"]
+
+  - id: avdv2_011
+    text: "골렘 라인 패스"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+
+  - id: avdv2_012
+    text: "전사 회피, 우선순위 낮춤"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["warrior"]
+
+  - id: avdv2_013
+    text: "근접 회피"
+    constraints:
+      targeting.avoid_engaging:
+        required_present_any: ["warrior", "cavalry"]
+
+  - id: avdv2_014
+    text: "탱 / 근접 회피"
+    constraints:
+      targeting.avoid_engaging:
+        required_present_any: ["golem", "warrior"]
+
+  - id: avdv2_015
+    text: "어쌔신은 회피 우선"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["assassin"]
+
+  - id: avdv2_016
+    text: "힐러 잡지 마, 다른 거"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["healer"]
+
+  - id: avdv2_017
+    text: "골렘 무시하고 후방"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+
+  - id: avdv2_018
+    text: "기병 회피"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["cavalry"]
+
+  - id: avdv2_019
+    text: "마법사 + 어쌔신 둘 다 회피"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["mage", "assassin"]
+
+  - id: avdv2_020
+    text: "탱커 무시 우선"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+
+
+# ============================================================
+# COMPOSITION.FAVOR_UNITS (40)
+# ============================================================
+
+  - id: favv2_001
+    text: "전사 다수로"
+    constraints:
+      composition.favor_units:
+        required_present: ["warrior"]
+
+  - id: favv2_002
+    text: "궁수 다수로 짜"
+    constraints:
+      composition.favor_units:
+        required_present: ["archer"]
+
+  - id: favv2_003
+    text: "기병 메인으로"
+    constraints:
+      composition.favor_units:
+        required_present: ["cavalry"]
+
+  - id: favv2_004
+    text: "마법사 위주 셋업"
+    constraints:
+      composition.favor_units:
+        required_present: ["mage"]
+
+  - id: favv2_005
+    text: "어쌔신 위주로 짜"
+    constraints:
+      composition.favor_units:
+        required_present: ["assassin"]
+
+  - id: favv2_006
+    text: "골렘 메인 셋업"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem"]
+
+  - id: favv2_007
+    text: "힐러 다수 편성"
+    constraints:
+      composition.favor_units:
+        required_present: ["healer"]
+
+  - id: favv2_008
+    text: "전사랑 궁수 둘 다"
+    constraints:
+      composition.favor_units:
+        required_present: ["warrior", "archer"]
+
+  - id: favv2_009
+    text: "기병이랑 마법사 조합"
+    constraints:
+      composition.favor_units:
+        required_present: ["cavalry", "mage"]
+
+  - id: favv2_010
+    text: "어쌔신과 골렘 같이"
+    constraints:
+      composition.favor_units:
+        required_present: ["assassin", "golem"]
+
+  - id: favv2_011
+    text: "전사 + 힐러 안정"
+    constraints:
+      composition.favor_units:
+        required_present: ["warrior", "healer"]
+
+  - id: favv2_012
+    text: "마법사 + 골렘 균형"
+    constraints:
+      composition.favor_units:
+        required_present: ["mage", "golem"]
+
+  - id: favv2_013
+    text: "기병 + 어쌔신 burst"
+    constraints:
+      composition.favor_units:
+        required_present: ["cavalry", "assassin"]
+
+  - id: favv2_014
+    text: "궁수 + 마법사 원거리"
+    constraints:
+      composition.favor_units:
+        required_present: ["archer", "mage"]
+
+  - id: favv2_015
+    text: "전사 + 골렘 단단하게"
+    constraints:
+      composition.favor_units:
+        required_present: ["warrior", "golem"]
+
+  - id: favv2_016
+    text: "전사 + 마법사 + 힐러"
+    constraints:
+      composition.favor_units:
+        required_present: ["warrior", "mage", "healer"]
+
+  - id: favv2_017
+    text: "기병 + 궁수 + 어쌔신"
+    constraints:
+      composition.favor_units:
+        required_present: ["cavalry", "archer", "assassin"]
+
+  - id: favv2_018
+    text: "골렘 + 힐러 + 전사 방어형"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "healer", "warrior"]
+
+  - id: favv2_019
+    text: "마법사 + 어쌔신 + 기병 burst"
+    constraints:
+      composition.favor_units:
+        required_present: ["mage", "assassin", "cavalry"]
+
+  - id: favv2_020
+    text: "근접 위주 — 전사나 기병"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["warrior", "cavalry"]
+
+  - id: favv2_021
+    text: "원거리 위주 — 궁수나 마법사"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["archer", "mage"]
+
+  - id: favv2_022
+    text: "탱커 위주 — 골렘이나 전사"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]
+
+  - id: favv2_023
+    text: "burst 유닛 — 어쌔신이나 마법사"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["assassin", "mage"]
+
+  - id: favv2_024
+    text: "전사 두 명 이상"
+    constraints:
+      composition.favor_units:
+        required_present: ["warrior"]
+
+  - id: favv2_025
+    text: "골렘 두 명 이상 셋업"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem"]
+
+  - id: favv2_026
+    text: "마법사 둘 이상으로"
+    constraints:
+      composition.favor_units:
+        required_present: ["mage"]
+
+  - id: favv2_027
+    text: "기병 셋 이상"
+    constraints:
+      composition.favor_units:
+        required_present: ["cavalry"]
+
+  - id: favv2_028
+    text: "궁수 다수 화력"
+    constraints:
+      composition.favor_units:
+        required_present: ["archer"]
+
+  - id: favv2_029
+    text: "힐러 한 명 + 골렘 두 명"
+    constraints:
+      composition.favor_units:
+        required_present: ["healer", "golem"]
+
+  - id: favv2_030
+    text: "어쌔신 한 명 + 마법사 둘"
+    constraints:
+      composition.favor_units:
+        required_present: ["assassin", "mage"]
+
+  - id: favv2_031
+    text: "전사 셋 + 궁수 둘"
+    constraints:
+      composition.favor_units:
+        required_present: ["warrior", "archer"]
+
+  - id: favv2_032
+    text: "기병 위주, 어쌔신 한 명 추가"
+    constraints:
+      composition.favor_units:
+        required_present: ["cavalry", "assassin"]
+
+  - id: favv2_033
+    text: "골렘 메인 + 마법사 한 명"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "mage"]
+
+  - id: favv2_034
+    text: "힐러 둘 + 전사 셋"
+    constraints:
+      composition.favor_units:
+        required_present: ["healer", "warrior"]
+
+  - id: favv2_035
+    text: "마법사 + 골렘 + 힐러 균형"
+    constraints:
+      composition.favor_units:
+        required_present: ["mage", "golem", "healer"]
+
+  - id: favv2_036
+    text: "근접 + 원거리 균형"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["warrior", "cavalry", "archer", "mage"]
+
+  - id: favv2_037
+    text: "어쌔신 두 명으로 burst"
+    constraints:
+      composition.favor_units:
+        required_present: ["assassin"]
+
+  - id: favv2_038
+    text: "골렘 + 어쌔신 혼합"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "assassin"]
+
+  - id: favv2_039
+    text: "기병 + 힐러"
+    constraints:
+      composition.favor_units:
+        required_present: ["cavalry", "healer"]
+
+  - id: favv2_040
+    text: "전사 + 마법사 혼합"
+    constraints:
+      composition.favor_units:
+        required_present: ["warrior", "mage"]
+
+
+# ============================================================
+# COMPOSITION.EXCLUDE_UNITS (30)
+# ============================================================
+
+  - id: excv2_001
+    text: "전사 빼고"
+    constraints:
+      composition.exclude_units:
+        required_present: ["warrior"]
+
+  - id: excv2_002
+    text: "궁수 안 넣어"
+    constraints:
+      composition.exclude_units:
+        required_present: ["archer"]
+
+  - id: excv2_003
+    text: "기병 제외"
+    constraints:
+      composition.exclude_units:
+        required_present: ["cavalry"]
+
+  - id: excv2_004
+    text: "마법사 빼고 짜"
+    constraints:
+      composition.exclude_units:
+        required_present: ["mage"]
+
+  - id: excv2_005
+    text: "어쌔신 제외 셋업"
+    constraints:
+      composition.exclude_units:
+        required_present: ["assassin"]
+
+  - id: excv2_006
+    text: "골렘 빼고"
+    constraints:
+      composition.exclude_units:
+        required_present: ["golem"]
+
+  - id: excv2_007
+    text: "힐러 안 넣어"
+    constraints:
+      composition.exclude_units:
+        required_present: ["healer"]
+
+  - id: excv2_008
+    text: "전사 + 기병 둘 다 빼"
+    constraints:
+      composition.exclude_units:
+        required_present: ["warrior", "cavalry"]
+
+  - id: excv2_009
+    text: "마법사 + 어쌔신 빼고"
+    constraints:
+      composition.exclude_units:
+        required_present: ["mage", "assassin"]
+
+  - id: excv2_010
+    text: "골렘 + 힐러 안 씀"
+    constraints:
+      composition.exclude_units:
+        required_present: ["golem", "healer"]
+
+  - id: excv2_011
+    text: "탱커 제외"
+    constraints:
+      composition.exclude_units:
+        required_present_any: ["golem", "warrior"]
+
+  - id: excv2_012
+    text: "원거리 빼고 근접만"
+    constraints:
+      composition.exclude_units:
+        required_present_any: ["archer", "mage"]
+
+  - id: excv2_013
+    text: "근접 빼고 원거리만"
+    constraints:
+      composition.exclude_units:
+        required_present_any: ["warrior", "cavalry"]
+
+  - id: excv2_014
+    text: "지원 유닛 없이"
+    constraints:
+      composition.exclude_units:
+        required_present: ["healer"]
+
+  - id: excv2_015
+    text: "burst 유닛 빼고"
+    constraints:
+      composition.exclude_units:
+        required_present_any: ["assassin", "mage"]
+
+  - id: excv2_016
+    text: "전사 안 들어가는 셋업"
+    constraints:
+      composition.exclude_units:
+        required_present: ["warrior"]
+
+  - id: excv2_017
+    text: "마법사 없이 짜자"
+    constraints:
+      composition.exclude_units:
+        required_present: ["mage"]
+
+  - id: excv2_018
+    text: "기병 빼고 가벼운 편성"
+    constraints:
+      composition.exclude_units:
+        required_present: ["cavalry"]
+
+  - id: excv2_019
+    text: "골렘 없이 빠르게"
+    constraints:
+      composition.exclude_units:
+        required_present: ["golem"]
+
+  - id: excv2_020
+    text: "궁수 빼고 근접 위주"
+    constraints:
+      composition.exclude_units:
+        required_present: ["archer"]
+
+  - id: excv2_021
+    text: "어쌔신 안 넣을 거야"
+    constraints:
+      composition.exclude_units:
+        required_present: ["assassin"]
+
+  - id: excv2_022
+    text: "힐러 빼"
+    constraints:
+      composition.exclude_units:
+        required_present: ["healer"]
+
+  - id: excv2_023
+    text: "마법 유닛 둘 다 빼 — 마법사 어쌔신"
+    constraints:
+      composition.exclude_units:
+        required_present: ["mage", "assassin"]
+
+  - id: excv2_024
+    text: "근접 둘 다 빼 — 전사 기병"
+    constraints:
+      composition.exclude_units:
+        required_present: ["warrior", "cavalry"]
+
+  - id: excv2_025
+    text: "탱 / 힐 둘 다 빼"
+    constraints:
+      composition.exclude_units:
+        required_present: ["golem", "healer"]
+
+  - id: excv2_026
+    text: "전사 빼고 다른 거"
+    constraints:
+      composition.exclude_units:
+        required_present: ["warrior"]
+
+  - id: excv2_027
+    text: "마법사 빼고 archer 위주"
+    constraints:
+      composition.exclude_units:
+        required_present: ["mage"]
+      composition.favor_units:
+        required_present: ["archer"]
+
+  - id: excv2_028
+    text: "골렘 빼고 cavalry 위주"
+    constraints:
+      composition.exclude_units:
+        required_present: ["golem"]
+      composition.favor_units:
+        required_present: ["cavalry"]
+
+  - id: excv2_029
+    text: "어쌔신 + 힐러 빼"
+    constraints:
+      composition.exclude_units:
+        required_present: ["assassin", "healer"]
+
+  - id: excv2_030
+    text: "기병 + 마법사 둘 다 빼"
+    constraints:
+      composition.exclude_units:
+        required_present: ["cavalry", "mage"]
+
+
+# ============================================================
+# COMPOSITION.USE_SYNERGY (30 — covers all 7 synergies)
+# ============================================================
+
+  - id: synv2_001
+    text: "기병 차지 시너지로"
+    constraints:
+      composition.use_synergy:
+        required_present: ["cavalry_charge"]
+      composition.favor_units:
+        required_present: ["cavalry"]
+
+  - id: synv2_002
+    text: "마법사 시너지 발동시켜"
+    constraints:
+      composition.use_synergy:
+        required_present: ["arcane_resonance"]
+      composition.favor_units:
+        required_present: ["mage"]
+
+  - id: synv2_003
+    text: "전사 shield wall 시너지로"
+    constraints:
+      composition.use_synergy:
+        required_present: ["shield_wall"]
+      composition.favor_units:
+        required_present: ["warrior"]
+
+  - id: synv2_004
+    text: "궁수 formation 시너지"
+    constraints:
+      composition.use_synergy:
+        required_present: ["archer_formation"]
+      composition.favor_units:
+        required_present: ["archer"]
+
+  - id: synv2_005
+    text: "골렘 fortress 시너지 활용"
+    constraints:
+      composition.use_synergy:
+        required_present: ["golem_fortress"]
+      composition.favor_units:
+        required_present: ["golem"]
+
+  - id: synv2_006
+    text: "힐러 chorus 시너지 발동"
+    constraints:
+      composition.use_synergy:
+        required_present: ["healer_chorus"]
+      composition.favor_units:
+        required_present: ["healer"]
+
+  - id: synv2_007
+    text: "mixed arms 시너지로 다양하게"
+    constraints:
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+      composition.diversity: [0.5, 1.0]
+
+  - id: synv2_008
+    text: "기병 둘 이상으로 차지 띄워"
+    constraints:
+      composition.use_synergy:
+        required_present: ["cavalry_charge"]
+      composition.favor_units:
+        required_present: ["cavalry"]
+
+  - id: synv2_009
+    text: "마법사 둘 이상으로 시너지"
+    constraints:
+      composition.use_synergy:
+        required_present: ["arcane_resonance"]
+      composition.favor_units:
+        required_present: ["mage"]
+
+  - id: synv2_010
+    text: "전사 셋 이상으로 단단하게"
+    constraints:
+      composition.use_synergy:
+        required_present: ["shield_wall"]
+      composition.favor_units:
+        required_present: ["warrior"]
+
+  - id: synv2_011
+    text: "궁수 셋 이상으로 formation"
+    constraints:
+      composition.use_synergy:
+        required_present: ["archer_formation"]
+      composition.favor_units:
+        required_present: ["archer"]
+
+  - id: synv2_012
+    text: "골렘 둘 이상으로 fortress"
+    constraints:
+      composition.use_synergy:
+        required_present: ["golem_fortress"]
+      composition.favor_units:
+        required_present: ["golem"]
+
+  - id: synv2_013
+    text: "힐러 둘 이상으로 chorus"
+    constraints:
+      composition.use_synergy:
+        required_present: ["healer_chorus"]
+      composition.favor_units:
+        required_present: ["healer"]
+
+  - id: synv2_014
+    text: "역할 다양 + mixed arms"
+    constraints:
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+
+  - id: synv2_015
+    text: "기병 차지 + 마법 시너지 동시"
+    constraints:
+      composition.use_synergy:
+        required_present: ["cavalry_charge", "arcane_resonance"]
+      composition.favor_units:
+        required_present: ["cavalry", "mage"]
+
+  - id: synv2_016
+    text: "전사 + 골렘 시너지 동시 발동"
+    constraints:
+      composition.use_synergy:
+        required_present: ["shield_wall", "golem_fortress"]
+      composition.favor_units:
+        required_present: ["warrior", "golem"]
+
+  - id: synv2_017
+    text: "궁수 + 힐러 시너지 둘 다"
+    constraints:
+      composition.use_synergy:
+        required_present: ["archer_formation", "healer_chorus"]
+      composition.favor_units:
+        required_present: ["archer", "healer"]
+
+  - id: synv2_018
+    text: "차지로 burst"
+    constraints:
+      composition.use_synergy:
+        required_present: ["cavalry_charge"]
+
+  - id: synv2_019
+    text: "shield wall + healer chorus 안정"
+    constraints:
+      composition.use_synergy:
+        required_present: ["shield_wall", "healer_chorus"]
+
+  - id: synv2_020
+    text: "fortress + chorus 방어형 시너지"
+    constraints:
+      composition.use_synergy:
+        required_present: ["golem_fortress", "healer_chorus"]
+
+  - id: synv2_021
+    text: "arcane resonance 적극 활용"
+    constraints:
+      composition.use_synergy:
+        required_present: ["arcane_resonance"]
+
+  - id: synv2_022
+    text: "archer formation 위주"
+    constraints:
+      composition.use_synergy:
+        required_present: ["archer_formation"]
+
+  - id: synv2_023
+    text: "마법사 시너지 + 골렘 시너지"
+    constraints:
+      composition.use_synergy:
+        required_present: ["arcane_resonance", "golem_fortress"]
+
+  - id: synv2_024
+    text: "shield wall 발동시켜"
+    constraints:
+      composition.use_synergy:
+        required_present: ["shield_wall"]
+
+  - id: synv2_025
+    text: "기병 + 궁수 시너지 동시"
+    constraints:
+      composition.use_synergy:
+        required_present: ["cavalry_charge", "archer_formation"]
+      composition.favor_units:
+        required_present: ["cavalry", "archer"]
+
+  - id: synv2_026
+    text: "방어형 시너지 위주 — fortress / chorus / shield"
+    constraints:
+      composition.use_synergy:
+        required_present_any: ["golem_fortress", "healer_chorus", "shield_wall"]
+
+  - id: synv2_027
+    text: "공격형 시너지 — 차지나 arcane"
+    constraints:
+      composition.use_synergy:
+        required_present_any: ["cavalry_charge", "arcane_resonance"]
+
+  - id: synv2_028
+    text: "원거리 시너지 — formation 활용"
+    constraints:
+      composition.use_synergy:
+        required_present: ["archer_formation"]
+
+  - id: synv2_029
+    text: "다양한 역할 시너지 mixed arms"
+    constraints:
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+
+  - id: synv2_030
+    text: "어떤 시너지든 적극 발동"
+    constraints:
+      composition.use_synergy:
+        required_present_any: ["cavalry_charge", "arcane_resonance",
+                               "shield_wall", "archer_formation",
+                               "golem_fortress", "healer_chorus", "mixed_arms"]
+
+
+# ============================================================
+# COMPOSITION.LEVERAGE_TERRAIN (20)
+# ============================================================
+
+  - id: trnv2_001
+    text: "지형 활용해서"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_002
+    text: "지형 보너스 살리자"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_003
+    text: "현 지형에 맞춰 짜"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_004
+    text: "지형 효과 받는 유닛 위주"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_005
+    text: "지형 친화 유닛으로"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_006
+    text: "terrain 보너스 활용"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_007
+    text: "지형이 주는 이점 다 살려"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_008
+    text: "이 지형에선 그게 유리해"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_009
+    text: "지형 보너스 받는 유닛 우선"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_010
+    text: "지형 살린 셋업으로"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_011
+    text: "지형 적극 활용 편성"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_012
+    text: "이 지형 보너스 무조건 사용"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_013
+    text: "지형 효과 위주로 편성"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_014
+    text: "지형 + 시너지 둘 다 살려"
+    constraints:
+      composition.leverage_terrain: true
+      composition.use_synergy:
+        required_present_any: ["cavalry_charge", "arcane_resonance",
+                               "shield_wall", "archer_formation",
+                               "golem_fortress"]
+
+  - id: trnv2_015
+    text: "지형 보너스 받는 유닛만"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_016
+    text: "이 지형의 강점 활용"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_017
+    text: "지형 무시하지 말고 활용"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_018
+    text: "지형이 받쳐주니까 그 유닛 위주"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_019
+    text: "지형 효과로 burst"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv2_020
+    text: "지형 친화로 짜자"
+    constraints:
+      composition.leverage_terrain: true
+
+
+# ============================================================
+# MIXED (stance + list, 20)
+# ============================================================
+
+  - id: mixv2_001
+    text: "공격적이면서 마법사 우선"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      targeting.priority_units:
+        required_present: ["mage"]
+
+  - id: mixv2_002
+    text: "신중하게 + 골렘 위주"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.favor_units:
+        required_present: ["golem"]
+
+  - id: mixv2_003
+    text: "burst + 어쌔신 + 적 마법사"
+    constraints:
+      stance.burst_focus: [0.5, 1.0]
+      composition.favor_units:
+        required_present: ["assassin"]
+      targeting.priority_units:
+        required_present: ["mage"]
+
+  - id: mixv2_004
+    text: "방어 + 골렘 시너지 + 적 어쌔신"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.use_synergy:
+        required_present: ["golem_fortress"]
+      targeting.priority_units:
+        required_present: ["assassin"]
+
+  - id: mixv2_005
+    text: "안전 + 마법사 빼고 + 근접"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.exclude_units:
+        required_present: ["mage"]
+      composition.favor_units:
+        required_present_any: ["warrior", "cavalry"]
+
+  - id: mixv2_006
+    text: "공격적, 기병 + 어쌔신, 적 후방"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.favor_units:
+        required_present: ["cavalry", "assassin"]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+
+  - id: mixv2_007
+    text: "장기전 + 힐러 시너지 + 골렘"
+    constraints:
+      stance.burst_focus: [0.0, 0.3]
+      composition.use_synergy:
+        required_present: ["healer_chorus"]
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+
+  - id: mixv2_008
+    text: "리스크 OK + 마법사 시너지 + 적 골렘"
+    constraints:
+      stance.risk_tolerance: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["arcane_resonance"]
+      targeting.priority_units:
+        required_present: ["golem"]
+
+  - id: mixv2_009
+    text: "보존 + 골렘 빼고 + 힐러"
+    constraints:
+      stance.preserve_units: [0.5, 1.0]
+      composition.exclude_units:
+        required_present: ["golem"]
+      composition.favor_units:
+        required_present: ["healer"]
+
+  - id: mixv2_010
+    text: "공세 + 다양 + 시너지"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.diversity: [0.5, 1.0]
+      composition.use_synergy:
+        required_present_any: ["cavalry_charge", "arcane_resonance",
+                               "archer_formation", "mixed_arms"]
+
+  - id: mixv2_011
+    text: "신중 + 지형 + archer 우선"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.leverage_terrain: true
+      composition.favor_units:
+        required_present: ["archer"]
+
+  - id: mixv2_012
+    text: "burst + 마법사 둘 + 적 골렘"
+    constraints:
+      stance.burst_focus: [0.5, 1.0]
+      composition.favor_units:
+        required_present: ["mage"]
+      targeting.priority_units:
+        required_present: ["golem"]
+
+  - id: mixv2_013
+    text: "방어 + 골렘 + 적 마법사 / 어쌔신"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.favor_units:
+        required_present: ["golem"]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+
+  - id: mixv2_014
+    text: "공격 + 어쌔신 빼고 + burst"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.exclude_units:
+        required_present: ["assassin"]
+      stance.burst_focus: [0.4, 1.0]
+
+  - id: mixv2_015
+    text: "안정 + 시너지 발동 + 적 dps"
+    constraints:
+      stance.risk_tolerance: [0.0, 0.4]
+      composition.use_synergy:
+        required_present_any: ["shield_wall", "golem_fortress", "healer_chorus"]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+
+  - id: mixv2_016
+    text: "공세 + 기병 차지 + 적 후방"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["cavalry_charge"]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+
+  - id: mixv2_017
+    text: "신중 + 골렘 + 힐러 + 보존"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      stance.preserve_units: [0.5, 1.0]
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+
+  - id: mixv2_018
+    text: "burst + 어쌔신 stealth + 적 마법사"
+    constraints:
+      stance.burst_focus: [0.5, 1.0]
+      composition.favor_units:
+        required_present: ["assassin"]
+      targeting.priority_units:
+        required_present: ["mage"]
+
+  - id: mixv2_019
+    text: "공격적 + 마법사 시너지 + 골렘 카운터"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["arcane_resonance"]
+      targeting.priority_units:
+        required_present: ["golem"]
+
+  - id: mixv2_020
+    text: "방어 + 전사 시너지 + 적 기병"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.use_synergy:
+        required_present: ["shield_wall"]
+      targeting.priority_units:
+        required_present: ["cavalry"]

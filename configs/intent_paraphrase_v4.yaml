@@ -1,0 +1,190 @@
+# Intent paraphrases v4 - 150 items (5 per v4 anchor)
+# Inherits constraints from intent_anchors_v4.yaml (vocab anchors).
+
+paraphrases:
+
+# === 탱커 (vocv4_tank_001~005) ===
+  - {anchor_id: vocv4_tank_001, text: "탱커 중심 편성"}
+  - {anchor_id: vocv4_tank_001, text: "탱 우선 빌드"}
+  - {anchor_id: vocv4_tank_001, text: "탱커들로 채우자"}
+  - {anchor_id: vocv4_tank_001, text: "방패 위주"}
+  - {anchor_id: vocv4_tank_001, text: "튼튼한 애들 위주"}
+
+  - {anchor_id: vocv4_tank_002, text: "탱 셋업"}
+  - {anchor_id: vocv4_tank_002, text: "탱 빌드"}
+  - {anchor_id: vocv4_tank_002, text: "방어 셋업"}
+  - {anchor_id: vocv4_tank_002, text: "탱 라인 셋"}
+  - {anchor_id: vocv4_tank_002, text: "탱 위주 빌드"}
+
+  - {anchor_id: vocv4_tank_003, text: "전열 강하게"}
+  - {anchor_id: vocv4_tank_003, text: "전방 단단히"}
+  - {anchor_id: vocv4_tank_003, text: "전열 두껍게"}
+  - {anchor_id: vocv4_tank_003, text: "앞라인 빵빵하게"}
+  - {anchor_id: vocv4_tank_003, text: "전선 견고"}
+
+  - {anchor_id: vocv4_tank_004, text: "탱커 받침"}
+  - {anchor_id: vocv4_tank_004, text: "탱이 받쳐주게"}
+  - {anchor_id: vocv4_tank_004, text: "탱 깔아"}
+  - {anchor_id: vocv4_tank_004, text: "탱이 앞에서"}
+  - {anchor_id: vocv4_tank_004, text: "탱 위주로 받치자"}
+
+  - {anchor_id: vocv4_tank_005, text: "탱딜힐 균형"}
+  - {anchor_id: vocv4_tank_005, text: "탱+딜+힐 다 들어가"}
+  - {anchor_id: vocv4_tank_005, text: "삼중 셋업"}
+  - {anchor_id: vocv4_tank_005, text: "탱딜힐 트리플"}
+  - {anchor_id: vocv4_tank_005, text: "탱과 힐 같이"}
+
+# === 캐스터 (vocv4_cast_001~005) ===
+  - {anchor_id: vocv4_cast_001, text: "캐스터 우선"}
+  - {anchor_id: vocv4_cast_001, text: "캐스터 라인 강화"}
+  - {anchor_id: vocv4_cast_001, text: "마법 라인 위주"}
+  - {anchor_id: vocv4_cast_001, text: "캐스터들로"}
+  - {anchor_id: vocv4_cast_001, text: "주문사 라인"}
+
+  - {anchor_id: vocv4_cast_002, text: "캐스터 빌드"}
+  - {anchor_id: vocv4_cast_002, text: "캐스터 셋업"}
+  - {anchor_id: vocv4_cast_002, text: "마법사 위주"}
+  - {anchor_id: vocv4_cast_002, text: "마법사 중심"}
+  - {anchor_id: vocv4_cast_002, text: "주술 라인"}
+
+  - {anchor_id: vocv4_cast_003, text: "마법사 라인"}
+  - {anchor_id: vocv4_cast_003, text: "마법사 다수"}
+  - {anchor_id: vocv4_cast_003, text: "마법 라인 두텁게"}
+  - {anchor_id: vocv4_cast_003, text: "캐스터 라인 두껍게"}
+  - {anchor_id: vocv4_cast_003, text: "마법사 늘려"}
+
+  - {anchor_id: vocv4_cast_004, text: "적 캐스터 정리"}
+  - {anchor_id: vocv4_cast_004, text: "적 마법사 잡아"}
+  - {anchor_id: vocv4_cast_004, text: "적 캐스터 끊기"}
+  - {anchor_id: vocv4_cast_004, text: "캐스터 처리 우선"}
+  - {anchor_id: vocv4_cast_004, text: "적 주술사 우선"}
+
+  - {anchor_id: vocv4_cast_005, text: "적 캐스터 끊자"}
+  - {anchor_id: vocv4_cast_005, text: "캐스터 라인 파괴"}
+  - {anchor_id: vocv4_cast_005, text: "적 마법사 끊어"}
+  - {anchor_id: vocv4_cast_005, text: "캐스터 우선 처리"}
+  - {anchor_id: vocv4_cast_005, text: "마법사 죽여"}
+
+# === 딜러 (vocv4_dps_001~006) ===
+  - {anchor_id: vocv4_dps_001, text: "딜러 중심"}
+  - {anchor_id: vocv4_dps_001, text: "딜러 라인 위주"}
+  - {anchor_id: vocv4_dps_001, text: "공격수 위주"}
+  - {anchor_id: vocv4_dps_001, text: "데미지 딜러로"}
+  - {anchor_id: vocv4_dps_001, text: "딜 위주 빌드"}
+
+  - {anchor_id: vocv4_dps_002, text: "원거리 딜 넣자"}
+  - {anchor_id: vocv4_dps_002, text: "원딜 위주"}
+  - {anchor_id: vocv4_dps_002, text: "레인지 딜러"}
+  - {anchor_id: vocv4_dps_002, text: "원거리 클래스"}
+  - {anchor_id: vocv4_dps_002, text: "후방 딜러"}
+
+  - {anchor_id: vocv4_dps_003, text: "dps 클래스"}
+  - {anchor_id: vocv4_dps_003, text: "데미지 클래스"}
+  - {anchor_id: vocv4_dps_003, text: "공격형 클래스"}
+  - {anchor_id: vocv4_dps_003, text: "딜 클래스로 채워"}
+  - {anchor_id: vocv4_dps_003, text: "dps 위주"}
+
+  - {anchor_id: vocv4_dps_004, text: "적 딜러 잡자"}
+  - {anchor_id: vocv4_dps_004, text: "적 딜러 끊기"}
+  - {anchor_id: vocv4_dps_004, text: "딜러 처리"}
+  - {anchor_id: vocv4_dps_004, text: "적 데미지 딜러 우선"}
+  - {anchor_id: vocv4_dps_004, text: "적 딜 라인 끊어"}
+
+  - {anchor_id: vocv4_dps_005, text: "적 dps 우선 처리"}
+  - {anchor_id: vocv4_dps_005, text: "적 딜 우선"}
+  - {anchor_id: vocv4_dps_005, text: "dps 우선 끊기"}
+  - {anchor_id: vocv4_dps_005, text: "적 dps 라인"}
+  - {anchor_id: vocv4_dps_005, text: "딜러 우선 잡아"}
+
+  - {anchor_id: vocv4_dps_006, text: "탱 + 원딜 조합"}
+  - {anchor_id: vocv4_dps_006, text: "탱커 원거리 딜러 셋"}
+  - {anchor_id: vocv4_dps_006, text: "탱딜 조합"}
+  - {anchor_id: vocv4_dps_006, text: "탱이랑 원딜"}
+  - {anchor_id: vocv4_dps_006, text: "탱커와 archer"}
+
+# === 기동성 (vocv4_mob_001~005) ===
+  - {anchor_id: vocv4_mob_001, text: "기동성 위주"}
+  - {anchor_id: vocv4_mob_001, text: "기동성 좋은 애들"}
+  - {anchor_id: vocv4_mob_001, text: "기동력 높은 유닛"}
+  - {anchor_id: vocv4_mob_001, text: "민첩한 유닛 위주"}
+  - {anchor_id: vocv4_mob_001, text: "기동성 살려서"}
+
+  - {anchor_id: vocv4_mob_002, text: "빠른 유닛 위주"}
+  - {anchor_id: vocv4_mob_002, text: "빠른 클래스"}
+  - {anchor_id: vocv4_mob_002, text: "스피드 빌드"}
+  - {anchor_id: vocv4_mob_002, text: "발 빠른 애들"}
+  - {anchor_id: vocv4_mob_002, text: "빠르게 움직이는"}
+
+  - {anchor_id: vocv4_mob_003, text: "유격 셋업"}
+  - {anchor_id: vocv4_mob_003, text: "유격병 위주"}
+  - {anchor_id: vocv4_mob_003, text: "유격 클래스"}
+  - {anchor_id: vocv4_mob_003, text: "유격 라인"}
+  - {anchor_id: vocv4_mob_003, text: "유격 빌드"}
+
+  - {anchor_id: vocv4_mob_004, text: "기동성 활용"}
+  - {anchor_id: vocv4_mob_004, text: "발빠르게"}
+  - {anchor_id: vocv4_mob_004, text: "기동 살리자"}
+  - {anchor_id: vocv4_mob_004, text: "민첩하게"}
+  - {anchor_id: vocv4_mob_004, text: "기동력 위주"}
+
+  - {anchor_id: vocv4_mob_005, text: "발 빠른 위주"}
+  - {anchor_id: vocv4_mob_005, text: "민첩 위주"}
+  - {anchor_id: vocv4_mob_005, text: "발이 빠른 클래스"}
+  - {anchor_id: vocv4_mob_005, text: "스피드 위주"}
+  - {anchor_id: vocv4_mob_005, text: "빠른 발 빌드"}
+
+# === 지원/후방 (vocv4_sup_001~005) ===
+  - {anchor_id: vocv4_sup_001, text: "지원 라인 강화"}
+  - {anchor_id: vocv4_sup_001, text: "지원 살려"}
+  - {anchor_id: vocv4_sup_001, text: "힐러 챙겨"}
+  - {anchor_id: vocv4_sup_001, text: "지원 빌드"}
+  - {anchor_id: vocv4_sup_001, text: "서포터 라인"}
+
+  - {anchor_id: vocv4_sup_002, text: "지원군 보호"}
+  - {anchor_id: vocv4_sup_002, text: "힐러 살려"}
+  - {anchor_id: vocv4_sup_002, text: "지원 살리자"}
+  - {anchor_id: vocv4_sup_002, text: "지원 라인 챙겨"}
+  - {anchor_id: vocv4_sup_002, text: "서포터 챙겨"}
+
+  - {anchor_id: vocv4_sup_003, text: "후방 강화"}
+  - {anchor_id: vocv4_sup_003, text: "후방 라인 두텁게"}
+  - {anchor_id: vocv4_sup_003, text: "후방 위주"}
+  - {anchor_id: vocv4_sup_003, text: "백라인 강화"}
+  - {anchor_id: vocv4_sup_003, text: "후방 라인 셋업"}
+
+  - {anchor_id: vocv4_sup_004, text: "백라인 처리"}
+  - {anchor_id: vocv4_sup_004, text: "적 백라인 끊자"}
+  - {anchor_id: vocv4_sup_004, text: "적 후방 처리"}
+  - {anchor_id: vocv4_sup_004, text: "후방 끊자"}
+  - {anchor_id: vocv4_sup_004, text: "적 백라인 우선"}
+
+  - {anchor_id: vocv4_sup_005, text: "적 후방 우선 처리"}
+  - {anchor_id: vocv4_sup_005, text: "적 후방 라인 끊어"}
+  - {anchor_id: vocv4_sup_005, text: "적 백라인 정리"}
+  - {anchor_id: vocv4_sup_005, text: "적 뒷라인 잡자"}
+  - {anchor_id: vocv4_sup_005, text: "후방부터 끊자"}
+
+# === 미끼/전열 (vocv4_bait_001~004) ===
+  - {anchor_id: vocv4_bait_001, text: "근접 미끼로"}
+  - {anchor_id: vocv4_bait_001, text: "전열 미끼"}
+  - {anchor_id: vocv4_bait_001, text: "근접 던져"}
+  - {anchor_id: vocv4_bait_001, text: "근접은 받쳐주는 용"}
+  - {anchor_id: vocv4_bait_001, text: "근접 라인 미끼"}
+
+  - {anchor_id: vocv4_bait_002, text: "전열 받침"}
+  - {anchor_id: vocv4_bait_002, text: "앞라인 받쳐주고"}
+  - {anchor_id: vocv4_bait_002, text: "전선 받쳐"}
+  - {anchor_id: vocv4_bait_002, text: "전열로 받침"}
+  - {anchor_id: vocv4_bait_002, text: "앞에서 받쳐"}
+
+  - {anchor_id: vocv4_bait_003, text: "탱 미끼로"}
+  - {anchor_id: vocv4_bait_003, text: "탱 미끼 던지자"}
+  - {anchor_id: vocv4_bait_003, text: "탱이 미끼"}
+  - {anchor_id: vocv4_bait_003, text: "탱 던져"}
+  - {anchor_id: vocv4_bait_003, text: "탱 미끼 활용"}
+
+  - {anchor_id: vocv4_bait_004, text: "전열 단단"}
+  - {anchor_id: vocv4_bait_004, text: "전열 견고"}
+  - {anchor_id: vocv4_bait_004, text: "전열 두텁게"}
+  - {anchor_id: vocv4_bait_004, text: "앞라인 단단"}
+  - {anchor_id: vocv4_bait_004, text: "전선 두텁게"}

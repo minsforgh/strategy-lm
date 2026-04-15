@@ -1,0 +1,35 @@
+# intent_004: 1B model capacity test
+# Same data + hyperparameters as intent_003 (v3). Only base model changed:
+#   FunctionGemma 270M -> Gemma-3 1B (~4x capacity)
+# Purpose: confirm whether the 270M plateau at keyword baseline is capacity-bound.
+
+model:
+  name: "unsloth/gemma-3-1b-it-unsloth-bnb-4bit"
+  max_seq_length: 768
+  load_in_4bit: true
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.0
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+training:
+  epochs: 1
+  batch_size: 16
+  gradient_accumulation_steps: 2
+  learning_rate: 1.0e-4
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  eval_strategy: "epoch"
+  seed: 42
+  dataloader_num_workers: 2
+  dataloader_pin_memory: true
+
+data:
+  train_path: "experiments/intent_004/data/train.jsonl"
+  eval_path: "experiments/intent_004/data/eval.jsonl"
+
+output:
+  dir: "experiments/intent_004/model/"
+  save_merged: false

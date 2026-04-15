@@ -1,0 +1,35 @@
+# intent_009: 3B + MLP + augmented data (intent_008 위 데이터만 변경)
+# Single-variable ablation: data_path만 intent_009/data로 변경.
+# 보강 내용: composite_v3 (80개 multi-field) + anchors_v4 (30 vocab) + paraphrase_v4 (150).
+# 목표: intent_008 62% → 65~70% (multi-field partial output 14건 직격).
+
+model:
+  name: "unsloth/Qwen2.5-3B-Instruct-bnb-4bit"
+  max_seq_length: 768
+  load_in_4bit: true
+
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.0
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+training:
+  epochs: 1
+  batch_size: 8
+  gradient_accumulation_steps: 4
+  learning_rate: 7.0e-5
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  eval_strategy: "epoch"
+  seed: 42
+  dataloader_num_workers: 2
+  dataloader_pin_memory: true
+
+data:
+  train_path: "experiments/intent_009/data/train.jsonl"
+  eval_path: "experiments/intent_009/data/eval.jsonl"
+
+output:
+  dir: "experiments/intent_009/model/"
+  save_merged: false

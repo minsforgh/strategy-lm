@@ -1,0 +1,664 @@
+# Intent anchors v3 - 120 items, weak-field reinforcement
+# Targets the three fields with lowest eval accuracy from intent_004 (1B):
+#   targeting.avoid_engaging     : 0%   (9% anchor freq in v1+v2)
+#   composition.leverage_terrain : 25%  (8%)
+#   composition.diversity        : 29%  (3%)
+#
+# Distribution:
+#   avoid_engaging  : 40  (diverse Korean expressions for "피해/회피/무시")
+#   leverage_terrain: 40  ("지형 활용/숲/고지/엄폐")
+#   diversity       : 40  (high + low diversity phrases)
+
+anchors:
+
+# ============================================================
+# TARGETING.AVOID_ENGAGING (40)
+# ============================================================
+
+  - id: avdv3_001
+    text: "골렘은 상대 안 해"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+
+  - id: avdv3_002
+    text: "전사 무시하고 진행"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["warrior"]
+
+  - id: avdv3_003
+    text: "기병이랑 엮이지 마"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["cavalry"]
+
+  - id: avdv3_004
+    text: "마법사는 내버려둬"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["mage"]
+
+  - id: avdv3_005
+    text: "어쌔신 교전 금지"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["assassin"]
+
+  - id: avdv3_006
+    text: "힐러랑 붙지 마"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["healer"]
+
+  - id: avdv3_007
+    text: "궁수 라인 스킵"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["archer"]
+
+  - id: avdv3_008
+    text: "골렘 건드리면 안 돼"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+
+  - id: avdv3_009
+    text: "전사랑 마법사 둘 다 무시"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["warrior", "mage"]
+
+  - id: avdv3_010
+    text: "기병 교전 피해"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["cavalry"]
+
+  - id: avdv3_011
+    text: "어쌔신 상대 안 함"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["assassin"]
+
+  - id: avdv3_012
+    text: "힐러 뒤로 미뤄"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["healer"]
+
+  - id: avdv3_013
+    text: "골렘은 놔두고 나머지 처리"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+
+  - id: avdv3_014
+    text: "탱커랑 싸우지 마"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+
+  - id: avdv3_015
+    text: "마법사랑 궁수 피해"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["mage", "archer"]
+
+  - id: avdv3_016
+    text: "힐러 + 궁수 둘 다 회피"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["healer", "archer"]
+
+  - id: avdv3_017
+    text: "전사 교전 회피"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["warrior"]
+
+  - id: avdv3_018
+    text: "기병 무시"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["cavalry"]
+
+  - id: avdv3_019
+    text: "골렘 패스"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+
+  - id: avdv3_020
+    text: "어쌔신은 손대지 마"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["assassin"]
+
+  - id: avdv3_021
+    text: "힐러 건드리지 말고 가"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["healer"]
+
+  - id: avdv3_022
+    text: "마법사 쪽 접근 금지"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["mage"]
+
+  - id: avdv3_023
+    text: "궁수랑 마법사 회피"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["archer", "mage"]
+
+  - id: avdv3_024
+    text: "전사 라인 피해서 뒤로"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["warrior"]
+
+  - id: avdv3_025
+    text: "기병은 건드리지 마"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["cavalry"]
+
+  - id: avdv3_026
+    text: "골렘이랑 어쌔신 둘 다 패스"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem", "assassin"]
+
+  - id: avdv3_027
+    text: "힐러 교전 안 함"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["healer"]
+
+  - id: avdv3_028
+    text: "궁수 뒤로 미루고 다른 거"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["archer"]
+
+  - id: avdv3_029
+    text: "전사 상대 회피"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["warrior"]
+
+  - id: avdv3_030
+    text: "마법사 그냥 두고 진행"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["mage"]
+
+  - id: avdv3_031
+    text: "어쌔신 스킵"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["assassin"]
+
+  - id: avdv3_032
+    text: "기병이랑 전사 둘 다 무시"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["cavalry", "warrior"]
+
+  - id: avdv3_033
+    text: "골렘 교전 안 해"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+
+  - id: avdv3_034
+    text: "힐러랑 마법사 무시"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["healer", "mage"]
+
+  - id: avdv3_035
+    text: "궁수 엮이지 마"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["archer"]
+
+  - id: avdv3_036
+    text: "어쌔신이랑 힐러 피해"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["assassin", "healer"]
+
+  - id: avdv3_037
+    text: "탱커 교전 없이"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["golem"]
+
+  - id: avdv3_038
+    text: "마법사 뒷라인 건드리지 마"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["mage"]
+
+  - id: avdv3_039
+    text: "전사 패스하고 후방"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["warrior"]
+
+  - id: avdv3_040
+    text: "기병 상대 안 함"
+    constraints:
+      targeting.avoid_engaging:
+        required_present: ["cavalry"]
+
+# ============================================================
+# COMPOSITION.LEVERAGE_TERRAIN (40)
+# ============================================================
+
+  - id: trnv3_001
+    text: "숲에서 싸우자"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_002
+    text: "고지 점령하고 대기"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_003
+    text: "언덕 위에서 버텨"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_004
+    text: "엄폐물 써"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_005
+    text: "지형 이점 활용"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_006
+    text: "숲 지형 끼고 가자"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_007
+    text: "고지대 유지"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_008
+    text: "지형 살려서 전투"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_009
+    text: "숲 안으로 유인"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_010
+    text: "고지에서 사격"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_011
+    text: "지형 효과 최대 활용"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_012
+    text: "지형 이용해서 유리하게"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_013
+    text: "숲에서 매복"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_014
+    text: "지형지물 이용"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_015
+    text: "언덕 장악"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_016
+    text: "숲 지대 거점 확보"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_017
+    text: "고지 선점"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_018
+    text: "지형 끼고 수비"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_019
+    text: "숲 라인 활용"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_020
+    text: "언덕 위로 올라가서 싸워"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_021
+    text: "엄폐 확보 후 교전"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_022
+    text: "지형 없이 평지 정면"
+    constraints:
+      composition.leverage_terrain: false
+
+  - id: trnv3_023
+    text: "평지에서 정면승부"
+    constraints:
+      composition.leverage_terrain: false
+
+  - id: trnv3_024
+    text: "지형 안 쓰고 정공법"
+    constraints:
+      composition.leverage_terrain: false
+
+  - id: trnv3_025
+    text: "탁 트인 곳에서 전투"
+    constraints:
+      composition.leverage_terrain: false
+
+  - id: trnv3_026
+    text: "숲 회피, 평지 위주"
+    constraints:
+      composition.leverage_terrain: false
+
+  - id: trnv3_027
+    text: "지형 효과 무시"
+    constraints:
+      composition.leverage_terrain: false
+
+  - id: trnv3_028
+    text: "엄폐 없이 돌격"
+    constraints:
+      composition.leverage_terrain: false
+
+  - id: trnv3_029
+    text: "고지 포기하고 진격"
+    constraints:
+      composition.leverage_terrain: false
+
+  - id: trnv3_030
+    text: "평원에서 결판"
+    constraints:
+      composition.leverage_terrain: false
+
+  - id: trnv3_031
+    text: "숲길 이용해서 이동"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_032
+    text: "지형 써서 측면"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_033
+    text: "고지 먼저 점거"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_034
+    text: "숲에 거점"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_035
+    text: "지형 유리한 쪽으로 유도"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_036
+    text: "엄폐 이용해서 접근"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_037
+    text: "고지 방어선 구축"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_038
+    text: "숲에서 수비 태세"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_039
+    text: "지형 우세 지역 선점"
+    constraints:
+      composition.leverage_terrain: true
+
+  - id: trnv3_040
+    text: "언덕 지형 고수"
+    constraints:
+      composition.leverage_terrain: true
+
+# ============================================================
+# COMPOSITION.DIVERSITY (40)
+# ============================================================
+
+  - id: divv3_001
+    text: "다양한 유닛 섞어"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_002
+    text: "여러 종류 다 쓰자"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_003
+    text: "한 종류만 뽑아"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_004
+    text: "단일 유닛 구성"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_005
+    text: "조합 다채롭게"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_006
+    text: "같은 유닛으로 통일"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_007
+    text: "여러 타입 골고루"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_008
+    text: "단일 타입 스팸"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_009
+    text: "유닛 종류 많이"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_010
+    text: "종류 적게, 개수 많이"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_011
+    text: "밸런스 잡힌 조합"
+    constraints:
+      composition.diversity: [0.5, 0.9]
+
+  - id: divv3_012
+    text: "범용 조합"
+    constraints:
+      composition.diversity: [0.5, 0.9]
+
+  - id: divv3_013
+    text: "단조로운 구성"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_014
+    text: "다채로운 편성"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_015
+    text: "한두 종류만"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_016
+    text: "다양성 극대화"
+    constraints:
+      composition.diversity: [0.7, 1.0]
+
+  - id: divv3_017
+    text: "단일화 전략"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_018
+    text: "여러 유닛 혼합"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_019
+    text: "모노 빌드"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_020
+    text: "다양하게 배치"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_021
+    text: "종류 통일"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_022
+    text: "다종다양 편성"
+    constraints:
+      composition.diversity: [0.7, 1.0]
+
+  - id: divv3_023
+    text: "한 유닛 집중"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_024
+    text: "유닛 구성 폭넓게"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_025
+    text: "단순 구성"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_026
+    text: "복합 편성"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_027
+    text: "풀 다양성"
+    constraints:
+      composition.diversity: [0.7, 1.0]
+
+  - id: divv3_028
+    text: "스팸 빌드"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_029
+    text: "유닛 풀 넓게"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_030
+    text: "한 가지로 밀어"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_031
+    text: "유닛 다양성 높게"
+    constraints:
+      composition.diversity: [0.7, 1.0]
+
+  - id: divv3_032
+    text: "동일 유닛 반복"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_033
+    text: "이것저것 다 넣어"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_034
+    text: "하나만 뽑아서 밀어"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_035
+    text: "유닛 구성 섞어서"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_036
+    text: "한 종족 고정"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_037
+    text: "조합 풍부하게"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_038
+    text: "단일 빌드"
+    constraints:
+      composition.diversity: [0.0, 0.3]
+
+  - id: divv3_039
+    text: "멀티 타입 편성"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+
+  - id: divv3_040
+    text: "유닛 종류 최대"
+    constraints:
+      composition.diversity: [0.7, 1.0]

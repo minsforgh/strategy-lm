@@ -1,0 +1,1183 @@
+# Intent paraphrases - v1 (500 items, 5 per anchor)
+#
+# Each paraphrase inherits the constraints of its anchor_id (constraints
+# defined in configs/intent_anchors_v1.yaml). Different surface form,
+# same intent semantics.
+#
+# Paraphrase strategy per anchor (5 variants):
+#   v1: lexical swap (same structure, different words)
+#   v2: structural change (imperative <-> declarative)
+#   v3: formality shift
+#   v4: length variation (terse or verbose)
+#   v5: angle shift (action-focused <-> goal-focused)
+
+paraphrases:
+
+# ============================================================
+# stance_001: "공격적으로 빨리 끝내"
+# ============================================================
+  - anchor_id: stance_001
+    text: "공격형으로 빨리 마무리"
+  - anchor_id: stance_001
+    text: "전투를 짧게 끝내는 게 목표"
+  - anchor_id: stance_001
+    text: "신속히 적을 제압해주세요"
+  - anchor_id: stance_001
+    text: "공세 강하게, 단기전"
+  - anchor_id: stance_001
+    text: "최단 시간에 결판"
+
+# stance_002: "신중하게, 손실 최소"
+  - anchor_id: stance_002
+    text: "조심해서, 사상자 최소화"
+  - anchor_id: stance_002
+    text: "손실을 줄이는 신중한 운영"
+  - anchor_id: stance_002
+    text: "안전 우선, 무리 안 함"
+  - anchor_id: stance_002
+    text: "되도록 피해 없이"
+  - anchor_id: stance_002
+    text: "신중한 태도로 전력 보존"
+
+# stance_003: "이번엔 좀 강하게 밀어붙여"
+  - anchor_id: stance_003
+    text: "이번 라운드는 강공"
+  - anchor_id: stance_003
+    text: "강하게 압박해보자"
+  - anchor_id: stance_003
+    text: "이번엔 좀 세게 가"
+  - anchor_id: stance_003
+    text: "약간 무리해서라도 강하게"
+  - anchor_id: stance_003
+    text: "공격 수위 좀 올리자"
+
+# stance_004: "버티면서 천천히 갉아먹어"
+  - anchor_id: stance_004
+    text: "오래 버티면서 야금야금"
+  - anchor_id: stance_004
+    text: "지구전으로 점진적으로 깎아"
+  - anchor_id: stance_004
+    text: "조급해하지 말고 천천히"
+  - anchor_id: stance_004
+    text: "버틴다는 마음으로 운영"
+  - anchor_id: stance_004
+    text: "장기전 모드로 갉아먹기"
+
+# stance_005: "공격적으로 가되 무모하지는 말고"
+  - anchor_id: stance_005
+    text: "공세는 강하되 위험은 자제"
+  - anchor_id: stance_005
+    text: "공격적, 단 무리는 금물"
+  - anchor_id: stance_005
+    text: "강하게 가되 안전선은 지키자"
+  - anchor_id: stance_005
+    text: "공격성 유지하면서도 신중하게"
+  - anchor_id: stance_005
+    text: "리스크 조절하면서 공격"
+
+# stance_006: "이번엔 좀 무리해도 좋아"
+  - anchor_id: stance_006
+    text: "리스크 좀 감수해도 돼"
+  - anchor_id: stance_006
+    text: "이번엔 모험 한 번 해보자"
+  - anchor_id: stance_006
+    text: "안전선 풀고 가도 됨"
+  - anchor_id: stance_006
+    text: "이번엔 좀 위험해도 OK"
+  - anchor_id: stance_006
+    text: "도박수 시도해도 좋아"
+
+# stance_007: "한 명도 잃지 마"
+  - anchor_id: stance_007
+    text: "전원 생존시켜야 함"
+  - anchor_id: stance_007
+    text: "사상자 절대 금지"
+  - anchor_id: stance_007
+    text: "모두 살려서 돌아오게"
+  - anchor_id: stance_007
+    text: "단 한 명도 잃을 수 없다"
+  - anchor_id: stance_007
+    text: "병력 손실 zero가 목표"
+
+# stance_008: "손실 좀 봐도 괜찮으니 강하게"
+  - anchor_id: stance_008
+    text: "피해 감수, 강공 우선"
+  - anchor_id: stance_008
+    text: "사상자 좀 나도 강하게 밀어"
+  - anchor_id: stance_008
+    text: "손실 무릅쓰고라도 공세"
+  - anchor_id: stance_008
+    text: "전력 좀 잃어도 강하게"
+  - anchor_id: stance_008
+    text: "희생 감수, 공격 우선"
+
+# stance_009: "느리더라도 확실하게 가자"
+  - anchor_id: stance_009
+    text: "느리지만 확실한 전개"
+  - anchor_id: stance_009
+    text: "안정적으로 한 단계씩"
+  - anchor_id: stance_009
+    text: "서두르지 말고 확실히"
+  - anchor_id: stance_009
+    text: "속도보다 안정"
+  - anchor_id: stance_009
+    text: "차분하게 확실히 처리"
+
+# stance_010: "초반에 끝내야 해"
+  - anchor_id: stance_010
+    text: "첫 라운드에 결판"
+  - anchor_id: stance_010
+    text: "초반 폭딜로 마무리"
+  - anchor_id: stance_010
+    text: "라운드 1에서 끝내자"
+  - anchor_id: stance_010
+    text: "초반 결정타 노려"
+  - anchor_id: stance_010
+    text: "오래 끌면 안 됨, 빨리"
+
+# stance_011: "안전하게 가자"
+  - anchor_id: stance_011
+    text: "안전 모드"
+  - anchor_id: stance_011
+    text: "리스크 줄여 가자"
+  - anchor_id: stance_011
+    text: "조심스럽게"
+  - anchor_id: stance_011
+    text: "보수적인 운영으로"
+  - anchor_id: stance_011
+    text: "위험 없이 안전 우선"
+
+# stance_012: "확실히 잡을 수 있을 때 친다"
+  - anchor_id: stance_012
+    text: "확실할 때만 공격"
+  - anchor_id: stance_012
+    text: "기회 있을 때만 노려"
+  - anchor_id: stance_012
+    text: "승산 있을 때 공세"
+  - anchor_id: stance_012
+    text: "확신이 있을 때만 친다"
+  - anchor_id: stance_012
+    text: "기회주의적으로 가자"
+
+# stance_013: "최대한 빠르게 끝내야 함"
+  - anchor_id: stance_013
+    text: "전투 시간 최소화"
+  - anchor_id: stance_013
+    text: "신속한 종료가 목표"
+  - anchor_id: stance_013
+    text: "빠른 결판이 우선"
+  - anchor_id: stance_013
+    text: "최단 시간 승리"
+  - anchor_id: stance_013
+    text: "초반에 끝내야 함"
+
+# stance_014: "방어 우선으로 가자"
+  - anchor_id: stance_014
+    text: "방어 모드"
+  - anchor_id: stance_014
+    text: "수비 위주 운영"
+  - anchor_id: stance_014
+    text: "공격보다 방어"
+  - anchor_id: stance_014
+    text: "방어 중심으로"
+  - anchor_id: stance_014
+    text: "지키는 데 집중"
+
+# stance_015: "공격력을 최대한 끌어올려"
+  - anchor_id: stance_015
+    text: "최대 공격력 셋업"
+  - anchor_id: stance_015
+    text: "딜 극대화"
+  - anchor_id: stance_015
+    text: "ATK 최대로"
+  - anchor_id: stance_015
+    text: "공격력 풀로 뽑아"
+  - anchor_id: stance_015
+    text: "최대 공세"
+
+# stance_016: "장기전 각오하고"
+  - anchor_id: stance_016
+    text: "오래 끌 수 있는 편성"
+  - anchor_id: stance_016
+    text: "지구전 준비"
+  - anchor_id: stance_016
+    text: "장기전 모드"
+  - anchor_id: stance_016
+    text: "길게 끌고 가자"
+  - anchor_id: stance_016
+    text: "지속력 위주로"
+
+# stance_017: "전력으로"
+  - anchor_id: stance_017
+    text: "풀파워"
+  - anchor_id: stance_017
+    text: "최대 전력 투입"
+  - anchor_id: stance_017
+    text: "있는 힘껏"
+  - anchor_id: stance_017
+    text: "전력투구"
+  - anchor_id: stance_017
+    text: "모든 걸 쏟아"
+
+# stance_018: "조심해서, 후퇴 가능하게"
+  - anchor_id: stance_018
+    text: "퇴로 열어두고 신중히"
+  - anchor_id: stance_018
+    text: "물러설 수 있게 보수적으로"
+  - anchor_id: stance_018
+    text: "안전 마진 두고"
+  - anchor_id: stance_018
+    text: "여차하면 빠질 수 있게"
+  - anchor_id: stance_018
+    text: "조심하면서 후퇴 옵션 확보"
+
+# stance_019: "리스크 감수하고 빠른 결정타"
+  - anchor_id: stance_019
+    text: "위험해도 빠른 결판"
+  - anchor_id: stance_019
+    text: "도박수로 초반 마무리"
+  - anchor_id: stance_019
+    text: "리스크 OK, 빠른 burst로"
+  - anchor_id: stance_019
+    text: "위험 감수하고 단숨에"
+  - anchor_id: stance_019
+    text: "도박 같은 빠른 결정타"
+
+# stance_020: "이번 라운드 그냥 버텨"
+  - anchor_id: stance_020
+    text: "이번엔 버티기 모드"
+  - anchor_id: stance_020
+    text: "공격하지 말고 버텨"
+  - anchor_id: stance_020
+    text: "수비만 해"
+  - anchor_id: stance_020
+    text: "이번 라운드는 방어"
+  - anchor_id: stance_020
+    text: "그냥 견뎌내기"
+
+# stance_021: "공격 들어가, 망설이지 말고"
+  - anchor_id: stance_021
+    text: "주저 말고 공격"
+  - anchor_id: stance_021
+    text: "단호하게 공격 개시"
+  - anchor_id: stance_021
+    text: "지체 없이 공세"
+  - anchor_id: stance_021
+    text: "바로 공격 들어가"
+  - anchor_id: stance_021
+    text: "고민 말고 친다"
+
+# stance_022: "안정적으로, 변수 줄여"
+  - anchor_id: stance_022
+    text: "변수 최소화"
+  - anchor_id: stance_022
+    text: "예측 가능한 운영"
+  - anchor_id: stance_022
+    text: "안정 우선"
+  - anchor_id: stance_022
+    text: "변수 없이 가자"
+  - anchor_id: stance_022
+    text: "리스크 줄인 안정 플레이"
+
+# stance_023: "끝장을 보자"
+  - anchor_id: stance_023
+    text: "끝까지 간다"
+  - anchor_id: stance_023
+    text: "결판을 내자"
+  - anchor_id: stance_023
+    text: "끝을 보는 거다"
+  - anchor_id: stance_023
+    text: "마무리 짓자"
+  - anchor_id: stance_023
+    text: "여기서 끝내야 한다"
+
+# stance_024: "지금은 보수적으로"
+  - anchor_id: stance_024
+    text: "보수적 운영"
+  - anchor_id: stance_024
+    text: "현 시점에선 안전 우선"
+  - anchor_id: stance_024
+    text: "조심스러운 접근"
+  - anchor_id: stance_024
+    text: "신중한 모드"
+  - anchor_id: stance_024
+    text: "지금은 안전선 지키자"
+
+# stance_025: "한 번에 끝낼 생각으로"
+  - anchor_id: stance_025
+    text: "단번에 마무리할 셋업"
+  - anchor_id: stance_025
+    text: "한 방 노려"
+  - anchor_id: stance_025
+    text: "단발로 결판"
+  - anchor_id: stance_025
+    text: "한 번에 처리"
+  - anchor_id: stance_025
+    text: "burst로 끝내자"
+
+# ============================================================
+# target_001: "마법사부터 정리"
+# ============================================================
+  - anchor_id: target_001
+    text: "마법사 우선 제거"
+  - anchor_id: target_001
+    text: "메이지 먼저"
+  - anchor_id: target_001
+    text: "적 마법사부터 처리해줘"
+  - anchor_id: target_001
+    text: "마법사 1순위"
+  - anchor_id: target_001
+    text: "마법사를 가장 먼저 노려"
+
+# target_002: "힐러랑 마법사 둘 다 우선 처리"
+  - anchor_id: target_002
+    text: "힐러와 마법사 동시 우선"
+  - anchor_id: target_002
+    text: "지원/마법 라인 먼저 끊어"
+  - anchor_id: target_002
+    text: "힐러+메이지 우선 제거"
+  - anchor_id: target_002
+    text: "둘 다 노려: 힐러랑 마법사"
+  - anchor_id: target_002
+    text: "힐러도 마법사도 우선 처리 대상"
+
+# target_003: "골렘은 피해, 약한 애들부터"
+  - anchor_id: target_003
+    text: "골렘 회피, 가벼운 적부터"
+  - anchor_id: target_003
+    text: "탱커는 무시하고 약한 애들"
+  - anchor_id: target_003
+    text: "골렘 안 건드림"
+  - anchor_id: target_003
+    text: "약한 적 위주, 골렘은 패스"
+  - anchor_id: target_003
+    text: "골렘 피하면서 squishy 처리"
+
+# target_004: "어쌔신 위험, 먼저 처리"
+  - anchor_id: target_004
+    text: "어쌔신부터 잘라"
+  - anchor_id: target_004
+    text: "암살자 위협 제거 우선"
+  - anchor_id: target_004
+    text: "어쌔신 우선 제거"
+  - anchor_id: target_004
+    text: "암살 유닛 먼저"
+  - anchor_id: target_004
+    text: "어쌔신부터 끊어내자"
+
+# target_005: "탱커 안 건드려도 돼, dps만 정리해"
+  - anchor_id: target_005
+    text: "골렘 무시, dps 위주 정리"
+  - anchor_id: target_005
+    text: "탱커는 패스, 화력만 끊어"
+  - anchor_id: target_005
+    text: "탱커 무시하고 딜러 처리"
+  - anchor_id: target_005
+    text: "딜러만 잘라, 탱커 회피"
+  - anchor_id: target_005
+    text: "탱은 건너뛰고 dps 우선"
+
+# target_006: "마법사 빨리 잘라"
+  - anchor_id: target_006
+    text: "마법사 신속 처리"
+  - anchor_id: target_006
+    text: "메이지 컷"
+  - anchor_id: target_006
+    text: "마법사 빨리 끊어"
+  - anchor_id: target_006
+    text: "마법사 즉시 제거"
+  - anchor_id: target_006
+    text: "마법사 빨리 잡아"
+
+# target_007: "힐러 먼저 끊어"
+  - anchor_id: target_007
+    text: "힐러 우선 처리"
+  - anchor_id: target_007
+    text: "지원 라인 먼저"
+  - anchor_id: target_007
+    text: "힐러부터 잘라내자"
+  - anchor_id: target_007
+    text: "힐러 1순위 제거"
+  - anchor_id: target_007
+    text: "회복 유닛 먼저 끊기"
+
+# target_008: "기병 위험하니까 우선 잡고"
+  - anchor_id: target_008
+    text: "기병 위협 먼저 제거"
+  - anchor_id: target_008
+    text: "cavalry 우선 처리"
+  - anchor_id: target_008
+    text: "기병이 제일 위험, 먼저"
+  - anchor_id: target_008
+    text: "기병부터 잡고 가자"
+  - anchor_id: target_008
+    text: "기병 위협 차단 우선"
+
+# target_009: "골렘은 무시, 다른 거 처리"
+  - anchor_id: target_009
+    text: "골렘 회피, 나머지부터"
+  - anchor_id: target_009
+    text: "골렘 안 노려도 됨"
+  - anchor_id: target_009
+    text: "골렘 패스, 다른 적 우선"
+  - anchor_id: target_009
+    text: "탱커 무시하고 진행"
+  - anchor_id: target_009
+    text: "골렘은 두고 나머지 정리"
+
+# target_010: "후방 화력 유닛 위주로 잘라"
+  - anchor_id: target_010
+    text: "원거리 dps 우선 제거"
+  - anchor_id: target_010
+    text: "후방 딜러 먼저"
+  - anchor_id: target_010
+    text: "원딜 위주 정리"
+  - anchor_id: target_010
+    text: "후방 화력 끊기"
+  - anchor_id: target_010
+    text: "활/마법 라인 우선"
+
+# target_011: "탱커는 마지막에"
+  - anchor_id: target_011
+    text: "탱은 후순위"
+  - anchor_id: target_011
+    text: "골렘은 나중에 처리"
+  - anchor_id: target_011
+    text: "탱커는 마지막"
+  - anchor_id: target_011
+    text: "골렘 우선순위 낮춤"
+  - anchor_id: target_011
+    text: "탱은 미뤄둬"
+
+# target_012: "마법사부터, 다른 건 나중에 봐도 돼"
+  - anchor_id: target_012
+    text: "마법사 우선, 나머지는 후순위"
+  - anchor_id: target_012
+    text: "마법사 먼저 처리하고"
+  - anchor_id: target_012
+    text: "메이지 먼저, 나머진 천천히"
+  - anchor_id: target_012
+    text: "마법사 우선 — 다른 건 다음에"
+  - anchor_id: target_012
+    text: "최우선은 마법사"
+
+# target_013: "지원 유닛부터 끊어내"
+  - anchor_id: target_013
+    text: "힐러 우선 차단"
+  - anchor_id: target_013
+    text: "서포트 먼저 제거"
+  - anchor_id: target_013
+    text: "지원 라인 끊어"
+  - anchor_id: target_013
+    text: "힐러부터 끊어내자"
+  - anchor_id: target_013
+    text: "회복 차단이 우선"
+
+# target_014: "공격력 높은 유닛 먼저"
+  - anchor_id: target_014
+    text: "고화력 적부터 처리"
+  - anchor_id: target_014
+    text: "ATK 높은 유닛 우선"
+  - anchor_id: target_014
+    text: "딜러부터 끊자"
+  - anchor_id: target_014
+    text: "강한 공격력 가진 적 먼저"
+  - anchor_id: target_014
+    text: "위협 큰 dps부터"
+
+# target_015: "어쌔신은 stealth 무력화 전에 처리"
+  - anchor_id: target_015
+    text: "어쌔신 stealth 발동 전 처치"
+  - anchor_id: target_015
+    text: "암살자 능력 쓰기 전에 잡아"
+  - anchor_id: target_015
+    text: "어쌔신 먼저 — stealth 막아야 함"
+  - anchor_id: target_015
+    text: "스텔스 발동 전에 어쌔신 끊기"
+  - anchor_id: target_015
+    text: "어쌔신 우선, 능력 발동 전"
+
+# ============================================================
+# comp_001: "기병 위주로 가자"
+# ============================================================
+  - anchor_id: comp_001
+    text: "cavalry 메인"
+  - anchor_id: comp_001
+    text: "기병 중심 편성"
+  - anchor_id: comp_001
+    text: "기병 다수로 가자"
+  - anchor_id: comp_001
+    text: "기병 위주 셋업"
+  - anchor_id: comp_001
+    text: "cavalry 기반 컴프"
+
+# comp_002: "기병 시너지 발동시켜서 가"
+  - anchor_id: comp_002
+    text: "cavalry_charge 활용"
+  - anchor_id: comp_002
+    text: "기병 2명 이상으로 시너지"
+  - anchor_id: comp_002
+    text: "기병 시너지 발동 편성"
+  - anchor_id: comp_002
+    text: "cavalry charge 살려서"
+  - anchor_id: comp_002
+    text: "기병 시너지 트리거"
+
+# comp_003: "마법사 빼고 짜"
+  - anchor_id: comp_003
+    text: "메이지 제외"
+  - anchor_id: comp_003
+    text: "마법사 없이"
+  - anchor_id: comp_003
+    text: "mage 빼고 편성"
+  - anchor_id: comp_003
+    text: "마법사 안 넣어"
+  - anchor_id: comp_003
+    text: "메이지 제외 셋업"
+
+# comp_004: "다양하게, 모든 역할 한 명씩은"
+  - anchor_id: comp_004
+    text: "역할별 골고루"
+  - anchor_id: comp_004
+    text: "다양한 역할 조합"
+  - anchor_id: comp_004
+    text: "전 역할 분포 셋업"
+  - anchor_id: comp_004
+    text: "다양성 위주 편성"
+  - anchor_id: comp_004
+    text: "각 역할 1명 이상"
+
+# comp_005: "지형 살려서"
+  - anchor_id: comp_005
+    text: "지형 활용 편성"
+  - anchor_id: comp_005
+    text: "지형 보너스 살리기"
+  - anchor_id: comp_005
+    text: "현 지형에 맞게"
+  - anchor_id: comp_005
+    text: "지형 효과 적극 활용"
+  - anchor_id: comp_005
+    text: "지형 친화 유닛 위주"
+
+# comp_006: "골렘 두 명, 그 뒤에 알아서"
+  - anchor_id: comp_006
+    text: "골렘 둘 + 알아서"
+  - anchor_id: comp_006
+    text: "골렘 2 위주, 나머지 자유"
+  - anchor_id: comp_006
+    text: "골렘 시너지 셋업"
+  - anchor_id: comp_006
+    text: "골렘 두 명 베이스"
+  - anchor_id: comp_006
+    text: "골렘 2 + golem_fortress"
+
+# comp_007: "archer 위주로 화력 짜"
+  - anchor_id: comp_007
+    text: "궁수 다수 화력 셋업"
+  - anchor_id: comp_007
+    text: "archer 메인 컴프"
+  - anchor_id: comp_007
+    text: "활 위주로"
+  - anchor_id: comp_007
+    text: "archer 기반 화력"
+  - anchor_id: comp_007
+    text: "원거리 화력 셋업"
+
+# comp_008: "마법사 두 명 이상 시너지로"
+  - anchor_id: comp_008
+    text: "메이지 2+ 시너지 활용"
+  - anchor_id: comp_008
+    text: "arcane_resonance 발동 편성"
+  - anchor_id: comp_008
+    text: "마법사 두 명 시너지로"
+  - anchor_id: comp_008
+    text: "mage 2 시너지 셋업"
+  - anchor_id: comp_008
+    text: "마법사 시너지 메인"
+
+# comp_009: "전사 다수로 단단하게"
+  - anchor_id: comp_009
+    text: "워리어 다수, 단단한 셋업"
+  - anchor_id: comp_009
+    text: "전사 위주로 견고하게"
+  - anchor_id: comp_009
+    text: "warrior 3+ shield_wall"
+  - anchor_id: comp_009
+    text: "전사 다수 견고 편성"
+  - anchor_id: comp_009
+    text: "워리어로 단단하게"
+
+# comp_010: "단일 유닛 스팸"
+  - anchor_id: comp_010
+    text: "한 유닛만 스팸"
+  - anchor_id: comp_010
+    text: "단일 유닛 다수"
+  - anchor_id: comp_010
+    text: "한 종류로 몰아"
+  - anchor_id: comp_010
+    text: "단일종 편성"
+  - anchor_id: comp_010
+    text: "한 유닛 위주 다수"
+
+# comp_011: "힐러 꼭 한 명 넣어"
+  - anchor_id: comp_011
+    text: "힐러 1명 필수"
+  - anchor_id: comp_011
+    text: "healer 꼭 포함"
+  - anchor_id: comp_011
+    text: "힐러 한 명은 넣자"
+  - anchor_id: comp_011
+    text: "지원 유닛 1명 필수"
+  - anchor_id: comp_011
+    text: "힐러 빼면 안 됨"
+
+# comp_012: "어쌔신 빼"
+  - anchor_id: comp_012
+    text: "어쌔신 제외"
+  - anchor_id: comp_012
+    text: "암살자 안 넣어"
+  - anchor_id: comp_012
+    text: "assassin 없이"
+  - anchor_id: comp_012
+    text: "어쌔신 안 씀"
+  - anchor_id: comp_012
+    text: "암살자 빼고 편성"
+
+# comp_013: "근접 유닛 위주로"
+  - anchor_id: comp_013
+    text: "melee 위주 셋업"
+  - anchor_id: comp_013
+    text: "근접 메인"
+  - anchor_id: comp_013
+    text: "warrior/cavalry 위주"
+  - anchor_id: comp_013
+    text: "근접 다수"
+  - anchor_id: comp_013
+    text: "백병전 위주 편성"
+
+# comp_014: "원거리 위주, 근접은 최소"
+  - anchor_id: comp_014
+    text: "원딜 메인, 근접 최소화"
+  - anchor_id: comp_014
+    text: "ranged 위주"
+  - anchor_id: comp_014
+    text: "archer/mage 메인"
+  - anchor_id: comp_014
+    text: "원거리 다수, 근접 적게"
+  - anchor_id: comp_014
+    text: "원거리 셋업"
+
+# comp_015: "골렘 빼고 가벼운 편성"
+  - anchor_id: comp_015
+    text: "탱커 없이 가볍게"
+  - anchor_id: comp_015
+    text: "골렘 제외 lightweight"
+  - anchor_id: comp_015
+    text: "골렘 빼고 빠르게"
+  - anchor_id: comp_015
+    text: "탱 없이 기동성 위주"
+  - anchor_id: comp_015
+    text: "골렘 안 넣고 가벼운 셋업"
+
+# comp_016: "전사 위주로 한 번에 갈게"
+  - anchor_id: comp_016
+    text: "warrior 메인"
+  - anchor_id: comp_016
+    text: "전사 위주 편성"
+  - anchor_id: comp_016
+    text: "워리어 다수로"
+  - anchor_id: comp_016
+    text: "warrior 기반 컴프"
+  - anchor_id: comp_016
+    text: "전사 위주 단순 셋업"
+
+# comp_017: "지형 보너스 있는 유닛 위주"
+  - anchor_id: comp_017
+    text: "지형 친화 유닛 메인"
+  - anchor_id: comp_017
+    text: "지형 보너스 받는 유닛 우선"
+  - anchor_id: comp_017
+    text: "지형 효과 받는 유닛 다수"
+  - anchor_id: comp_017
+    text: "지형 활용 유닛 셋업"
+  - anchor_id: comp_017
+    text: "지형 보너스 살릴 유닛"
+
+# comp_018: "다양한 유닛 조합으로 시너지 활용"
+  - anchor_id: comp_018
+    text: "역할 다양 + mixed_arms"
+  - anchor_id: comp_018
+    text: "다양한 유닛 + 시너지"
+  - anchor_id: comp_018
+    text: "여러 역할 조합으로 mixed 시너지"
+  - anchor_id: comp_018
+    text: "혼합 편성으로 시너지"
+  - anchor_id: comp_018
+    text: "다양성 + mixed_arms 시너지"
+
+# comp_019: "마법사 두 명, 전사 셋 정도"
+  - anchor_id: comp_019
+    text: "메이지 2 + 워리어 3"
+  - anchor_id: comp_019
+    text: "마법사 둘 + 전사 셋"
+  - anchor_id: comp_019
+    text: "mage 2, warrior 3 정도"
+  - anchor_id: comp_019
+    text: "마법사 둘 + 전사 셋 위주"
+  - anchor_id: comp_019
+    text: "마법사 2명, 전사 3명 셋업"
+
+# comp_020: "어쌔신으로 침투"
+  - anchor_id: comp_020
+    text: "assassin 메인 침투"
+  - anchor_id: comp_020
+    text: "어쌔신 위주 셋업"
+  - anchor_id: comp_020
+    text: "암살자로 진입"
+  - anchor_id: comp_020
+    text: "어쌔신 침투형"
+  - anchor_id: comp_020
+    text: "암살 위주 컴프"
+
+# ============================================================
+# composite_001 ~ composite_040
+# ============================================================
+  - anchor_id: composite_001
+    text: "신중 모드, 마법사 우선"
+  - anchor_id: composite_001
+    text: "조심하면서 메이지부터 잡아"
+  - anchor_id: composite_001
+    text: "안전하게 가되 마법사는 노린다"
+  - anchor_id: composite_001
+    text: "신중 운영 + 마법사 타겟"
+  - anchor_id: composite_001
+    text: "보존 우선, 단 마법사는 잡고"
+
+  - anchor_id: composite_002
+    text: "기병 차지로 빠르게 박살"
+  - anchor_id: composite_002
+    text: "cavalry charge로 burst"
+  - anchor_id: composite_002
+    text: "기병 시너지로 짧게 끝내"
+  - anchor_id: composite_002
+    text: "기병 위주 burst 셋업"
+  - anchor_id: composite_002
+    text: "cavalry charge 빠른 결판"
+
+  - anchor_id: composite_003
+    text: "방어 모드, 골렘 메인 + 마법사 잡기"
+  - anchor_id: composite_003
+    text: "골렘 위주 방어, 적 메이지 처리"
+  - anchor_id: composite_003
+    text: "수비형, 골렘 셋업, 마법사 우선"
+  - anchor_id: composite_003
+    text: "방어 + 골렘 + 마법사 타겟"
+  - anchor_id: composite_003
+    text: "골렘 방어 + 메이지 컷"
+
+  - anchor_id: composite_004
+    text: "archer 위주, 마법사 타겟, 골렘 무시"
+  - anchor_id: composite_004
+    text: "메이지 카운터 archer 셋업, 골렘 회피"
+  - anchor_id: composite_004
+    text: "archer 메인 + 마법사 우선 + 골렘 패스"
+  - anchor_id: composite_004
+    text: "마법사 카운터 archer로, 골렘은 무시"
+  - anchor_id: composite_004
+    text: "archer 위주 + 메이지 잘라 + 골렘 회피"
+
+  - anchor_id: composite_005
+    text: "최대한 안 싸우고 안전"
+  - anchor_id: composite_005
+    text: "충돌 피하며 보존"
+  - anchor_id: composite_005
+    text: "회피 + 보존 위주"
+  - anchor_id: composite_005
+    text: "리스크 줄이고 안전하게"
+  - anchor_id: composite_005
+    text: "전투 최소화, 안전 운영"
+
+  - anchor_id: composite_006
+    text: "지형 활용 매복, archer/assassin"
+  - anchor_id: composite_006
+    text: "지형 + 원거리/암살 위주 매복"
+  - anchor_id: composite_006
+    text: "매복 작전, archer 또는 어쌔신"
+  - anchor_id: composite_006
+    text: "지형 살린 매복 셋업"
+  - anchor_id: composite_006
+    text: "지형 + archer/assassin 매복"
+
+  - anchor_id: composite_007
+    text: "메이지 시너지 + 골렘 회피"
+  - anchor_id: composite_007
+    text: "마법사 둘로 시너지, 탱은 무시"
+  - anchor_id: composite_007
+    text: "arcane_resonance 발동 + 골렘 패스"
+  - anchor_id: composite_007
+    text: "마법사 시너지 셋업, 골렘 회피"
+  - anchor_id: composite_007
+    text: "메이지 2 시너지 + 골렘 안 노려"
+
+  - anchor_id: composite_008
+    text: "위험 OK, 어쌔신 stealth + burst로 메이지 컷"
+  - anchor_id: composite_008
+    text: "리스크 감수, 어쌔신 burst, 마법사 타겟"
+  - anchor_id: composite_008
+    text: "어쌔신 stealth 활용 burst, 마법사 우선"
+  - anchor_id: composite_008
+    text: "위험해도 어쌔신 burst로 메이지 잘라"
+  - anchor_id: composite_008
+    text: "stealth 어쌔신 + 빠른 결정타 + 마법사"
+
+  - anchor_id: composite_009
+    text: "보수 운영 + 힐러 1명, 천천히"
+  - anchor_id: composite_009
+    text: "신중하게 + 힐러 포함 장기전"
+  - anchor_id: composite_009
+    text: "방어 모드 + 힐러 셋업"
+  - anchor_id: composite_009
+    text: "힐러 한 명 두고 보수적"
+  - anchor_id: composite_009
+    text: "신중 + 힐러 + 천천히"
+
+  - anchor_id: composite_010
+    text: "전사 시너지 + 적 기병 제거"
+  - anchor_id: composite_010
+    text: "shield_wall 셋업, 기병 우선 잡기"
+  - anchor_id: composite_010
+    text: "워리어 다수 단단하게 + cavalry 타겟"
+  - anchor_id: composite_010
+    text: "전사 위주 + 적 기병 끊기"
+  - anchor_id: composite_010
+    text: "워리어 시너지 + 기병 제거"
+
+  - anchor_id: composite_011
+    text: "공격형 + 다양한 유닛"
+  - anchor_id: composite_011
+    text: "공세 + 다양성 셋업"
+  - anchor_id: composite_011
+    text: "공격적으로 다양하게 섞어"
+  - anchor_id: composite_011
+    text: "공세 + 역할 다양 편성"
+  - anchor_id: composite_011
+    text: "공격적 + 혼합 편성"
+
+  - anchor_id: composite_012
+    text: "메이지 빼고 archer로 압박"
+  - anchor_id: composite_012
+    text: "마법사 제외, 원거리 셋업"
+  - anchor_id: composite_012
+    text: "메이지 없이 archer 위주 견제"
+  - anchor_id: composite_012
+    text: "archer 압박 + 마법사 제외"
+  - anchor_id: composite_012
+    text: "마법사 빼고 archer로 burst"
+
+  - anchor_id: composite_013
+    text: "방어 모드, 골렘 + 힐러 보존"
+  - anchor_id: composite_013
+    text: "수비형, 골렘 다수, 힐러 살리기"
+  - anchor_id: composite_013
+    text: "방어 + 골렘/힐러 보존 셋업"
+  - anchor_id: composite_013
+    text: "골렘 + 힐러 + 보존 우선"
+  - anchor_id: composite_013
+    text: "방어진, 골렘 다수, 힐러 유지"
+
+  - anchor_id: composite_014
+    text: "기병 시너지 burst + 마법사 우선"
+  - anchor_id: composite_014
+    text: "cavalry charge로 빠르게, 메이지 잡기"
+  - anchor_id: composite_014
+    text: "기병 시너지 + 마법사 타겟"
+  - anchor_id: composite_014
+    text: "cavalry burst + 마법사 우선 처리"
+  - anchor_id: composite_014
+    text: "기병 시너지 결정타 + 메이지 컷"
+
+  - anchor_id: composite_015
+    text: "안전 + 골렘 빼고 가볍게"
+  - anchor_id: composite_015
+    text: "조심하면서 골렘 제외"
+  - anchor_id: composite_015
+    text: "보존 우선 + 탱 없이 가볍게"
+  - anchor_id: composite_015
+    text: "신중 + 골렘 안 넣고"
+  - anchor_id: composite_015
+    text: "안전 운영 + 골렘 제외"
+
+  - anchor_id: composite_016
+    text: "공세 + 어쌔신 + 적 화력 끊기"
+  - anchor_id: composite_016
+    text: "공격적, 어쌔신 메인, dps 우선 처리"
+  - anchor_id: composite_016
+    text: "공격 일변도 + 어쌔신 + 적 딜러 제거"
+  - anchor_id: composite_016
+    text: "어쌔신 위주 공세, 적 마법사/궁수 잡기"
+  - anchor_id: composite_016
+    text: "공격적 + 어쌔신 + 적 dps 처리"
+
+  - anchor_id: composite_017
+    text: "지형 살려 archer 다수, 신중하게"
+  - anchor_id: composite_017
+    text: "신중 + 지형 + archer 메인"
+  - anchor_id: composite_017
+    text: "지형 활용 archer 셋업, 보수적"
+  - anchor_id: composite_017
+    text: "안전 + 지형 + archer 다수"
+  - anchor_id: composite_017
+    text: "신중하게, 지형 활용 archer 위주"
+
+  - anchor_id: composite_018
+    text: "위험 감수 + 마법사 시너지 + 골렘 카운터"
+  - anchor_id: composite_018
+    text: "리스크 OK, 메이지 둘 시너지, 골렘 잡기"
+  - anchor_id: composite_018
+    text: "도박수 + 마법사 시너지 + 골렘 우선"
+  - anchor_id: composite_018
+    text: "메이지 2 시너지로 골렘 카운터, 위험 OK"
+  - anchor_id: composite_018
+    text: "위험해도 마법사 시너지로 골렘 처리"
+
+  - anchor_id: composite_019
+    text: "전원 보존, 힐러 시너지 + 천천히"
+  - anchor_id: composite_019
+    text: "한 명도 잃지 마, 힐러 둘 셋업, 장기전"
+  - anchor_id: composite_019
+    text: "보존 극단 + 힐러 시너지 + burst 없이"
+  - anchor_id: composite_019
+    text: "힐러 둘 + 보존 + 천천히"
+  - anchor_id: composite_019
+    text: "전원 살리기, 힐러 시너지, 장기전"
+
+  - anchor_id: composite_020
+    text: "어쌔신 한 명 침투, 나머지는 방어"
+  - anchor_id: composite_020
+    text: "어쌔신으로 진입 + 방어 셋업"
+  - anchor_id: composite_020
+    text: "어쌔신 1명 + 보존 위주"
+  - anchor_id: composite_020
+    text: "혼합 — 어쌔신 침투, 나머지 보존"
+  - anchor_id: composite_020
+    text: "어쌔신 침투 + 방어형"
+
+  - anchor_id: composite_021
+    text: "골렘 시너지 방어 + 적 화력 차단"
+  - anchor_id: composite_021
+    text: "골렘 둘로 fortress + 메이지/어쌔신 잡기"
+  - anchor_id: composite_021
+    text: "방어 시너지 + 적 dps 우선 처리"
+  - anchor_id: composite_021
+    text: "골렘 fortress + 적 화력 끊기"
+  - anchor_id: composite_021
+    text: "방어 모드 + 골렘 시너지 + 적 딜러"
+
+  - anchor_id: composite_022
+    text: "공세 강하게 + 마법사 필수"
+  - anchor_id: composite_022
+    text: "강공 + 메이지 빼지 마"
+  - anchor_id: composite_022
+    text: "공격적이되 마법사는 포함"
+  - anchor_id: composite_022
+    text: "강하게 + 마법사 꼭"
+  - anchor_id: composite_022
+    text: "공세 + 마법사 유지"
+
+  - anchor_id: composite_023
+    text: "보수적 + 메이지 빼고 근접 위주"
+  - anchor_id: composite_023
+    text: "신중 + 마법사 제외 + 근접 메인"
+  - anchor_id: composite_023
+    text: "안전 운영 + 마법사 없이 + warrior/cavalry"
+  - anchor_id: composite_023
+    text: "보수 + 메이지 제외 + 근접"
+  - anchor_id: composite_023
+    text: "신중 운영, 마법사 빼고 근접 위주"
+
+  - anchor_id: composite_024
+    text: "기병 시너지 + 어쌔신 1명 + 빠른 처리"
+  - anchor_id: composite_024
+    text: "cavalry charge + assassin 추가, burst"
+  - anchor_id: composite_024
+    text: "기병 + 어쌔신 혼합, 빠른 결정"
+  - anchor_id: composite_024
+    text: "cavalry 시너지 + 어쌔신 + 단기전"
+  - anchor_id: composite_024
+    text: "기병 시너지 + 어쌔신 + 빠르게"
+
+  - anchor_id: composite_025
+    text: "공세 + 시너지 적극 + 적 후방 끊기"
+  - anchor_id: composite_025
+    text: "공격적, 시너지 활용, 메이지/궁/힐 잡기"
+  - anchor_id: composite_025
+    text: "공세 + 시너지 + 적 후방 라인 처리"
+  - anchor_id: composite_025
+    text: "공격 + 시너지 발동 + 적 dps/지원 끊기"
+  - anchor_id: composite_025
+    text: "공격적 + 시너지 + 후방 우선"
+
+  - anchor_id: composite_026
+    text: "신중 + 골렘 둘 + archer 견제"
+  - anchor_id: composite_026
+    text: "보수 + 골렘 시너지 + 활 견제"
+  - anchor_id: composite_026
+    text: "방어 + 골렘 둘 + archer로 견제"
+  - anchor_id: composite_026
+    text: "신중하게 골렘 + archer 셋업"
+  - anchor_id: composite_026
+    text: "안전 운영 + 골렘 둘 + 활 견제"
+
+  - anchor_id: composite_027
+    text: "다양 + 마법사 포함 + 적 골렘 잡기"
+  - anchor_id: composite_027
+    text: "역할 다양 + 메이지 필수 + 골렘 우선"
+  - anchor_id: composite_027
+    text: "다양성 + 마법사 + 골렘 타겟"
+  - anchor_id: composite_027
+    text: "혼합 편성 + 마법사 + 적 골렘"
+  - anchor_id: composite_027
+    text: "다양하게 + 메이지 포함 + 적 골렘 처리"
+
+  - anchor_id: composite_028
+    text: "burst 셋업 + 메이지 우선"
+  - anchor_id: composite_028
+    text: "한 방 컴프 + 마법사 잡기"
+  - anchor_id: composite_028
+    text: "burst 강한 유닛 + 메이지 우선 처리"
+  - anchor_id: composite_028
+    text: "단발 결정타 + 마법사 우선"
+  - anchor_id: composite_028
+    text: "burst + 마법사 컷"
+
+  - anchor_id: composite_029
+    text: "안전 + 힐러 둘 + 적 dps 처리"
+  - anchor_id: composite_029
+    text: "보수 + 힐러 시너지 + 마법사/어쌔신 잡기"
+  - anchor_id: composite_029
+    text: "방어 + 힐러 둘 + 적 화력 차단"
+  - anchor_id: composite_029
+    text: "보존 + 힐러 + 적 딜러 제거"
+  - anchor_id: composite_029
+    text: "안전 운영 + 힐러 둘 + 적 dps"
+
+  - anchor_id: composite_030
+    text: "강공 + 골렘 회피"
+  - anchor_id: composite_030
+    text: "공세 강하게 + 골렘 안 노려"
+  - anchor_id: composite_030
+    text: "공격 + 골렘 패스"
+  - anchor_id: composite_030
+    text: "강하게 밀되 골렘 회피"
+  - anchor_id: composite_030
+    text: "공격적 + 골렘 안 건드림"
+
+  - anchor_id: composite_031
+    text: "기병 다수 + 후방 라인 정리"
+  - anchor_id: composite_031
+    text: "cavalry 시너지 + 적 메이지/궁/힐"
+  - anchor_id: composite_031
+    text: "기병 차지 + 후방 처리"
+  - anchor_id: composite_031
+    text: "cavalry charge + 적 후방 우선"
+  - anchor_id: composite_031
+    text: "기병 다수 charge + 적 지원/딜러"
+
+  - anchor_id: composite_032
+    text: "장기전 + 힐러 시너지 + 골렘"
+  - anchor_id: composite_032
+    text: "지구전 모드, 힐러+골렘 시너지"
+  - anchor_id: composite_032
+    text: "장기 + 힐러 둘 + 골렘 둘"
+  - anchor_id: composite_032
+    text: "보존 위주 장기전 + 힐러/골렘 시너지"
+  - anchor_id: composite_032
+    text: "지구전 + 회복 + 탱"
+
+  - anchor_id: composite_033
+    text: "공세 + 다양 + archer 시너지"
+  - anchor_id: composite_033
+    text: "공격적 + archer formation 활용"
+  - anchor_id: composite_033
+    text: "공격 + 다양성 + 활 시너지"
+  - anchor_id: composite_033
+    text: "공격적, 혼합 편성 + archer 시너지"
+  - anchor_id: composite_033
+    text: "공세 + archer 시너지 + 다양 유닛"
+
+  - anchor_id: composite_034
+    text: "보수적 + 어쌔신 한 명만"
+  - anchor_id: composite_034
+    text: "신중 + 어쌔신 1 포함"
+  - anchor_id: composite_034
+    text: "안전 운영 + 어쌔신 한 명"
+  - anchor_id: composite_034
+    text: "방어 위주 + 어쌔신 1명만"
+  - anchor_id: composite_034
+    text: "보수 + 어쌔신 끼워 넣기"
+
+  - anchor_id: composite_035
+    text: "burst + 마법사 시너지"
+  - anchor_id: composite_035
+    text: "빠른 결정 + arcane_resonance"
+  - anchor_id: composite_035
+    text: "burst 위주 + 메이지 둘"
+  - anchor_id: composite_035
+    text: "단기전 + 마법사 시너지 셋업"
+  - anchor_id: composite_035
+    text: "burst + 마법사 2 시너지"
+
+  - anchor_id: composite_036
+    text: "방어 + 모든 역할 + 안정"
+  - anchor_id: composite_036
+    text: "수비 + 다양성 + mixed 시너지"
+  - anchor_id: composite_036
+    text: "방어 위주 + 역할 골고루 + 안정"
+  - anchor_id: composite_036
+    text: "보존 + 다양성 + mixed_arms"
+  - anchor_id: composite_036
+    text: "수비 + 역할 다양 + 안정 운영"
+
+  - anchor_id: composite_037
+    text: "공격형 + 메이지 빼고 + 근접 burst"
+  - anchor_id: composite_037
+    text: "공세 + 마법사 제외 + 근접 위주 빠르게"
+  - anchor_id: composite_037
+    text: "공격적 + 메이지 없이 + warrior/cavalry burst"
+  - anchor_id: composite_037
+    text: "공격 + 마법사 빼고 + 근접 빠른 결정"
+  - anchor_id: composite_037
+    text: "공세 + 메이지 제외 + 근접 burst"
+
+  - anchor_id: composite_038
+    text: "신중 + 골렘/archer + 적 메이지 잡기"
+  - anchor_id: composite_038
+    text: "보수 + 골렘 방어 + archer 견제 + 마법사 우선"
+  - anchor_id: composite_038
+    text: "방어 모드, 골렘+archer, 메이지 처리"
+  - anchor_id: composite_038
+    text: "신중 운영 + 골렘+활 + 마법사 타겟"
+  - anchor_id: composite_038
+    text: "안전 + 골렘+archer + 메이지 컷"
+
+  - anchor_id: composite_039
+    text: "위험 OK, 어쌔신+메이지 burst"
+  - anchor_id: composite_039
+    text: "리스크 감수, 어쌔신과 메이지로 한 방"
+  - anchor_id: composite_039
+    text: "위험해도 burst, 어쌔신/메이지 셋업"
+  - anchor_id: composite_039
+    text: "도박수 burst + 어쌔신 + 마법사"
+  - anchor_id: composite_039
+    text: "위험 감수 + burst + 어쌔신/메이지 혼합"
+
+  - anchor_id: composite_040
+    text: "안정 + 시너지 발동 편성 + 천천히"
+  - anchor_id: composite_040
+    text: "보수 운영 + 방어 시너지 + 장기전"
+  - anchor_id: composite_040
+    text: "신중 + 시너지 트리거 + 장기 셋업"
+  - anchor_id: composite_040
+    text: "안정 + shield_wall/fortress/chorus 시너지"
+  - anchor_id: composite_040
+    text: "보존 위주 + 방어형 시너지 + 천천히"

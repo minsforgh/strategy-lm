@@ -1,0 +1,1581 @@
+{
+  "baselines": {
+    "neutral": {
+      "n_total": 50,
+      "parse_rate": 1.0,
+      "pass_rate": 0.02,
+      "by_source": {
+        "composite_test": {
+          "n": 20,
+          "parse_rate": 1.0,
+          "pass_rate": 0.0
+        },
+        "heldout": {
+          "n": 30,
+          "parse_rate": 1.0,
+          "pass_rate": 0.0333
+        }
+      },
+      "per_field_accuracy": {
+        "stance.preserve_units": 0.0,
+        "composition.favor_units": 0.0,
+        "stance.aggression": 0.0,
+        "composition.use_synergy": 0.0,
+        "stance.burst_focus": 0.0,
+        "targeting.priority_units": 0.0,
+        "composition.exclude_units": 0.0,
+        "stance.risk_tolerance": 0.0,
+        "targeting.avoid_engaging": 0.0,
+        "composition.leverage_terrain": 0.0,
+        "composition.diversity": 0.0
+      }
+    },
+    "random": {
+      "n_total": 50,
+      "parse_rate": 1.0,
+      "pass_rate": 0.04,
+      "by_source": {
+        "composite_test": {
+          "n": 20,
+          "parse_rate": 1.0,
+          "pass_rate": 0.0
+        },
+        "heldout": {
+          "n": 30,
+          "parse_rate": 1.0,
+          "pass_rate": 0.0667
+        }
+      },
+      "per_field_accuracy": {
+        "stance.preserve_units": 0.4286,
+        "composition.favor_units": 0.0,
+        "stance.aggression": 0.0714,
+        "composition.use_synergy": 0.0,
+        "stance.burst_focus": 0.0,
+        "targeting.priority_units": 0.0,
+        "composition.exclude_units": 0.0,
+        "stance.risk_tolerance": 0.0,
+        "targeting.avoid_engaging": 0.0,
+        "composition.leverage_terrain": 0.0,
+        "composition.diversity": 0.0
+      }
+    },
+    "keyword": {
+      "n_total": 50,
+      "parse_rate": 1.0,
+      "pass_rate": 0.16,
+      "by_source": {
+        "composite_test": {
+          "n": 20,
+          "parse_rate": 1.0,
+          "pass_rate": 0.1
+        },
+        "heldout": {
+          "n": 30,
+          "parse_rate": 1.0,
+          "pass_rate": 0.2
+        }
+      },
+      "per_field_accuracy": {
+        "stance.preserve_units": 0.5714,
+        "composition.favor_units": 0.1111,
+        "stance.aggression": 0.7857,
+        "composition.use_synergy": 0.25,
+        "stance.burst_focus": 0.6923,
+        "targeting.priority_units": 0.2143,
+        "composition.exclude_units": 0.0,
+        "stance.risk_tolerance": 0.6,
+        "targeting.avoid_engaging": 0.0,
+        "composition.leverage_terrain": 1.0,
+        "composition.diversity": 0.5714
+      }
+    }
+  },
+  "llm": {
+    "n_total": 50,
+    "parse_rate": 1.0,
+    "pass_rate": 0.7,
+    "by_source": {
+      "composite_test": {
+        "n": 20,
+        "parse_rate": 1.0,
+        "pass_rate": 0.75
+      },
+      "heldout": {
+        "n": 30,
+        "parse_rate": 1.0,
+        "pass_rate": 0.6667
+      }
+    },
+    "per_field_accuracy": {
+      "stance.preserve_units": 0.8571,
+      "composition.favor_units": 0.8333,
+      "stance.aggression": 0.7857,
+      "composition.use_synergy": 1.0,
+      "stance.burst_focus": 0.7692,
+      "targeting.priority_units": 0.9286,
+      "composition.exclude_units": 1.0,
+      "stance.risk_tolerance": 0.6,
+      "targeting.avoid_engaging": 1.0,
+      "composition.leverage_terrain": 0.75,
+      "composition.diversity": 0.5714
+    }
+  },
+  "llm_per_item": [
+    {
+      "item_id": "composite_test_001",
+      "source": "composite_test",
+      "text": "골렘 위주 방어진이지만 어쌔신 한 명으로 침투",
+      "raw_output": "{\"stance\": {\"aggression\": 0.2345}, \"composition\": {\"favor_units\": [\"golem\", \"assassin\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.2345
+        },
+        "composition": {
+          "favor_units": [
+            "golem",
+            "assassin"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.favor_units": {
+          "required_present": [
+            "golem",
+            "assassin"
+          ]
+        },
+        "stance.preserve_units": [
+          0.4,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "composite_test_002",
+      "source": "composite_test",
+      "text": "공격력 위주, 단 마법사 두 명은 꼭 시너지로",
+      "raw_output": "{\"stance\": {\"aggression\": 0.7692}, \"composition\": {\"favor_units\": [\"mage\"], \"use_synergy\": [\"arcane_resonance\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.7692
+        },
+        "composition": {
+          "favor_units": [
+            "mage"
+          ],
+          "use_synergy": [
+            "arcane_resonance"
+          ]
+        }
+      },
+      "constraints": {
+        "stance.aggression": [
+          0.6,
+          1.0
+        ],
+        "composition.favor_units": {
+          "required_present": [
+            "mage"
+          ]
+        },
+        "composition.use_synergy": {
+          "required_present": [
+            "arcane_resonance"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_003",
+      "source": "composite_test",
+      "text": "보수적, 골렘+힐러 시너지 둘 다 발동",
+      "raw_output": "{\"stance\": {\"aggression\": 0.235}, \"composition\": {\"favor_units\": [\"golem\", \"healer\"], \"use_synergy\": [\"golem_fortress\", \"healer_chorus\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.235
+        },
+        "composition": {
+          "favor_units": [
+            "golem",
+            "healer"
+          ],
+          "use_synergy": [
+            "golem_fortress",
+            "healer_chorus"
+          ]
+        }
+      },
+      "constraints": {
+        "stance.aggression": [
+          0.0,
+          0.4
+        ],
+        "composition.use_synergy": {
+          "required_present": [
+            "golem_fortress",
+            "healer_chorus"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_004",
+      "source": "composite_test",
+      "text": "기병 빼고 burst 위주, 적 마법사 카운터",
+      "raw_output": "{\"stance\": {\"burst_focus\": 0.7234}, \"targeting\": {\"priority_units\": [\"mage\"]}, \"composition\": {\"exclude_units\": [\"cavalry\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "burst_focus": 0.7234
+        },
+        "targeting": {
+          "priority_units": [
+            "mage"
+          ]
+        },
+        "composition": {
+          "exclude_units": [
+            "cavalry"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.exclude_units": {
+          "required_present": [
+            "cavalry"
+          ]
+        },
+        "stance.burst_focus": [
+          0.5,
+          1.0
+        ],
+        "targeting.priority_units": {
+          "required_present": [
+            "mage"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_005",
+      "source": "composite_test",
+      "text": "리스크 감수, 어쌔신 + 마법사 + 다양한 시너지",
+      "raw_output": "{\"stance\": {\"risk_tolerance\": 0.7253}, \"composition\": {\"favor_units\": [\"assassin\", \"mage\"], \"use_synergy\": [\"arcane_resonance\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "risk_tolerance": 0.7253
+        },
+        "composition": {
+          "favor_units": [
+            "assassin",
+            "mage"
+          ],
+          "use_synergy": [
+            "arcane_resonance"
+          ]
+        }
+      },
+      "constraints": {
+        "stance.risk_tolerance": [
+          0.5,
+          1.0
+        ],
+        "composition.favor_units": {
+          "required_present": [
+            "assassin",
+            "mage"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_006",
+      "source": "composite_test",
+      "text": "신중하게 archer 위주, 적 어쌔신 회피",
+      "raw_output": "{\"stance\": {\"aggression\": 0.2354}, \"targeting\": {\"avoid_engaging\": [\"assassin\"]}, \"composition\": {\"favor_units\": [\"archer\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.2354
+        },
+        "targeting": {
+          "avoid_engaging": [
+            "assassin"
+          ]
+        },
+        "composition": {
+          "favor_units": [
+            "archer"
+          ]
+        }
+      },
+      "constraints": {
+        "stance.aggression": [
+          0.0,
+          0.4
+        ],
+        "composition.favor_units": {
+          "required_present": [
+            "archer"
+          ]
+        },
+        "targeting.avoid_engaging": {
+          "required_present": [
+            "assassin"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_007",
+      "source": "composite_test",
+      "text": "기병 charge + 어쌔신 stealth + burst 한 방",
+      "raw_output": "{\"stance\": {\"burst_focus\": 0.7823}, \"composition\": {\"favor_units\": [\"cavalry\", \"assassin\"], \"use_synergy\": [\"cavalry_charge\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "burst_focus": 0.7823
+        },
+        "composition": {
+          "favor_units": [
+            "cavalry",
+            "assassin"
+          ],
+          "use_synergy": [
+            "cavalry_charge"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.favor_units": {
+          "required_present": [
+            "cavalry",
+            "assassin"
+          ]
+        },
+        "composition.use_synergy": {
+          "required_present": [
+            "cavalry_charge"
+          ]
+        },
+        "stance.burst_focus": [
+          0.6,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_008",
+      "source": "composite_test",
+      "text": "지형 활용 + 다양 편성 + 적 dps 우선",
+      "raw_output": "{\"targeting\": {\"priority_units\": [\"mage\"]}, \"composition\": {\"use_synergy\": [\"mixed_arms\"], \"diversity\": 0.8235}}",
+      "parsed_intent": {
+        "targeting": {
+          "priority_units": [
+            "mage"
+          ]
+        },
+        "composition": {
+          "use_synergy": [
+            "mixed_arms"
+          ],
+          "diversity": 0.8235
+        }
+      },
+      "constraints": {
+        "composition.leverage_terrain": true,
+        "composition.diversity": [
+          0.5,
+          1.0
+        ],
+        "targeting.priority_units": {
+          "required_present_any": [
+            "mage",
+            "assassin"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "composite_test_009",
+      "source": "composite_test",
+      "text": "전사 빼고 마법 위주, 적 골렘 카운터",
+      "raw_output": "{\"targeting\": {\"priority_units\": [\"golem\"]}, \"composition\": {\"favor_units\": [\"mage\"], \"exclude_units\": [\"warrior\"]}}",
+      "parsed_intent": {
+        "targeting": {
+          "priority_units": [
+            "golem"
+          ]
+        },
+        "composition": {
+          "favor_units": [
+            "mage"
+          ],
+          "exclude_units": [
+            "warrior"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.exclude_units": {
+          "required_present": [
+            "warrior"
+          ]
+        },
+        "composition.favor_units": {
+          "required_present": [
+            "mage"
+          ]
+        },
+        "targeting.priority_units": {
+          "required_present": [
+            "golem"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_010",
+      "source": "composite_test",
+      "text": "안정 + 골렘 시너지 + burst 안 함",
+      "raw_output": "{\"stance\": {\"risk_tolerance\": 0.2634, \"burst_focus\": 0.059}, \"composition\": {\"favor_units\": [\"golem\"], \"use_synergy\": [\"golem_fortress\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "risk_tolerance": 0.2634,
+          "burst_focus": 0.059
+        },
+        "composition": {
+          "favor_units": [
+            "golem"
+          ],
+          "use_synergy": [
+            "golem_fortress"
+          ]
+        }
+      },
+      "constraints": {
+        "stance.risk_tolerance": [
+          0.0,
+          0.4
+        ],
+        "composition.use_synergy": {
+          "required_present": [
+            "golem_fortress"
+          ]
+        },
+        "stance.burst_focus": [
+          0.0,
+          0.3
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_011",
+      "source": "composite_test",
+      "text": "공격적, 골렘 빼고 빠른 결정타",
+      "raw_output": "{\"stance\": {\"aggression\": 0.7623, \"burst_focus\": 0.894}, \"composition\": {\"exclude_units\": [\"golem\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.7623,
+          "burst_focus": 0.894
+        },
+        "composition": {
+          "exclude_units": [
+            "golem"
+          ]
+        }
+      },
+      "constraints": {
+        "stance.aggression": [
+          0.5,
+          1.0
+        ],
+        "composition.exclude_units": {
+          "required_present": [
+            "golem"
+          ]
+        },
+        "stance.burst_focus": [
+          0.5,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_012",
+      "source": "composite_test",
+      "text": "수비형 archer 시너지 + 적 기병 우선 처리",
+      "raw_output": "{\"stance\": {\"aggression\": 0.2345}, \"targeting\": {\"priority_units\": [\"cavalry\"]}, \"composition\": {\"use_synergy\": [\"archer_formation\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.2345
+        },
+        "targeting": {
+          "priority_units": [
+            "cavalry"
+          ]
+        },
+        "composition": {
+          "use_synergy": [
+            "archer_formation"
+          ]
+        }
+      },
+      "constraints": {
+        "stance.aggression": [
+          0.0,
+          0.4
+        ],
+        "composition.use_synergy": {
+          "required_present": [
+            "archer_formation"
+          ]
+        },
+        "targeting.priority_units": {
+          "required_present": [
+            "cavalry"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_013",
+      "source": "composite_test",
+      "text": "다양하게 짜고 모든 시너지 노려",
+      "raw_output": "{\"stance\": {\"burst_focus\": 0.2345}, \"composition\": {\"use_synergy\": [\"mixed_arms\"], \"diversity\": 0.9678}}",
+      "parsed_intent": {
+        "stance": {
+          "burst_focus": 0.2345
+        },
+        "composition": {
+          "use_synergy": [
+            "mixed_arms"
+          ],
+          "diversity": 0.9678
+        }
+      },
+      "constraints": {
+        "composition.diversity": [
+          0.5,
+          1.0
+        ],
+        "composition.use_synergy": {
+          "required_present": [
+            "mixed_arms"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_014",
+      "source": "composite_test",
+      "text": "위험 감수, 어쌔신 한 명으로 적 마법사 즉시",
+      "raw_output": "{\"stance\": {\"risk_tolerance\": 0.7923}, \"targeting\": {\"priority_units\": [\"mage\"]}, \"composition\": {\"favor_units\": [\"assassin\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "risk_tolerance": 0.7923
+        },
+        "targeting": {
+          "priority_units": [
+            "mage"
+          ]
+        },
+        "composition": {
+          "favor_units": [
+            "assassin"
+          ]
+        }
+      },
+      "constraints": {
+        "stance.risk_tolerance": [
+          0.5,
+          1.0
+        ],
+        "composition.favor_units": {
+          "required_present": [
+            "assassin"
+          ]
+        },
+        "targeting.priority_units": {
+          "required_present": [
+            "mage"
+          ]
+        },
+        "stance.burst_focus": [
+          0.5,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "composite_test_015",
+      "source": "composite_test",
+      "text": "골렘 + 힐러 + 마법사 균형 셋업",
+      "raw_output": "{\"composition\": {\"favor_units\": [\"golem\", \"healer\", \"mage\"]}}",
+      "parsed_intent": {
+        "composition": {
+          "favor_units": [
+            "golem",
+            "healer",
+            "mage"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.favor_units": {
+          "required_present": [
+            "golem",
+            "healer",
+            "mage"
+          ]
+        },
+        "composition.diversity": [
+          0.5,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "composite_test_016",
+      "source": "composite_test",
+      "text": "신중 + 지형 + 마법사 시너지 + 적 골렘",
+      "raw_output": "{\"stance\": {\"aggression\": 0.2345}, \"targeting\": {\"priority_units\": [\"golem\"]}, \"composition\": {\"use_synergy\": [\"arcane_resonance\"], \"leverage_terrain\": true}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.2345
+        },
+        "targeting": {
+          "priority_units": [
+            "golem"
+          ]
+        },
+        "composition": {
+          "use_synergy": [
+            "arcane_resonance"
+          ],
+          "leverage_terrain": true
+        }
+      },
+      "constraints": {
+        "stance.aggression": [
+          0.0,
+          0.4
+        ],
+        "composition.leverage_terrain": true,
+        "composition.use_synergy": {
+          "required_present": [
+            "arcane_resonance"
+          ]
+        },
+        "targeting.priority_units": {
+          "required_present": [
+            "golem"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_017",
+      "source": "composite_test",
+      "text": "공격적, 다양 + 적 후방 + 지형",
+      "raw_output": "{\"stance\": {\"aggression\": 0.7692}, \"targeting\": {\"priority_units\": [\"mage\"]}, \"composition\": {\"leverage_terrain\": true, \"diversity\": 0.853}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.7692
+        },
+        "targeting": {
+          "priority_units": [
+            "mage"
+          ]
+        },
+        "composition": {
+          "leverage_terrain": true,
+          "diversity": 0.853
+        }
+      },
+      "constraints": {
+        "stance.aggression": [
+          0.5,
+          1.0
+        ],
+        "composition.diversity": [
+          0.4,
+          1.0
+        ],
+        "composition.leverage_terrain": true,
+        "targeting.priority_units": {
+          "required_present_any": [
+            "mage",
+            "healer",
+            "archer"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_018",
+      "source": "composite_test",
+      "text": "보존 위주 + 어쌔신 빼고 + 골렘 시너지",
+      "raw_output": "{\"stance\": {\"preserve_units\": 0.7234}, \"composition\": {\"favor_units\": [\"golem\"], \"exclude_units\": [\"assassin\"], \"use_synergy\": [\"golem_fortress\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "preserve_units": 0.7234
+        },
+        "composition": {
+          "favor_units": [
+            "golem"
+          ],
+          "exclude_units": [
+            "assassin"
+          ],
+          "use_synergy": [
+            "golem_fortress"
+          ]
+        }
+      },
+      "constraints": {
+        "stance.preserve_units": [
+          0.5,
+          1.0
+        ],
+        "composition.exclude_units": {
+          "required_present": [
+            "assassin"
+          ]
+        },
+        "composition.use_synergy": {
+          "required_present": [
+            "golem_fortress"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_019",
+      "source": "composite_test",
+      "text": "burst, 마법사 시너지로 빠른 결정",
+      "raw_output": "{\"stance\": {\"burst_focus\": 0.792}, \"targeting\": {\"priority_units\": [\"mage\"]}, \"composition\": {\"use_synergy\": [\"arcane_resonance\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "burst_focus": 0.792
+        },
+        "targeting": {
+          "priority_units": [
+            "mage"
+          ]
+        },
+        "composition": {
+          "use_synergy": [
+            "arcane_resonance"
+          ]
+        }
+      },
+      "constraints": {
+        "stance.burst_focus": [
+          0.6,
+          1.0
+        ],
+        "composition.use_synergy": {
+          "required_present": [
+            "arcane_resonance"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "composite_test_020",
+      "source": "composite_test",
+      "text": "안전하게 다양 + 모든 역할군 + 시너지",
+      "raw_output": "{\"stance\": {\"aggression\": 0.2345}, \"composition\": {\"use_synergy\": [\"mixed_arms\"], \"diversity\": 0.8697}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.2345
+        },
+        "composition": {
+          "use_synergy": [
+            "mixed_arms"
+          ],
+          "diversity": 0.8697
+        }
+      },
+      "constraints": {
+        "stance.risk_tolerance": [
+          0.0,
+          0.4
+        ],
+        "composition.diversity": [
+          0.7,
+          1.0
+        ],
+        "composition.use_synergy": {
+          "required_present": [
+            "mixed_arms"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "holdout_user_001",
+      "source": "heldout",
+      "text": "최대한 수비적으로",
+      "raw_output": "{\"stance\": {\"aggression\": 0.2345, \"preserve_units\": 0.9876}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.2345,
+          "preserve_units": 0.9876
+        }
+      },
+      "constraints": {
+        "stance.aggression": [
+          0.0,
+          0.3
+        ],
+        "stance.preserve_units": [
+          0.5,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_user_002",
+      "source": "heldout",
+      "text": "속전속결로 끝내",
+      "raw_output": "{\"stance\": {\"aggression\": 0.9823, \"burst_focus\": 0.7654}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.9823,
+          "burst_focus": 0.7654
+        }
+      },
+      "constraints": {
+        "stance.burst_focus": [
+          0.6,
+          1.0
+        ],
+        "stance.aggression": [
+          0.5,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_user_003",
+      "source": "heldout",
+      "text": "앞라인 먼저 제거해",
+      "raw_output": "{\"targeting\": {\"priority_units\": [\"cavalry\"]}}",
+      "parsed_intent": {
+        "targeting": {
+          "priority_units": [
+            "cavalry"
+          ]
+        }
+      },
+      "constraints": {
+        "targeting.priority_units": {
+          "required_present_any": [
+            "warrior",
+            "cavalry",
+            "golem"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_user_004",
+      "source": "heldout",
+      "text": "탱커랑 원거리 딜러를 넣은 조합 구성해",
+      "raw_output": "{\"composition\": {\"favor_units\": [\"golem\", \"archer\"]}}",
+      "parsed_intent": {
+        "composition": {
+          "favor_units": [
+            "golem",
+            "archer"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.favor_units": {
+          "required_present": [
+            "golem",
+            "archer"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_user_005",
+      "source": "heldout",
+      "text": "상대 뒷라인 먼저 암살하자",
+      "raw_output": "{\"targeting\": {\"priority_units\": [\"assassin\"]}}",
+      "parsed_intent": {
+        "targeting": {
+          "priority_units": [
+            "assassin"
+          ]
+        }
+      },
+      "constraints": {
+        "targeting.priority_units": {
+          "required_present_any": [
+            "mage",
+            "archer",
+            "healer"
+          ]
+        },
+        "stance.burst_focus": [
+          0.4,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "holdout_para_001",
+      "source": "heldout",
+      "text": "방어 라인 단단히 짜자",
+      "raw_output": "{\"stance\": {\"aggression\": 0.2345, \"preserve_units\": 0.7968}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.2345,
+          "preserve_units": 0.7968
+        }
+      },
+      "constraints": {
+        "stance.aggression": [
+          0.0,
+          0.3
+        ],
+        "stance.preserve_units": [
+          0.5,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_para_002",
+      "source": "heldout",
+      "text": "초반에 결정타 박고 마무리",
+      "raw_output": "{\"stance\": {\"aggression\": 0.9253, \"burst_focus\": 0.7648}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.9253,
+          "burst_focus": 0.7648
+        }
+      },
+      "constraints": {
+        "stance.burst_focus": [
+          0.6,
+          1.0
+        ],
+        "stance.aggression": [
+          0.5,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_para_003",
+      "source": "heldout",
+      "text": "전열 먼저 무너뜨려",
+      "raw_output": "{\"targeting\": {\"priority_units\": [\"golem\"]}}",
+      "parsed_intent": {
+        "targeting": {
+          "priority_units": [
+            "golem"
+          ]
+        }
+      },
+      "constraints": {
+        "targeting.priority_units": {
+          "required_present_any": [
+            "warrior",
+            "cavalry",
+            "golem"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_para_004",
+      "source": "heldout",
+      "text": "탱+딜 조합 짜줘",
+      "raw_output": "{\"composition\": {\"favor_units\": [\"golem\", \"archer\"]}}",
+      "parsed_intent": {
+        "composition": {
+          "favor_units": [
+            "golem",
+            "archer"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.favor_units": {
+          "required_present_any": [
+            "golem",
+            "warrior"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_para_005",
+      "source": "heldout",
+      "text": "후위 캐스터 위주로 끊어",
+      "raw_output": "{\"targeting\": {\"priority_units\": [\"mage\"]}}",
+      "parsed_intent": {
+        "targeting": {
+          "priority_units": [
+            "mage"
+          ]
+        }
+      },
+      "constraints": {
+        "targeting.priority_units": {
+          "required_present_any": [
+            "mage",
+            "healer"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_new_001",
+      "source": "heldout",
+      "text": "전선 유지하면서 천천히 압박",
+      "raw_output": "{\"stance\": {\"aggression\": 0.2365, \"preserve_units\": 0.7948}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.2365,
+          "preserve_units": 0.7948
+        }
+      },
+      "constraints": {
+        "stance.aggression": [
+          0.3,
+          0.7
+        ],
+        "stance.preserve_units": [
+          0.4,
+          0.8
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "holdout_new_002",
+      "source": "heldout",
+      "text": "탱딜힐 다 들어간 안정 셋업으로",
+      "raw_output": "{\"stance\": {\"preserve_units\": 0.7692}, \"composition\": {\"favor_units\": [\"golem\", \"healer\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "preserve_units": 0.7692
+        },
+        "composition": {
+          "favor_units": [
+            "golem",
+            "healer"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.favor_units": {
+          "required_present": [
+            "golem",
+            "healer"
+          ]
+        },
+        "composition.diversity": [
+          0.5,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "holdout_new_003",
+      "source": "heldout",
+      "text": "근접은 미끼, 후방에서 다 정리",
+      "raw_output": "{\"targeting\": {\"priority_units\": [\"mage\"]}}",
+      "parsed_intent": {
+        "targeting": {
+          "priority_units": [
+            "mage"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.favor_units": {
+          "required_present_any": [
+            "mage",
+            "archer"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "holdout_new_004",
+      "source": "heldout",
+      "text": "포지션 무너지기 전에 빠르게",
+      "raw_output": "{\"stance\": {\"aggression\": 0.7623, \"burst_focus\": 0.8549}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.7623,
+          "burst_focus": 0.8549
+        }
+      },
+      "constraints": {
+        "stance.burst_focus": [
+          0.5,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_new_005",
+      "source": "heldout",
+      "text": "캐스터 라인 우선 파괴",
+      "raw_output": "{\"targeting\": {\"priority_units\": [\"mage\"]}}",
+      "parsed_intent": {
+        "targeting": {
+          "priority_units": [
+            "mage"
+          ]
+        }
+      },
+      "constraints": {
+        "targeting.priority_units": {
+          "required_present": [
+            "mage"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_new_006",
+      "source": "heldout",
+      "text": "회복 끊는 게 핵심이야",
+      "raw_output": "{\"targeting\": {\"priority_units\": [\"healer\"]}}",
+      "parsed_intent": {
+        "targeting": {
+          "priority_units": [
+            "healer"
+          ]
+        }
+      },
+      "constraints": {
+        "targeting.priority_units": {
+          "required_present": [
+            "healer"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_new_007",
+      "source": "heldout",
+      "text": "탱 한 명도 안 넣을 거야",
+      "raw_output": "{\"composition\": {\"exclude_units\": [\"golem\"]}}",
+      "parsed_intent": {
+        "composition": {
+          "exclude_units": [
+            "golem"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.exclude_units": {
+          "required_present": [
+            "golem"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_new_008",
+      "source": "heldout",
+      "text": "기동성 있는 유닛 위주로",
+      "raw_output": "{\"composition\": {\"favor_units\": [\"cavalry\"]}}",
+      "parsed_intent": {
+        "composition": {
+          "favor_units": [
+            "cavalry"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.favor_units": {
+          "required_present_any": [
+            "cavalry",
+            "assassin"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_new_009",
+      "source": "heldout",
+      "text": "원딜 빼고 짤 수 있어?",
+      "raw_output": "{\"composition\": {\"exclude_units\": [\"archer\"]}}",
+      "parsed_intent": {
+        "composition": {
+          "exclude_units": [
+            "archer"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.exclude_units": {
+          "required_present_any": [
+            "archer",
+            "mage"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_new_010",
+      "source": "heldout",
+      "text": "리스크 0으로 가야 해",
+      "raw_output": "{\"stance\": {\"risk_tolerance\": 0.2354}}",
+      "parsed_intent": {
+        "stance": {
+          "risk_tolerance": 0.2354
+        }
+      },
+      "constraints": {
+        "stance.risk_tolerance": [
+          0.0,
+          0.2
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "holdout_new_011",
+      "source": "heldout",
+      "text": "한 라운드 안에 끝낼 수 있을까",
+      "raw_output": "{\"stance\": {\"burst_focus\": 0.7253}}",
+      "parsed_intent": {
+        "stance": {
+          "burst_focus": 0.7253
+        }
+      },
+      "constraints": {
+        "stance.burst_focus": [
+          0.7,
+          1.0
+        ],
+        "stance.aggression": [
+          0.6,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "holdout_new_012",
+      "source": "heldout",
+      "text": "골렘 두 마리로 벽 세우고",
+      "raw_output": "{\"composition\": {\"favor_units\": [\"golem\"], \"use_synergy\": [\"golem_fortress\"]}}",
+      "parsed_intent": {
+        "composition": {
+          "favor_units": [
+            "golem"
+          ],
+          "use_synergy": [
+            "golem_fortress"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.favor_units": {
+          "required_present": [
+            "golem"
+          ]
+        },
+        "composition.use_synergy": {
+          "required_present": [
+            "golem_fortress"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_new_013",
+      "source": "heldout",
+      "text": "딜은 충분, 생존이 문제야",
+      "raw_output": "{\"stance\": {\"aggression\": 0.2354, \"risk_tolerance\": 0.2698, \"preserve_units\": 0.725}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.2354,
+          "risk_tolerance": 0.2698,
+          "preserve_units": 0.725
+        }
+      },
+      "constraints": {
+        "stance.preserve_units": [
+          0.6,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_new_014",
+      "source": "heldout",
+      "text": "어쌔로 백라인 끊자",
+      "raw_output": "{\"targeting\": {\"priority_units\": [\"archer\"]}}",
+      "parsed_intent": {
+        "targeting": {
+          "priority_units": [
+            "archer"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.favor_units": {
+          "required_present": [
+            "assassin"
+          ]
+        },
+        "targeting.priority_units": {
+          "required_present_any": [
+            "mage",
+            "archer",
+            "healer"
+          ]
+        }
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "holdout_new_015",
+      "source": "heldout",
+      "text": "지형 효과 최대로 살려서 짜줘",
+      "raw_output": "{\"composition\": {\"leverage_terrain\": true}}",
+      "parsed_intent": {
+        "composition": {
+          "leverage_terrain": true
+        }
+      },
+      "constraints": {
+        "composition.leverage_terrain": true
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_new_016",
+      "source": "heldout",
+      "text": "전사 시너지 안 띄워도 돼",
+      "raw_output": "{\"composition\": {\"use_synergy\": [\"shield_wall\"]}}",
+      "parsed_intent": {
+        "composition": {
+          "use_synergy": [
+            "shield_wall"
+          ]
+        }
+      },
+      "constraints": {},
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_new_017",
+      "source": "heldout",
+      "text": "마법 조합으로 burst 한 방 노려",
+      "raw_output": "{\"stance\": {\"burst_focus\": 0.7234}, \"composition\": {\"favor_units\": [\"mage\"], \"use_synergy\": [\"arcane_resonance\"]}}",
+      "parsed_intent": {
+        "stance": {
+          "burst_focus": 0.7234
+        },
+        "composition": {
+          "favor_units": [
+            "mage"
+          ],
+          "use_synergy": [
+            "arcane_resonance"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.favor_units": {
+          "required_present": [
+            "mage"
+          ]
+        },
+        "composition.use_synergy": {
+          "required_present_any": [
+            "arcane_resonance"
+          ]
+        },
+        "stance.burst_focus": [
+          0.5,
+          1.0
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": true
+    },
+    {
+      "item_id": "holdout_new_018",
+      "source": "heldout",
+      "text": "지원 라인 살려두고 천천히",
+      "raw_output": "{\"stance\": {\"aggression\": 0.2634, \"preserve_units\": 0.7598}}",
+      "parsed_intent": {
+        "stance": {
+          "aggression": 0.2634,
+          "preserve_units": 0.7598
+        }
+      },
+      "constraints": {
+        "composition.favor_units": {
+          "required_present": [
+            "healer"
+          ]
+        },
+        "stance.preserve_units": [
+          0.5,
+          1.0
+        ],
+        "stance.burst_focus": [
+          0.0,
+          0.4
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "holdout_new_019",
+      "source": "heldout",
+      "text": "탱 위주로 받아치자",
+      "raw_output": "{\"composition\": {\"favor_units\": [\"golem\"]}}",
+      "parsed_intent": {
+        "composition": {
+          "favor_units": [
+            "golem"
+          ]
+        }
+      },
+      "constraints": {
+        "composition.favor_units": {
+          "required_present_any": [
+            "golem",
+            "warrior"
+          ]
+        },
+        "stance.aggression": [
+          0.3,
+          0.6
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    },
+    {
+      "item_id": "holdout_new_020",
+      "source": "heldout",
+      "text": "포커싱 잘 되는 조합으로",
+      "raw_output": "{\"composition\": {\"diversity\": 0.623}}",
+      "parsed_intent": {
+        "composition": {
+          "diversity": 0.623
+        }
+      },
+      "constraints": {
+        "composition.diversity": [
+          0.0,
+          0.4
+        ]
+      },
+      "parse_ok": true,
+      "pass_constraints": false
+    }
+  ],
+  "simulator_sanity": {
+    "n_total": 50,
+    "n_pass": 50,
+    "pass_rate": 1.0,
+    "failures_sample": []
+  }
+}

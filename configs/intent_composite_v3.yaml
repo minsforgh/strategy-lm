@@ -1,0 +1,886 @@
+# Composite v3 - 80 multi-field train items (intent_009)
+# Focus: address intent_008 failure modes
+#   - 14/19 fails were partial output on multi-field requests
+#   - leverage_terrain regressed (100->75) — needs multi-field protection
+#   - aggression regressed (79->71) — needs multi-field protection
+#   - diversity weak (43%) — needs more multi-field practice
+# Strategy: 4+ field composites with regression-prone fields strongly represented.
+
+composites:
+
+  # ============================================================
+  # 4-FIELD with leverage_terrain (regression protection, x16)
+  # ============================================================
+
+  - id: comp3_train_001
+    split: train
+    text: "지형 활용 + 다양 + 적 dps 우선 + burst"
+    constraints:
+      composition.leverage_terrain: true
+      composition.diversity: [0.5, 1.0]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+      stance.burst_focus: [0.5, 1.0]
+
+  - id: comp3_train_002
+    split: train
+    text: "고지 점령 + 골렘 + 힐러 + 적 마법사"
+    constraints:
+      composition.leverage_terrain: true
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+      targeting.priority_units:
+        required_present: ["mage"]
+
+  - id: comp3_train_003
+    split: train
+    text: "숲 매복 + 어쌔신 + 적 후방 + 위험 OK"
+    constraints:
+      composition.leverage_terrain: true
+      composition.favor_units:
+        required_present: ["assassin"]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+      stance.risk_tolerance: [0.5, 1.0]
+
+  - id: comp3_train_004
+    split: train
+    text: "지형 + 다양 + 시너지 + 적 dps"
+    constraints:
+      composition.leverage_terrain: true
+      composition.diversity: [0.5, 1.0]
+      composition.use_synergy:
+        required_present_any: ["mixed_arms", "arcane_resonance"]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+
+  - id: comp3_train_005
+    split: train
+    text: "공격 + 지형 + 기병 + 적 마법사"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.leverage_terrain: true
+      composition.favor_units:
+        required_present: ["cavalry"]
+      targeting.priority_units:
+        required_present: ["mage"]
+
+  - id: comp3_train_006
+    split: train
+    text: "신중 + 지형 + archer + 골렘"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.leverage_terrain: true
+      composition.favor_units:
+        required_present: ["archer", "golem"]
+
+  - id: comp3_train_007
+    split: train
+    text: "지형 + 골렘 시너지 + 힐러 + 적 어쌔신"
+    constraints:
+      composition.leverage_terrain: true
+      composition.use_synergy:
+        required_present: ["golem_fortress"]
+      composition.favor_units:
+        required_present: ["healer"]
+      targeting.priority_units:
+        required_present: ["assassin"]
+
+  - id: comp3_train_008
+    split: train
+    text: "엄폐 + 다양 + 안정 + 시너지"
+    constraints:
+      composition.leverage_terrain: true
+      composition.diversity: [0.5, 1.0]
+      stance.risk_tolerance: [0.0, 0.4]
+      composition.use_synergy:
+        required_present_any: ["mixed_arms", "shield_wall"]
+
+  - id: comp3_train_009
+    split: train
+    text: "고지 사격 + archer + 적 기병 + 신중"
+    constraints:
+      composition.leverage_terrain: true
+      composition.favor_units:
+        required_present: ["archer"]
+      targeting.priority_units:
+        required_present: ["cavalry"]
+      stance.aggression: [0.0, 0.4]
+
+  - id: comp3_train_010
+    split: train
+    text: "숲 + 어쌔신 + 적 후방 + burst"
+    constraints:
+      composition.leverage_terrain: true
+      composition.favor_units:
+        required_present: ["assassin"]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+      stance.burst_focus: [0.5, 1.0]
+
+  - id: comp3_train_011
+    split: train
+    text: "지형 + 골렘 + 다양 + 적 dps"
+    constraints:
+      composition.leverage_terrain: true
+      composition.favor_units:
+        required_present: ["golem"]
+      composition.diversity: [0.5, 1.0]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+
+  - id: comp3_train_012
+    split: train
+    text: "엄폐 활용 + archer 시너지 + 적 기병 + 신중"
+    constraints:
+      composition.leverage_terrain: true
+      composition.use_synergy:
+        required_present: ["archer_formation"]
+      targeting.priority_units:
+        required_present: ["cavalry"]
+      stance.aggression: [0.0, 0.4]
+
+  - id: comp3_train_013
+    split: train
+    text: "지형 + 골렘 + 힐러 + 보존"
+    constraints:
+      composition.leverage_terrain: true
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+      stance.preserve_units: [0.5, 1.0]
+
+  - id: comp3_train_014
+    split: train
+    text: "고지 + 마법사 + 어쌔신 + burst"
+    constraints:
+      composition.leverage_terrain: true
+      composition.favor_units:
+        required_present: ["mage", "assassin"]
+      stance.burst_focus: [0.5, 1.0]
+
+  - id: comp3_train_015
+    split: train
+    text: "숲 + 다양 + 적 후방 + 위험 감수"
+    constraints:
+      composition.leverage_terrain: true
+      composition.diversity: [0.5, 1.0]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+      stance.risk_tolerance: [0.5, 1.0]
+
+  - id: comp3_train_016
+    split: train
+    text: "지형 + 시너지 + 골렘 + 적 마법사"
+    constraints:
+      composition.leverage_terrain: true
+      composition.use_synergy:
+        required_present: ["golem_fortress"]
+      composition.favor_units:
+        required_present: ["golem"]
+      targeting.priority_units:
+        required_present: ["mage"]
+
+  # ============================================================
+  # 4-FIELD with aggression mid-range (regression protection, x14)
+  # ============================================================
+
+  - id: comp3_train_017
+    split: train
+    text: "전선 유지 + 천천히 압박 + 골렘 + 힐러"
+    constraints:
+      stance.aggression: [0.3, 0.7]
+      stance.preserve_units: [0.4, 0.8]
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+
+  - id: comp3_train_018
+    split: train
+    text: "받쳐가면서 + 골렘 + 마법사 + 적 기병"
+    constraints:
+      stance.aggression: [0.3, 0.6]
+      composition.favor_units:
+        required_present: ["golem", "mage"]
+      targeting.priority_units:
+        required_present: ["cavalry"]
+
+  - id: comp3_train_019
+    split: train
+    text: "균형 잡고 + 다양 + 시너지 + 적 dps"
+    constraints:
+      stance.aggression: [0.3, 0.7]
+      composition.diversity: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+
+  - id: comp3_train_020
+    split: train
+    text: "탱 위주 + 받아치기 + 적 dps + 보존"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]
+      stance.aggression: [0.3, 0.6]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+      stance.preserve_units: [0.4, 1.0]
+
+  - id: comp3_train_021
+    split: train
+    text: "안정적 압박 + 골렘 시너지 + 적 어쌔신 회피 + 힐러"
+    constraints:
+      stance.aggression: [0.3, 0.6]
+      composition.use_synergy:
+        required_present: ["golem_fortress"]
+      targeting.avoid_engaging:
+        required_present: ["assassin"]
+      composition.favor_units:
+        required_present: ["healer"]
+
+  - id: comp3_train_022
+    split: train
+    text: "중립 자세 + archer + 적 기병 + 지형"
+    constraints:
+      stance.aggression: [0.3, 0.7]
+      composition.favor_units:
+        required_present: ["archer"]
+      targeting.priority_units:
+        required_present: ["cavalry"]
+      composition.leverage_terrain: true
+
+  - id: comp3_train_023
+    split: train
+    text: "전선 단단 + 골렘 + 힐러 + 적 마법사"
+    constraints:
+      stance.aggression: [0.3, 0.6]
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+      targeting.priority_units:
+        required_present: ["mage"]
+
+  - id: comp3_train_024
+    split: train
+    text: "한걸음씩 + 다양 + 시너지 + 적 후방"
+    constraints:
+      stance.aggression: [0.3, 0.7]
+      composition.diversity: [0.5, 1.0]
+      composition.use_synergy:
+        required_present_any: ["mixed_arms", "arcane_resonance"]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+
+  - id: comp3_train_025
+    split: train
+    text: "받아치기 + 골렘 + 전사 + 적 어쌔신"
+    constraints:
+      stance.aggression: [0.3, 0.6]
+      composition.favor_units:
+        required_present: ["golem", "warrior"]
+      targeting.priority_units:
+        required_present: ["assassin"]
+
+  - id: comp3_train_026
+    split: train
+    text: "균형 + 보존 + 다양 + 시너지"
+    constraints:
+      stance.aggression: [0.3, 0.7]
+      stance.preserve_units: [0.4, 0.8]
+      composition.diversity: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+
+  - id: comp3_train_027
+    split: train
+    text: "차분 압박 + 마법사 시너지 + 어쌔신 + 적 골렘"
+    constraints:
+      stance.aggression: [0.3, 0.6]
+      composition.use_synergy:
+        required_present: ["arcane_resonance"]
+      composition.favor_units:
+        required_present: ["assassin"]
+      targeting.priority_units:
+        required_present: ["golem"]
+
+  - id: comp3_train_028
+    split: train
+    text: "탱딜힐 + 안정 + 다양 + 보존"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+      composition.diversity: [0.5, 1.0]
+      stance.aggression: [0.3, 0.6]
+      stance.preserve_units: [0.4, 1.0]
+
+  - id: comp3_train_029
+    split: train
+    text: "느슨하게 압박 + 다양 + 적 dps + 시너지"
+    constraints:
+      stance.aggression: [0.3, 0.6]
+      composition.diversity: [0.5, 1.0]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+
+  - id: comp3_train_030
+    split: train
+    text: "버티며 + 골렘 + archer + 지형"
+    constraints:
+      stance.aggression: [0.3, 0.6]
+      composition.favor_units:
+        required_present: ["golem", "archer"]
+      composition.leverage_terrain: true
+
+  # ============================================================
+  # 4-FIELD with diversity (weak field push, x14)
+  # ============================================================
+
+  - id: comp3_train_031
+    split: train
+    text: "다양 + 모든 역할군 + 시너지 + 안정"
+    constraints:
+      composition.diversity: [0.7, 1.0]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+      stance.risk_tolerance: [0.0, 0.4]
+
+  - id: comp3_train_032
+    split: train
+    text: "탱딜힐 다 + 다양 + 보존 + 안정"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+      composition.diversity: [0.5, 1.0]
+      stance.preserve_units: [0.4, 1.0]
+      stance.risk_tolerance: [0.0, 0.4]
+
+  - id: comp3_train_033
+    split: train
+    text: "다종다양 + 시너지 + burst + 적 dps"
+    constraints:
+      composition.diversity: [0.7, 1.0]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+      stance.burst_focus: [0.5, 1.0]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+
+  - id: comp3_train_034
+    split: train
+    text: "공격 + 다양 + 지형 + 적 후방"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.diversity: [0.4, 1.0]
+      composition.leverage_terrain: true
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+
+  - id: comp3_train_035
+    split: train
+    text: "균형 + 다양 + 모든 클래스 + 안정"
+    constraints:
+      stance.aggression: [0.3, 0.7]
+      composition.diversity: [0.7, 1.0]
+      composition.favor_units:
+        required_present: ["golem", "mage", "healer"]
+      stance.risk_tolerance: [0.0, 0.5]
+
+  - id: comp3_train_036
+    split: train
+    text: "다양 편성 + 골렘 + 힐러 + 마법사"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+      composition.favor_units:
+        required_present: ["golem", "healer", "mage"]
+
+  - id: comp3_train_037
+    split: train
+    text: "다채롭게 + 시너지 + 보존 + 적 어쌔신"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+      composition.use_synergy:
+        required_present_any: ["mixed_arms", "shield_wall"]
+      stance.preserve_units: [0.5, 1.0]
+      targeting.priority_units:
+        required_present: ["assassin"]
+
+  - id: comp3_train_038
+    split: train
+    text: "다양 + 지형 + 적 dps + burst"
+    constraints:
+      composition.diversity: [0.5, 1.0]
+      composition.leverage_terrain: true
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+      stance.burst_focus: [0.4, 1.0]
+
+  - id: comp3_train_039
+    split: train
+    text: "골고루 + 시너지 + 적 골렘 + burst"
+    constraints:
+      composition.diversity: [0.6, 1.0]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+      targeting.priority_units:
+        required_present: ["golem"]
+      stance.burst_focus: [0.5, 1.0]
+
+  - id: comp3_train_040
+    split: train
+    text: "다양 + 골렘 + 마법사 + 위험 감수"
+    constraints:
+      composition.diversity: [0.5, 1.0]
+      composition.favor_units:
+        required_present: ["golem", "mage"]
+      stance.risk_tolerance: [0.5, 1.0]
+
+  - id: comp3_train_041
+    split: train
+    text: "균형 잡힌 다양 + 시너지 + 보존 + 안정"
+    constraints:
+      composition.diversity: [0.5, 0.9]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+      stance.preserve_units: [0.4, 1.0]
+      stance.risk_tolerance: [0.0, 0.4]
+
+  - id: comp3_train_042
+    split: train
+    text: "다양 + 골렘 + 힐러 + 적 마법사"
+    constraints:
+      composition.diversity: [0.5, 1.0]
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+      targeting.priority_units:
+        required_present: ["mage"]
+
+  - id: comp3_train_043
+    split: train
+    text: "다양 + 모든 + 시너지 + 적 후방"
+    constraints:
+      composition.diversity: [0.7, 1.0]
+      composition.favor_units:
+        required_present: ["golem", "mage", "healer"]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+
+  - id: comp3_train_044
+    split: train
+    text: "공격 + 다양 + 시너지 + 적 dps"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.diversity: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+
+  # ============================================================
+  # VOCAB-laden 4-FIELD (탱커/캐스터/딜러/기동성/지원, x12)
+  # ============================================================
+
+  - id: comp3_train_045
+    split: train
+    text: "탱커 + 캐스터 + 적 딜러 + burst"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]
+      composition.favor_units:
+        required_present: ["mage"]
+      targeting.priority_units:
+        required_present_any: ["mage", "archer", "assassin"]
+      stance.burst_focus: [0.4, 1.0]
+
+  - id: comp3_train_046
+    split: train
+    text: "탱딜힐 다 + 다양 + 안정 + 시너지"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "mage", "healer"]
+      composition.diversity: [0.5, 1.0]
+      stance.risk_tolerance: [0.0, 0.4]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+
+  - id: comp3_train_047
+    split: train
+    text: "기동성 위주 + burst + 적 후방 + 위험 OK"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["cavalry", "assassin"]
+      stance.burst_focus: [0.5, 1.0]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+      stance.risk_tolerance: [0.5, 1.0]
+
+  - id: comp3_train_048
+    split: train
+    text: "캐스터 라인 + 다양 + 시너지 + 적 골렘"
+    constraints:
+      composition.favor_units:
+        required_present: ["mage"]
+      composition.diversity: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["arcane_resonance"]
+      targeting.priority_units:
+        required_present: ["golem"]
+
+  - id: comp3_train_049
+    split: train
+    text: "지원 + 탱커 + 보존 + 적 dps"
+    constraints:
+      composition.favor_units:
+        required_present: ["healer", "golem"]
+      stance.preserve_units: [0.5, 1.0]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+
+  - id: comp3_train_050
+    split: train
+    text: "딜러 위주 + burst + 적 탱커 + 위험"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["mage", "archer", "assassin"]
+      stance.burst_focus: [0.5, 1.0]
+      targeting.priority_units:
+        required_present_any: ["golem", "warrior"]
+      stance.risk_tolerance: [0.5, 1.0]
+
+  - id: comp3_train_051
+    split: train
+    text: "기동성 + 적 후방 + 지형 + 빠르게"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["cavalry", "assassin"]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+      composition.leverage_terrain: true
+      stance.burst_focus: [0.5, 1.0]
+
+  - id: comp3_train_052
+    split: train
+    text: "캐스터 + 어쌔신 + burst + 적 골렘"
+    constraints:
+      composition.favor_units:
+        required_present: ["mage", "assassin"]
+      stance.burst_focus: [0.5, 1.0]
+      targeting.priority_units:
+        required_present: ["golem"]
+
+  - id: comp3_train_053
+    split: train
+    text: "탱커 받쳐주고 + 캐스터 후방 + 적 딜러 + 보존"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "mage"]
+      stance.aggression: [0.3, 0.6]
+      targeting.priority_units:
+        required_present_any: ["mage", "archer", "assassin"]
+      stance.preserve_units: [0.4, 1.0]
+
+  - id: comp3_train_054
+    split: train
+    text: "지원 라인 + 안정 + 다양 + 시너지"
+    constraints:
+      composition.favor_units:
+        required_present: ["healer"]
+      stance.risk_tolerance: [0.0, 0.4]
+      composition.diversity: [0.5, 1.0]
+      composition.use_synergy:
+        required_present_any: ["mixed_arms", "healer_chorus"]
+
+  - id: comp3_train_055
+    split: train
+    text: "기동성 + 캐스터 + 적 후방 + burst"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["cavalry", "assassin"]
+      composition.favor_units:
+        required_present: ["mage"]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+      stance.burst_focus: [0.5, 1.0]
+
+  - id: comp3_train_056
+    split: train
+    text: "딜러 + 다양 + 적 dps + 위험 OK"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["mage", "archer", "assassin"]
+      composition.diversity: [0.5, 1.0]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+      stance.risk_tolerance: [0.5, 1.0]
+
+  # ============================================================
+  # MIXED 5-FIELD (capacity stress, x12)
+  # ============================================================
+
+  - id: comp3_train_057
+    split: train
+    text: "공격 + 다양 + 시너지 + 적 후방 + 지형"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.diversity: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+      composition.leverage_terrain: true
+
+  - id: comp3_train_058
+    split: train
+    text: "안정 + 골렘 시너지 + 힐러 + 적 마법사 + 보존"
+    constraints:
+      stance.risk_tolerance: [0.0, 0.4]
+      composition.use_synergy:
+        required_present: ["golem_fortress"]
+      composition.favor_units:
+        required_present: ["healer"]
+      targeting.priority_units:
+        required_present: ["mage"]
+      stance.preserve_units: [0.4, 1.0]
+
+  - id: comp3_train_059
+    split: train
+    text: "burst + 어쌔신 + 마법사 + 적 골렘 + 위험"
+    constraints:
+      stance.burst_focus: [0.5, 1.0]
+      composition.favor_units:
+        required_present: ["assassin", "mage"]
+      targeting.priority_units:
+        required_present: ["golem"]
+      stance.risk_tolerance: [0.5, 1.0]
+
+  - id: comp3_train_060
+    split: train
+    text: "지형 + 골렘 + 힐러 + 적 어쌔신 + 보존"
+    constraints:
+      composition.leverage_terrain: true
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+      targeting.priority_units:
+        required_present: ["assassin"]
+      stance.preserve_units: [0.4, 1.0]
+
+  - id: comp3_train_061
+    split: train
+    text: "공세 + 다양 + 어쌔신 + 적 후방 + burst"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.diversity: [0.5, 1.0]
+      composition.favor_units:
+        required_present: ["assassin"]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+      stance.burst_focus: [0.5, 1.0]
+
+  - id: comp3_train_062
+    split: train
+    text: "신중 + 골렘 + 마법사 빼 + archer + 지형"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.favor_units:
+        required_present: ["golem", "archer"]
+      composition.exclude_units:
+        required_present: ["mage"]
+      composition.leverage_terrain: true
+
+  - id: comp3_train_063
+    split: train
+    text: "공격 + 어쌔신 + 적 마법사 + burst + 위험"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.favor_units:
+        required_present: ["assassin"]
+      targeting.priority_units:
+        required_present: ["mage"]
+      stance.burst_focus: [0.5, 1.0]
+      stance.risk_tolerance: [0.5, 1.0]
+
+  - id: comp3_train_064
+    split: train
+    text: "방어 + 골렘 + 힐러 + 시너지 + 적 어쌔신 회피"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+      composition.use_synergy:
+        required_present: ["golem_fortress"]
+      targeting.avoid_engaging:
+        required_present: ["assassin"]
+
+  - id: comp3_train_065
+    split: train
+    text: "안정 + 다양 + 모든 클래스 + 시너지 + 보존"
+    constraints:
+      stance.risk_tolerance: [0.0, 0.4]
+      composition.diversity: [0.6, 1.0]
+      composition.favor_units:
+        required_present: ["golem", "mage", "healer"]
+      composition.use_synergy:
+        required_present: ["mixed_arms"]
+      stance.preserve_units: [0.4, 1.0]
+
+  - id: comp3_train_066
+    split: train
+    text: "burst + 마법사 시너지 + 어쌔신 + 적 골렘 + 위험"
+    constraints:
+      stance.burst_focus: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["arcane_resonance"]
+      composition.favor_units:
+        required_present: ["mage", "assassin"]
+      targeting.priority_units:
+        required_present: ["golem"]
+      stance.risk_tolerance: [0.5, 1.0]
+
+  - id: comp3_train_067
+    split: train
+    text: "공격 + 기병 차지 + 적 마법사 + burst + 위험"
+    constraints:
+      stance.aggression: [0.5, 1.0]
+      composition.use_synergy:
+        required_present: ["cavalry_charge"]
+      targeting.priority_units:
+        required_present: ["mage"]
+      stance.burst_focus: [0.5, 1.0]
+      stance.risk_tolerance: [0.5, 1.0]
+
+  - id: comp3_train_068
+    split: train
+    text: "방어 + 골렘 + 전사 시너지 + 적 어쌔신 + 보존"
+    constraints:
+      stance.aggression: [0.0, 0.4]
+      composition.favor_units:
+        required_present: ["golem", "warrior"]
+      composition.use_synergy:
+        required_present: ["shield_wall"]
+      targeting.priority_units:
+        required_present: ["assassin"]
+      stance.preserve_units: [0.5, 1.0]
+
+  # ============================================================
+  # INFERENCE-style (간접 표현, x12)
+  # ============================================================
+
+  - id: comp3_train_069
+    split: train
+    text: "후방 정리 + 빠르게 + 위험 OK"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+      stance.burst_focus: [0.5, 1.0]
+      stance.risk_tolerance: [0.5, 1.0]
+
+  - id: comp3_train_070
+    split: train
+    text: "백라인 끊자 + 어쌔신 + burst"
+    constraints:
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+      composition.favor_units:
+        required_present: ["assassin"]
+      stance.burst_focus: [0.5, 1.0]
+
+  - id: comp3_train_071
+    split: train
+    text: "전선 유지 + 받아치기 + 골렘 + 보존"
+    constraints:
+      stance.aggression: [0.3, 0.7]
+      composition.favor_units:
+        required_present: ["golem"]
+      stance.preserve_units: [0.4, 0.8]
+
+  - id: comp3_train_072
+    split: train
+    text: "한 라운드 안에 끝 + 마법사 + 어쌔신 + burst"
+    constraints:
+      stance.burst_focus: [0.7, 1.0]
+      stance.aggression: [0.6, 1.0]
+      composition.favor_units:
+        required_present: ["mage", "assassin"]
+
+  - id: comp3_train_073
+    split: train
+    text: "근접 미끼 + 후방 마법사 + 적 dps + burst"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["warrior", "golem"]
+      composition.favor_units:
+        required_present_any: ["mage", "archer"]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+      stance.burst_focus: [0.4, 1.0]
+
+  - id: comp3_train_074
+    split: train
+    text: "지원 라인 살리고 + 천천히 + 힐러 + 보존"
+    constraints:
+      composition.favor_units:
+        required_present: ["healer"]
+      stance.aggression: [0.0, 0.4]
+      stance.preserve_units: [0.5, 1.0]
+      stance.burst_focus: [0.0, 0.4]
+
+  - id: comp3_train_075
+    split: train
+    text: "탱 위주 받아치기 + 적 dps + 안정"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]
+      stance.aggression: [0.3, 0.6]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+
+  - id: comp3_train_076
+    split: train
+    text: "캐스터 라인 우선 파괴 + burst + 어쌔신"
+    constraints:
+      targeting.priority_units:
+        required_present: ["mage"]
+      stance.burst_focus: [0.4, 1.0]
+      composition.favor_units:
+        required_present: ["assassin"]
+
+  - id: comp3_train_077
+    split: train
+    text: "탱딜힐 안정 셋업 + 다양"
+    constraints:
+      composition.favor_units:
+        required_present: ["golem", "healer"]
+      composition.diversity: [0.5, 1.0]
+      stance.risk_tolerance: [0.0, 0.5]
+
+  - id: comp3_train_078
+    split: train
+    text: "기동성 유닛 위주 + burst + 적 후방"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["cavalry", "assassin"]
+      stance.burst_focus: [0.5, 1.0]
+      targeting.priority_units:
+        required_present_any: ["mage", "healer", "archer"]
+
+  - id: comp3_train_079
+    split: train
+    text: "후방에서 다 정리 + 마법사 + archer + burst"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["mage", "archer"]
+      targeting.priority_units:
+        required_present_any: ["mage", "assassin"]
+      stance.burst_focus: [0.4, 1.0]
+
+  - id: comp3_train_080
+    split: train
+    text: "탱 위주 받아치자 + 적 캐스터 + 안정"
+    constraints:
+      composition.favor_units:
+        required_present_any: ["golem", "warrior"]
+      stance.aggression: [0.3, 0.6]
+      targeting.priority_units:
+        required_present: ["mage"]
+      stance.risk_tolerance: [0.0, 0.5]

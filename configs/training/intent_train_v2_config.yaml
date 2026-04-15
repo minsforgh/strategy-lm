@@ -1,0 +1,30 @@
+model:
+  name: "unsloth/functiongemma-270m-it-unsloth-bnb-4bit"
+  max_seq_length: 768
+  load_in_4bit: true
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.0
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+
+training:
+  epochs: 3
+  batch_size: 16
+  gradient_accumulation_steps: 2
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  eval_strategy: "epoch"
+  seed: 42
+  dataloader_num_workers: 2
+  dataloader_pin_memory: true
+
+data:
+  train_path: "experiments/intent_002/data/train.jsonl"
+  eval_path: "experiments/intent_002/data/eval.jsonl"
+
+output:
+  dir: "experiments/intent_002/model/"
+  save_merged: false
