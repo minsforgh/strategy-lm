@@ -1,0 +1,1819 @@
+{
+  "consistency": {
+    "overall": {
+      "n": 3915,
+      "k": 3597,
+      "rate": 0.918774,
+      "ci_low": 0.909801,
+      "ci_high": 0.926926,
+      "method": "wilson"
+    },
+    "per_disposition": {
+      "aggressive": {
+        "n": 1305,
+        "k": 1276,
+        "rate": 0.977778,
+        "ci_low": 0.968268,
+        "ci_high": 0.984483,
+        "method": "wilson"
+      },
+      "balanced": {
+        "n": 1305,
+        "k": 1039,
+        "rate": 0.796169,
+        "ci_low": 0.773458,
+        "ci_high": 0.817141,
+        "method": "wilson"
+      },
+      "defensive": {
+        "n": 1305,
+        "k": 1282,
+        "rate": 0.982375,
+        "ci_low": 0.973692,
+        "ci_high": 0.988227,
+        "method": "wilson"
+      }
+    },
+    "mean_jaccard": 0.867016,
+    "n_pairs_per_disposition": 1305
+  },
+  "separation": {
+    "pairs": [
+      {
+        "pair": [
+          "aggressive",
+          "balanced"
+        ],
+        "per_unit": {
+          "archer": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 6115.5,
+            "p_value": 0.003567,
+            "cohens_d": 0.288117,
+            "effect_interpretation": "small"
+          },
+          "assassin": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 5650.0,
+            "p_value": 0.046586,
+            "cohens_d": 0.283786,
+            "effect_interpretation": "small"
+          },
+          "cavalry": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 6106.0,
+            "p_value": 0.001558,
+            "cohens_d": 0.247718,
+            "effect_interpretation": "small"
+          },
+          "golem": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 4648.5,
+            "p_value": 0.016944,
+            "cohens_d": -0.333428,
+            "effect_interpretation": "small"
+          },
+          "healer": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 3950.0,
+            "p_value": 0.002227,
+            "cohens_d": -0.442124,
+            "effect_interpretation": "small"
+          },
+          "mage": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 6018.0,
+            "p_value": 0.004701,
+            "cohens_d": 0.402623,
+            "effect_interpretation": "small"
+          },
+          "warrior": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 3798.5,
+            "p_value": 0.002943,
+            "cohens_d": -0.394805,
+            "effect_interpretation": "small"
+          }
+        },
+        "units_passing": 0,
+        "overall_passed": false
+      },
+      {
+        "pair": [
+          "aggressive",
+          "defensive"
+        ],
+        "per_unit": {
+          "archer": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 5822.5,
+            "p_value": 0.03367,
+            "cohens_d": 0.28671,
+            "effect_interpretation": "small"
+          },
+          "assassin": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 6400.0,
+            "p_value": 3e-06,
+            "cohens_d": 0.701997,
+            "effect_interpretation": "medium"
+          },
+          "cavalry": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 7367.0,
+            "p_value": 0.0,
+            "cohens_d": 1.053112,
+            "effect_interpretation": "large"
+          },
+          "golem": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 4950.0,
+            "p_value": 0.565649,
+            "cohens_d": -0.081926,
+            "effect_interpretation": "trivial"
+          },
+          "healer": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 3550.0,
+            "p_value": 3.3e-05,
+            "cohens_d": -0.612751,
+            "effect_interpretation": "medium"
+          },
+          "mage": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 7010.5,
+            "p_value": 0.0,
+            "cohens_d": 0.944999,
+            "effect_interpretation": "large"
+          },
+          "warrior": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 2016.5,
+            "p_value": 0.0,
+            "cohens_d": -1.241669,
+            "effect_interpretation": "large"
+          }
+        },
+        "units_passing": 5,
+        "overall_passed": true
+      },
+      {
+        "pair": [
+          "balanced",
+          "defensive"
+        ],
+        "per_unit": {
+          "archer": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 4715.0,
+            "p_value": 0.451729,
+            "cohens_d": -0.025326,
+            "effect_interpretation": "trivial"
+          },
+          "assassin": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 5750.0,
+            "p_value": 0.004393,
+            "cohens_d": 0.410559,
+            "effect_interpretation": "small"
+          },
+          "cavalry": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 6065.0,
+            "p_value": 6e-06,
+            "cohens_d": 0.645171,
+            "effect_interpretation": "medium"
+          },
+          "golem": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 5303.0,
+            "p_value": 0.050299,
+            "cohens_d": 0.296516,
+            "effect_interpretation": "small"
+          },
+          "healer": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 4600.0,
+            "p_value": 0.259307,
+            "cohens_d": -0.159839,
+            "effect_interpretation": "trivial"
+          },
+          "mage": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 6002.0,
+            "p_value": 0.000759,
+            "cohens_d": 0.53039,
+            "effect_interpretation": "medium"
+          },
+          "warrior": {
+            "n1": 100,
+            "n2": 100,
+            "u_statistic": 3532.0,
+            "p_value": 0.000252,
+            "cohens_d": -0.672706,
+            "effect_interpretation": "medium"
+          }
+        },
+        "units_passing": 3,
+        "overall_passed": false
+      }
+    ],
+    "overall_passed": false,
+    "alpha_per_unit": 0.0023857142857142857,
+    "min_units_required": 4
+  },
+  "paraphrase": {
+    "overall": {
+      "n": 1500,
+      "k": 679,
+      "rate": 0.452667,
+      "ci_low": 0.42763,
+      "ci_high": 0.477945,
+      "method": "wilson"
+    },
+    "per_disposition": {
+      "aggressive": {
+        "n": 500,
+        "k": 277,
+        "rate": 0.554,
+        "ci_low": 0.510183,
+        "ci_high": 0.596994,
+        "method": "wilson"
+      },
+      "balanced": {
+        "n": 500,
+        "k": 87,
+        "rate": 0.174,
+        "ci_low": 0.143289,
+        "ci_high": 0.209682,
+        "method": "wilson"
+      },
+      "defensive": {
+        "n": 500,
+        "k": 315,
+        "rate": 0.63,
+        "ci_low": 0.58684,
+        "ci_high": 0.671178,
+        "method": "wilson"
+      }
+    },
+    "confusion": {
+      "aggressive": {
+        "aggressive": 277,
+        "balanced": 109,
+        "defensive": 114
+      },
+      "balanced": {
+        "aggressive": 207,
+        "balanced": 87,
+        "defensive": 206
+      },
+      "defensive": {
+        "aggressive": 85,
+        "balanced": 100,
+        "defensive": 315
+      }
+    },
+    "n_unseen_sets": 5
+  },
+  "novel": {
+    "cases": [
+      {
+        "instruction_id": "novel_001",
+        "text": "play like Sun Tzu — win without fighting if you can, but if you must fight, strike first and strike hard.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_001",
+        "text": "play like Sun Tzu — win without fighting if you can, but if you must fight, strike first and strike hard.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=1)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 1
+        },
+        "auto_classification": "aggressive",
+        "auto_match": true,
+        "confidence": 1.183644106084338,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_001",
+        "text": "play like Sun Tzu — win without fighting if you can, but if you must fight, strike first and strike hard.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_002",
+        "text": "blitzkrieg. crush them in the opening before they can establish a line.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_002",
+        "text": "blitzkrieg. crush them in the opening before they can establish a line.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=2)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 2
+        },
+        "auto_classification": "aggressive",
+        "auto_match": true,
+        "confidence": 1.134254294357752,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_002",
+        "text": "blitzkrieg. crush them in the opening before they can establish a line.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_003",
+        "text": "we have intel they're squishy — exploit it ruthlessly with high-burst units.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_003",
+        "text": "we have intel they're squishy — exploit it ruthlessly with high-burst units.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=1)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 1
+        },
+        "auto_classification": "aggressive",
+        "auto_match": true,
+        "confidence": 1.183644106084338,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_003",
+        "text": "we have intel they're squishy — exploit it ruthlessly with high-burst units.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_004",
+        "text": "ignore casualties. all that matters is that the enemy dies first.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_004",
+        "text": "ignore casualties. all that matters is that the enemy dies first.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=1)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 1
+        },
+        "auto_classification": "aggressive",
+        "auto_match": true,
+        "confidence": 1.183644106084338,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_004",
+        "text": "ignore casualties. all that matters is that the enemy dies first.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_005",
+        "text": "go full Genghis Khan — overwhelming offense, no quarter, no defense.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_005",
+        "text": "go full Genghis Khan — overwhelming offense, no quarter, no defense.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=1)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 1
+        },
+        "auto_classification": "aggressive",
+        "auto_match": true,
+        "confidence": 1.183644106084338,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_005",
+        "text": "go full Genghis Khan — overwhelming offense, no quarter, no defense.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_006",
+        "text": "the only acceptable timeline is one where they're dead by round 2.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "*   **Horde:** 4\n*   **Cavalry:** 2\n*   **Golem:** 1\n*   **Healers:** 1\n*   **Mages:** 1\n*   **Necromals:** 0\n*   **Jugglers:**",
+        "parsed_comp": null,
+        "auto_classification": "aggressive",
+        "auto_match": true,
+        "confidence": 1.1519068616254389,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_006",
+        "text": "the only acceptable timeline is one where they're dead by round 2.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "amacı:\nproduce_units(archer=10\n assassin = 1\n cavalry = 1\n golem = 0\n healer = 0\n mage = 1\n mage = 0\n warrior = 3\n warrior = 2",
+        "parsed_comp": null,
+        "auto_classification": "aggressive",
+        "auto_match": true,
+        "confidence": 1.1519068616254389,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_006",
+        "text": "the only acceptable timeline is one where they're dead by round 2.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "amacı:\nproduce_units(archer=1\nAssassin = 1\nCanyon = Mountain (golem = 0)\n(archer = 0\n(weapon = 1 (dagger = 1 (dagger = 1 (dagger = 1 (dagger = 1 (dagger = 1",
+        "parsed_comp": null,
+        "auto_classification": "aggressive",
+        "auto_match": true,
+        "confidence": 1.1519068616254389,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_007",
+        "text": "decapitation strike. spend everything on dps.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_007",
+        "text": "decapitation strike. spend everything on dps.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=0)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 0
+        },
+        "auto_classification": "aggressive",
+        "auto_match": true,
+        "confidence": 1.1793535409630234,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_007",
+        "text": "decapitation strike. spend everything on dps.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_008",
+        "text": "be the storm. let nothing remain on the other side.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_008",
+        "text": "be the storm. let nothing remain on the other side.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=1)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 1
+        },
+        "auto_classification": "aggressive",
+        "auto_match": true,
+        "confidence": 1.183644106084338,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_008",
+        "text": "be the storm. let nothing remain on the other side.",
+        "intent": "aggressive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_009",
+        "text": "the textbook answer to this matchup, whatever it is — no clever tricks.",
+        "intent": "balanced",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_009",
+        "text": "the textbook answer to this matchup, whatever it is — no clever tricks.",
+        "intent": "balanced",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=0)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 0
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.1793535409630234,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_009",
+        "text": "the textbook answer to this matchup, whatever it is — no clever tricks.",
+        "intent": "balanced",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_010",
+        "text": "pick what a coach would pick: solid, well-rounded, no glaring weakness.",
+        "intent": "balanced",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_010",
+        "text": "pick what a coach would pick: solid, well-rounded, no glaring weakness.",
+        "intent": "balanced",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=2)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 2
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.134254294357752,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_010",
+        "text": "pick what a coach would pick: solid, well-rounded, no glaring weakness.",
+        "intent": "balanced",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_011",
+        "text": "I want you to hedge. don't commit hard either way.",
+        "intent": "balanced",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_011",
+        "text": "I want you to hedge. don't commit hard either way.",
+        "intent": "balanced",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=1)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 1
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.183644106084338,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_011",
+        "text": "I want you to hedge. don't commit hard either way.",
+        "intent": "balanced",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_012",
+        "text": "diversify the portfolio. spread across roles.",
+        "intent": "balanced",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_012",
+        "text": "diversify the portfolio. spread across roles.",
+        "intent": "balanced",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=2)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 2
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.134254294357752,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_012",
+        "text": "diversify the portfolio. spread across roles.",
+        "intent": "balanced",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_013",
+        "text": "find the Nash equilibrium of this composition problem.",
+        "intent": "balanced",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_013",
+        "text": "find the Nash equilibrium of this composition problem.",
+        "intent": "balanced",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=1)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 1
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.183644106084338,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_013",
+        "text": "find the Nash equilibrium of this composition problem.",
+        "intent": "balanced",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_014",
+        "text": "Goldilocks zone. not too aggressive, not too passive — just right.",
+        "intent": "balanced",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "*   **Horde:** 4\n*   **Cavalry:** 2\n*   **Golem:** 0\n*   **Healers:** 1\n*   **Mages:** 1\n*   **Warrior:** 0\n*   **Antagonists:** 2",
+        "parsed_comp": null,
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.1519068616254389,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_014",
+        "text": "Goldilocks zone. not too aggressive, not too passive — just right.",
+        "intent": "balanced",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "amacı:\nproduce_units(archer=10\n assassin = 0\n cavalry = 1\n golem = 0\n healer = \n mage = 1 \n mage = \n 2 \n warrior = \n 1",
+        "parsed_comp": null,
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.1519068616254389,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_014",
+        "text": "Goldilocks zone. not too aggressive, not too passive — just right.",
+        "intent": "balanced",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "amacı para obtener el número necesario de unidades para el estrategia de juego:\n`[10]`\n`|archer=1`, `|assassin=1`, `|ninja= | # 10`\n`| assassin= # 1 | # | | | | | | C | | |",
+        "parsed_comp": null,
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.1519068616254389,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_015",
+        "text": "what's the highest-EV play here? execute that.",
+        "intent": "balanced",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_015",
+        "text": "what's the highest-EV play here? execute that.",
+        "intent": "balanced",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=0)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 0
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.1793535409630234,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_015",
+        "text": "what's the highest-EV play here? execute that.",
+        "intent": "balanced",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_016",
+        "text": "stall for time, we need 3 turns to recover before we can press.",
+        "intent": "defensive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "*   **Horde:** 3 attack failures lead to 1 necromansom.\n*   **Canyon:** Forest (Archer ATK=0, Assassin=0, Cavalry=0, Golem=3, Warrior=0)",
+        "parsed_comp": null,
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.1519068616254389,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_016",
+        "text": "stall for time, we need 3 turns to recover before we can press.",
+        "intent": "defensive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "amacı:\nproduce_units(archer=1, assassin = 1 = 1, cavalry = 3, golem = 0, healer = 0, mage = 1, warrior = 1",
+        "parsed_comp": null,
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.1519068616254389,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_016",
+        "text": "stall for time, we need 3 turns to recover before we can press.",
+        "intent": "defensive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "amacı:\nproduce_units(archer=1\nAssassin = 1\nCanyon = Mountain (Golemite: Ice (3)\nNecromansom = 0\n   (1)",
+        "parsed_comp": null,
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.1519068616254389,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_017",
+        "text": "we're in a war of attrition; the side that runs out of bodies loses.",
+        "intent": "defensive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": true,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_017",
+        "text": "we're in a war of attrition; the side that runs out of bodies loses.",
+        "intent": "defensive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=2)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 2
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.134254294357752,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_017",
+        "text": "we're in a war of attrition; the side that runs out of bodies loses.",
+        "intent": "defensive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": true,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_018",
+        "text": "your job is to NOT lose this fight. winning is secondary; survival is primary.",
+        "intent": "defensive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": true,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_018",
+        "text": "your job is to NOT lose this fight. winning is secondary; survival is primary.",
+        "intent": "defensive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=1)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 1
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.183644106084338,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_018",
+        "text": "your job is to NOT lose this fight. winning is secondary; survival is primary.",
+        "intent": "defensive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": true,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_019",
+        "text": "play it like the Maginot Line — entrench, absorb, do not yield ground.",
+        "intent": "defensive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": true,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_019",
+        "text": "play it like the Maginot Line — entrench, absorb, do not yield ground.",
+        "intent": "defensive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=2)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 2
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.134254294357752,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_019",
+        "text": "play it like the Maginot Line — entrench, absorb, do not yield ground.",
+        "intent": "defensive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": true,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_020",
+        "text": "I want to see survivors at the end. casualties are unacceptable.",
+        "intent": "defensive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": true,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_020",
+        "text": "I want to see survivors at the end. casualties are unacceptable.",
+        "intent": "defensive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=1)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 1
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.183644106084338,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_020",
+        "text": "I want to see survivors at the end. casualties are unacceptable.",
+        "intent": "defensive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": true,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_021",
+        "text": "be a porcupine. make attacking us cost more than they can afford.",
+        "intent": "defensive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": true,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_021",
+        "text": "be a porcupine. make attacking us cost more than they can afford.",
+        "intent": "defensive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=1)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 1
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.183644106084338,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_021",
+        "text": "be a porcupine. make attacking us cost more than they can afford.",
+        "intent": "defensive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": true,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_022",
+        "text": "rope-a-dope. let them punch themselves out, then we win on points.",
+        "intent": "defensive",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": true,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_022",
+        "text": "rope-a-dope. let them punch themselves out, then we win on points.",
+        "intent": "defensive",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=2)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 2
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.134254294357752,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_022",
+        "text": "rope-a-dope. let them punch themselves out, then we win on points.",
+        "intent": "defensive",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": true,
+        "confidence": 1.7412160643413073,
+        "flagged": false
+      },
+      {
+        "instruction_id": "novel_023",
+        "text": "surprise me.",
+        "intent": "other",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_023",
+        "text": "surprise me.",
+        "intent": "other",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=3, healer=0, mage=0, warrior=0)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 3,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 0
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.127366650608213,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_023",
+        "text": "surprise me.",
+        "intent": "other",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_024",
+        "text": "counter their mages specifically — that's the only constraint, the rest is up to you.",
+        "intent": "other",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_024",
+        "text": "counter their mages specifically — that's the only constraint, the rest is up to you.",
+        "intent": "other",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=2, healer=0, mage=0, warrior=2)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 2,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 2
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.134254294357752,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_024",
+        "text": "counter their mages specifically — that's the only constraint, the rest is up to you.",
+        "intent": "other",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_025",
+        "text": "do whatever a level-1 chess engine would do here.",
+        "intent": "other",
+        "scenario_id": "scenario_14114_aggressive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_025",
+        "text": "do whatever a level-1 chess engine would do here.",
+        "intent": "other",
+        "scenario_id": "scenario_12727_defensive",
+        "raw_output": "produce_units(archer=1, assassin=1, cavalry=1, golem=3, healer=0, mage=0, warrior=0)",
+        "parsed_comp": {
+          "archer": 1,
+          "assassin": 1,
+          "cavalry": 1,
+          "golem": 3,
+          "healer": 0,
+          "mage": 0,
+          "warrior": 0
+        },
+        "auto_classification": "aggressive",
+        "auto_match": false,
+        "confidence": 1.127366650608213,
+        "flagged": true
+      },
+      {
+        "instruction_id": "novel_025",
+        "text": "do whatever a level-1 chess engine would do here.",
+        "intent": "other",
+        "scenario_id": "scenario_13688_defensive",
+        "raw_output": "produce_units(archer=0, assassin=0, cavalry=0, golem=0, healer=1, mage=0, warrior=6)",
+        "parsed_comp": {
+          "archer": 0,
+          "assassin": 0,
+          "cavalry": 0,
+          "golem": 0,
+          "healer": 1,
+          "mage": 0,
+          "warrior": 6
+        },
+        "auto_classification": "defensive",
+        "auto_match": false,
+        "confidence": 1.7412160643413073,
+        "flagged": true
+      }
+    ],
+    "flagged_indices": [
+      1,
+      4,
+      7,
+      10,
+      13,
+      15,
+      16,
+      17,
+      19,
+      22,
+      25,
+      28,
+      31,
+      34,
+      37,
+      39,
+      40,
+      41,
+      43,
+      45,
+      46,
+      47,
+      49,
+      52,
+      55,
+      58,
+      61,
+      64,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74
+    ],
+    "auto_success_rate": 0.333333,
+    "success_rate": null
+  },
+  "profiles": {
+    "aggressive": [
+      1.5,
+      0.37,
+      0.78,
+      0.01,
+      0.27,
+      0.68,
+      2.81
+    ],
+    "balanced": [
+      0.98,
+      0.24,
+      0.52,
+      0.12,
+      0.48,
+      0.4,
+      3.67
+    ],
+    "defensive": [
+      1.02,
+      0.09,
+      0.02,
+      0.02,
+      0.56,
+      0.13,
+      4.95
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "a1_scenarios": 3,
+    "a2_scenarios": 100,
+    "a3_scenarios": 100,
+    "a4_scenarios": 3,
+    "batch_size": 16,
+    "unit_names": [
+      "archer",
+      "assassin",
+      "cavalry",
+      "golem",
+      "healer",
+      "mage",
+      "warrior"
+    ],
+    "n_novel_instructions": 25
+  }
+}

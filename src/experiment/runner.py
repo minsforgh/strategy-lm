@@ -306,15 +306,26 @@ class ExperimentRunner:
     # --- stage: evaluation ----------------------------------------------
 
     def run_evaluation_stage(self) -> None:
-        """Run each configured evaluation. Requires training stage complete."""
-        assert self.manifest is not None
-        if self.manifest.training is None:
-            raise RuntimeError(
-                "evaluation stage requires training stage to be complete",
-            )
+        """Run each configured evaluation.
 
-        model_abs_path = self.exp_dir / self.manifest.training.model_path
-        dataset_hash = self.manifest.training.dataset_hash
+        Either an internal training stage must be complete OR the config
+        must provide an ``external_model`` block (adapter + eval data
+        from a different experiment, e.g. legacy exp_016 reuse).
+        """
+        assert self.manifest is not None
+        external = self.config.get("external_model")
+
+        if external is not None:
+            model_abs_path = Path(external["adapter_path"]).resolve()
+            dataset_hash = sha256_file(Path(external["eval_data_path"]))
+        else:
+            if self.manifest.training is None:
+                raise RuntimeError(
+                    "evaluation stage requires training stage to be "
+                    "complete or `external_model` to be configured",
+                )
+            model_abs_path = self.exp_dir / self.manifest.training.model_path
+            dataset_hash = self.manifest.training.dataset_hash
 
         for ev_cfg in self.config.get("evaluations", []):
             eval_type = ev_cfg["type"]
@@ -325,6 +336,9 @@ class ExperimentRunner:
             elif eval_type == "adaptation":
                 self._run_adaptation_eval(ev_cfg, model_abs_path,
                                           dataset_hash, seed)
+            elif eval_type == "directability":
+                self._run_directability_eval(ev_cfg, model_abs_path,
+                                             dataset_hash, seed)
             else:
                 raise ValueError(f"Unknown evaluation type: {eval_type}")
 
@@ -394,6 +408,80 @@ class ExperimentRunner:
             eval_type="adaptation",
             dataset_hash=dataset_hash,
             model_path=str(model_path.relative_to(self.exp_dir)),
+            results_path=str(out_path.relative_to(self.exp_dir)),
+            seeds_evaluated=[seed],
+        ))
+
+    def _run_directability_eval(
+        self,
+        ev_cfg: dict[str, Any],
+        model_path: Path,
+        dataset_hash: str,
+        seed: int,
+    ) -> None:
+        from src.datagen.rules import load_rules
+        from src.eval.directability import (
+            load_novel_instructions,
+            run_directability,
+            write_directability_json,
+        )
+        from src.eval.evaluate import load_eval_data, load_model
+
+        rules = load_rules(self.rules_path)
+        external = self.config.get("external_model")
+        if external is not None:
+            eval_data_path = Path(external["eval_data_path"])
+        else:
+            eval_data_path = (
+                self.exp_dir / self.manifest.data.output_path / "eval.jsonl"
+            )
+        scenarios = load_eval_data(eval_data_path)
+        novel_path = ev_cfg["novel_instructions_path"]
+        novel = load_novel_instructions(novel_path)
+
+        if external is not None and external.get("base_model_id"):
+            import torch
+            from transformers import AutoModelForCausalLM, AutoTokenizer
+            base_id = external["base_model_id"]
+            tokenizer = AutoTokenizer.from_pretrained(base_id)
+            if tokenizer.pad_token is None:
+                tokenizer.pad_token = tokenizer.eos_token
+            model = AutoModelForCausalLM.from_pretrained(
+                base_id,
+                torch_dtype=torch.bfloat16,
+                device_map="auto",
+            )
+            model.eval()
+            print(f"Loaded BASE model (no adapter): {base_id}")
+        else:
+            model, tokenizer = load_model(str(model_path))
+        report = run_directability(
+            model=model,
+            tokenizer=tokenizer,
+            rules=rules,
+            eval_scenarios=scenarios,
+            novel_instructions=novel,
+            seed=seed,
+            a1_scenarios=int(ev_cfg.get("a1_scenarios", 3)),
+            a2_scenarios=int(ev_cfg.get("a2_scenarios", 100)),
+            a3_scenarios=int(ev_cfg.get("a3_scenarios", 100)),
+            a4_scenarios=int(ev_cfg.get("a4_scenarios", 3)),
+            batch_size=int(ev_cfg.get("batch_size", 16)),
+            max_new_tokens=int(ev_cfg.get("max_new_tokens", 64)),
+        )
+        out_path = self.exp_dir / "eval" / "directability.json"
+        write_directability_json(report, out_path)
+
+        # Use a relative path when adapter is inside exp_dir; otherwise
+        # store the absolute path (external_model case).
+        try:
+            stored_model_path = str(model_path.relative_to(self.exp_dir))
+        except ValueError:
+            stored_model_path = str(model_path)
+        self.manifest.evaluations.append(build_evaluation_record(
+            eval_type="directability",
+            dataset_hash=dataset_hash,
+            model_path=stored_model_path,
             results_path=str(out_path.relative_to(self.exp_dir)),
             seeds_evaluated=[seed],
         ))

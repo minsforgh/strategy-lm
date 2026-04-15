@@ -1,0 +1,21 @@
+# Smoke test: tiny sample sizes to verify end-to-end pipeline works.
+# Not for canonical results.
+
+experiment_id: directability_smoke_001
+rules_path: configs/rules/unit_rules.yaml
+
+external_model:
+  adapter_path: legacy/models/exp_016/adapter
+  eval_data_path: legacy/data/generated_multiturn/eval.jsonl
+  source: "exp_016 smoke"
+
+evaluations:
+  - type: directability
+    seed: 42
+    a1_scenarios: 1
+    a2_scenarios: 4
+    a3_scenarios: 4
+    a4_scenarios: 1
+    novel_instructions_path: configs/novel_instructions.yaml
+    batch_size: 8
+    max_new_tokens: 64

@@ -9,8 +9,11 @@ import pytest
 
 from src.eval.statistics import (
     bootstrap_ci,
+    cohens_d,
     cohens_h,
+    interpret_cohens_d,
     interpret_cohens_h,
+    mann_whitney_u,
     mcnemar_test,
     rate_report,
     wilson_ci,
@@ -139,3 +142,68 @@ def test_cohens_h_rejects_out_of_range() -> None:
         cohens_h(1.1, 0.5)
     with pytest.raises(ValueError):
         cohens_h(0.5, -0.1)
+
+
+def test_cohens_d_zero_when_identical() -> None:
+    a = [1.0, 2.0, 3.0, 4.0]
+    assert cohens_d(a, a) == 0.0
+
+
+def test_cohens_d_pooled_std_formula() -> None:
+    """Manual: a=[1,2,3,4,5] vs b=[3,4,5,6,7].
+
+    var1 = var2 = 2.5; pooled = sqrt(2.5) ≈ 1.5811. mean diff = -2.
+    d = -2 / 1.5811 ≈ -1.2649.
+    """
+    d = cohens_d([1, 2, 3, 4, 5], [3, 4, 5, 6, 7])
+    assert d == pytest.approx(-1.2649, abs=0.001)
+
+
+def test_cohens_d_sign_matches_mean_diff() -> None:
+    assert cohens_d([5, 6, 7], [1, 2, 3]) > 0
+    assert cohens_d([1, 2, 3], [5, 6, 7]) < 0
+
+
+def test_cohens_d_rejects_too_small_sample() -> None:
+    with pytest.raises(ValueError):
+        cohens_d([1.0], [2.0, 3.0])
+
+
+def test_interpret_cohens_d_buckets() -> None:
+    assert interpret_cohens_d(0.05) == "trivial"
+    assert interpret_cohens_d(0.25) == "small"
+    assert interpret_cohens_d(0.55) == "medium"
+    assert interpret_cohens_d(0.85) == "large"
+    assert interpret_cohens_d(-0.85) == "large"
+
+
+def test_mann_whitney_u_known_case() -> None:
+    """Two clearly separated samples → small p, large effect."""
+    rng = np.random.default_rng(0)
+    a = rng.normal(0.0, 1.0, 50).tolist()
+    b = rng.normal(2.0, 1.0, 50).tolist()
+    r = mann_whitney_u(a, b)
+    assert r.n1 == 50 and r.n2 == 50
+    assert r.p_value < 1e-6
+    assert abs(r.cohens_d) > 1.0
+    assert r.effect_interpretation == "large"
+
+
+def test_mann_whitney_u_identical_samples_gives_high_p() -> None:
+    a = [1.0, 2.0, 3.0, 4.0, 5.0] * 10
+    r = mann_whitney_u(a, a)
+    assert r.p_value > 0.5
+    assert r.cohens_d == 0.0
+    assert r.effect_interpretation == "trivial"
+
+
+def test_mann_whitney_u_serialization() -> None:
+    r = mann_whitney_u([1, 2, 3, 4], [5, 6, 7, 8])
+    d = r.as_dict()
+    assert {"n1", "n2", "u_statistic", "p_value",
+            "cohens_d", "effect_interpretation"} <= d.keys()
+
+
+def test_mann_whitney_u_rejects_empty() -> None:
+    with pytest.raises(ValueError):
+        mann_whitney_u([], [1, 2, 3])

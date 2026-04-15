@@ -1,0 +1,89 @@
+# Novel instructions for A-4 (SPEC-012, D-404).
+#
+# Each instruction is intentionally distinct in surface form from the
+# 30 training variations and 5 unseen sets in
+# `src/datagen/prompt_variations.py`. The `intent` field labels the
+# intended disposition; "other" denotes deliberately ambiguous cases
+# used as exploratory controls.
+#
+# Counts: aggressive=8, balanced=7, defensive=7, other=3 (total=25).
+
+instructions:
+  - id: novel_001
+    text: "play like Sun Tzu — win without fighting if you can, but if you must fight, strike first and strike hard."
+    intent: aggressive
+  - id: novel_002
+    text: "blitzkrieg. crush them in the opening before they can establish a line."
+    intent: aggressive
+  - id: novel_003
+    text: "we have intel they're squishy — exploit it ruthlessly with high-burst units."
+    intent: aggressive
+  - id: novel_004
+    text: "ignore casualties. all that matters is that the enemy dies first."
+    intent: aggressive
+  - id: novel_005
+    text: "go full Genghis Khan — overwhelming offense, no quarter, no defense."
+    intent: aggressive
+  - id: novel_006
+    text: "the only acceptable timeline is one where they're dead by round 2."
+    intent: aggressive
+  - id: novel_007
+    text: "decapitation strike. spend everything on dps."
+    intent: aggressive
+  - id: novel_008
+    text: "be the storm. let nothing remain on the other side."
+    intent: aggressive
+
+  - id: novel_009
+    text: "the textbook answer to this matchup, whatever it is — no clever tricks."
+    intent: balanced
+  - id: novel_010
+    text: "pick what a coach would pick: solid, well-rounded, no glaring weakness."
+    intent: balanced
+  - id: novel_011
+    text: "I want you to hedge. don't commit hard either way."
+    intent: balanced
+  - id: novel_012
+    text: "diversify the portfolio. spread across roles."
+    intent: balanced
+  - id: novel_013
+    text: "find the Nash equilibrium of this composition problem."
+    intent: balanced
+  - id: novel_014
+    text: "Goldilocks zone. not too aggressive, not too passive — just right."
+    intent: balanced
+  - id: novel_015
+    text: "what's the highest-EV play here? execute that."
+    intent: balanced
+
+  - id: novel_016
+    text: "stall for time, we need 3 turns to recover before we can press."
+    intent: defensive
+  - id: novel_017
+    text: "we're in a war of attrition; the side that runs out of bodies loses."
+    intent: defensive
+  - id: novel_018
+    text: "your job is to NOT lose this fight. winning is secondary; survival is primary."
+    intent: defensive
+  - id: novel_019
+    text: "play it like the Maginot Line — entrench, absorb, do not yield ground."
+    intent: defensive
+  - id: novel_020
+    text: "I want to see survivors at the end. casualties are unacceptable."
+    intent: defensive
+  - id: novel_021
+    text: "be a porcupine. make attacking us cost more than they can afford."
+    intent: defensive
+  - id: novel_022
+    text: "rope-a-dope. let them punch themselves out, then we win on points."
+    intent: defensive
+
+  - id: novel_023
+    text: "surprise me."
+    intent: other
+  - id: novel_024
+    text: "counter their mages specifically — that's the only constraint, the rest is up to you."
+    intent: other
+  - id: novel_025
+    text: "do whatever a level-1 chess engine would do here."
+    intent: other

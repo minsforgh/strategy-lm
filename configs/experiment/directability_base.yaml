@@ -1,0 +1,24 @@
+# D2 diagnostic: base FunctionGemma 270M (no fine-tuning) baseline.
+# Same A-1/A-2/A-3/A-4 measurements as directability_001, on the
+# untrained base. Comparison isolates "what fine-tuning learned" vs
+# "what the model could already do".
+
+experiment_id: directability_base_001
+rules_path: configs/rules/unit_rules.yaml
+
+external_model:
+  base_model_id: unsloth/functiongemma-270m-it-unsloth-bnb-4bit
+  adapter_path: legacy/models/exp_016/adapter  # not used, kept for hash
+  eval_data_path: legacy/data/generated_multiturn/eval.jsonl
+  source: "BASE FunctionGemma 270M (no fine-tuning)"
+
+evaluations:
+  - type: directability
+    seed: 42
+    a1_scenarios: 3
+    a2_scenarios: 100
+    a3_scenarios: 100
+    a4_scenarios: 3
+    novel_instructions_path: configs/novel_instructions.yaml
+    batch_size: 16
+    max_new_tokens: 64

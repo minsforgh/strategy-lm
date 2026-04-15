@@ -275,3 +275,111 @@ def interpret_cohens_h(h: float) -> str:
     if abs_h < 0.8:
         return "medium"
     return "large"
+
+
+# ---------------------------------------------------------------------------
+# Mann-Whitney U + Cohen's d: distribution comparison for continuous samples
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class MannWhitneyResult:
+    """Result of a Mann-Whitney U test plus Cohen's d effect size.
+
+    Attributes:
+        n1: Size of first sample.
+        n2: Size of second sample.
+        u_statistic: Mann-Whitney U statistic.
+        p_value: Two-sided p-value.
+        cohens_d: Cohen's d using pooled standard deviation.
+        effect_interpretation: Qualitative bucket for |d|.
+    """
+
+    n1: int
+    n2: int
+    u_statistic: float
+    p_value: float
+    cohens_d: float
+    effect_interpretation: str
+
+    def as_dict(self) -> dict[str, float | int | str]:
+        return {
+            "n1": self.n1,
+            "n2": self.n2,
+            "u_statistic": round(self.u_statistic, 6),
+            "p_value": round(self.p_value, 6),
+            "cohens_d": round(self.cohens_d, 6),
+            "effect_interpretation": self.effect_interpretation,
+        }
+
+
+def cohens_d(sample1: Sequence[float], sample2: Sequence[float]) -> float:
+    """Cohen's d for two independent samples using pooled standard deviation.
+
+    d = (mean1 - mean2) / s_pooled, where
+        s_pooled = sqrt(((n1-1)*var1 + (n2-1)*var2) / (n1+n2-2))
+
+    Returns 0.0 when both samples are constant and equal; raises when
+    pooled variance is zero but means differ.
+    """
+    a = np.asarray(sample1, dtype=float)
+    b = np.asarray(sample2, dtype=float)
+    if a.size < 2 or b.size < 2:
+        raise ValueError("cohens_d requires at least 2 observations per sample")
+    var1 = float(np.var(a, ddof=1))
+    var2 = float(np.var(b, ddof=1))
+    pooled = math.sqrt(((a.size - 1) * var1 + (b.size - 1) * var2)
+                       / (a.size + b.size - 2))
+    diff = float(np.mean(a) - np.mean(b))
+    if pooled == 0.0:
+        return 0.0 if diff == 0.0 else float("inf") * (1 if diff > 0 else -1)
+    return diff / pooled
+
+
+def interpret_cohens_d(d: float) -> str:
+    """Return the Cohen (1988) qualitative bucket for a d value."""
+    abs_d = abs(d)
+    if abs_d < 0.2:
+        return "trivial"
+    if abs_d < 0.5:
+        return "small"
+    if abs_d < 0.8:
+        return "medium"
+    return "large"
+
+
+def mann_whitney_u(
+    sample1: Sequence[float],
+    sample2: Sequence[float],
+    alternative: str = "two-sided",
+) -> MannWhitneyResult:
+    """Mann-Whitney U test wrapper that also reports Cohen's d.
+
+    Mann-Whitney U is the rank-based non-parametric test for whether two
+    independent samples are drawn from the same distribution. Cohen's d
+    is reported alongside because rank-based p-values become trivial at
+    large n; an effect-size threshold is required for a practically
+    meaningful conclusion.
+
+    Args:
+        sample1: First sample (1-D).
+        sample2: Second sample (1-D).
+        alternative: ``"two-sided"`` (default), ``"less"``, or ``"greater"``.
+
+    Returns:
+        ``MannWhitneyResult``.
+    """
+    a = np.asarray(sample1, dtype=float)
+    b = np.asarray(sample2, dtype=float)
+    if a.size == 0 or b.size == 0:
+        raise ValueError("mann_whitney_u requires non-empty samples")
+    u_stat, p_val = stats.mannwhitneyu(a, b, alternative=alternative)
+    d = cohens_d(a, b) if (a.size >= 2 and b.size >= 2) else 0.0
+    return MannWhitneyResult(
+        n1=int(a.size),
+        n2=int(b.size),
+        u_statistic=float(u_stat),
+        p_value=float(p_val),
+        cohens_d=float(d),
+        effect_interpretation=interpret_cohens_d(d),
+    )
