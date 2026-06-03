@@ -49,9 +49,9 @@ class IntentWeights:
     risk_tolerance: float = 0.20  # allows lower-base-score comps
     priority_units: float = 0.30  # bonus per counter-unit count
     avoid_engaging: float = 0.20  # bonus when comp avoids being countered by these
-    favor_units: float = 0.15     # bonus per favored unit count (capped)
+    favor_units: float = 0.40     # bonus per favored unit count (capped)
     use_synergy: float = 0.30     # flat bonus per active synergy
-    leverage_terrain: float = 0.20  # bonus per terrain-buffed unit
+    leverage_terrain: float = 0.40  # net (buffed - hindered) terrain fit
     diversity: float = 0.20       # bonus for matching diversity target
 
 
@@ -188,6 +188,11 @@ def _synergy_satisfaction(
 def _terrain_satisfaction(
     comp: Composition, terrain: "TerrainSpec | None",
 ) -> float:
+    """Reward terrain-buffed units and penalize terrain-hindered ones.
+
+    Returns (buffed - hindered) / total in [-1, 1], so the selector both
+    favors units the terrain empowers and avoids units it weakens.
+    """
     if terrain is None or not terrain.bonuses:
         return 0.0
     total = sum(comp.values())
@@ -197,7 +202,11 @@ def _terrain_satisfaction(
         c for u, c in comp.items()
         if c > 0 and terrain.bonuses.get(u, 1.0) > 1.0
     )
-    return min(1.0, favored / total)
+    hindered = sum(
+        c for u, c in comp.items()
+        if c > 0 and terrain.bonuses.get(u, 1.0) < 1.0
+    )
+    return (favored - hindered) / total
 
 
 def _diversity_satisfaction(comp: Composition, target: float) -> float:
@@ -315,7 +324,10 @@ def find_intent_satisfying_comp(
         for u, c in enemy_comp.items()
     )
 
-    best: tuple[Composition, float, float, float] | None = None  # (comp, base, intent, total)
+    # Pass 1: score combat for all candidates (need the spread to normalize).
+    scored: list[tuple[Composition, float, int, float, float]] = []
+    base_min = float("inf")
+    base_max = float("-inf")
     for comp in candidates:
         base_score, rounds, hp_remaining = score_combat_detailed(
             comp, enemy_comp, rules, terrain,
@@ -323,6 +335,17 @@ def find_intent_satisfying_comp(
         initial_hp = sum(
             c * initial_player_hp_per_unit.get(u, 0) for u, c in comp.items()
         )
+        scored.append((comp, base_score, rounds, hp_remaining, initial_hp))
+        base_min = min(base_min, base_score)
+        base_max = max(base_max, base_score)
+    base_span = base_max - base_min or 1.0
+
+    # Pass 2: combine normalized combat score with intent satisfaction so
+    # the two live on the same [0, ~1] scale and intent can actually steer
+    # the choice (not just break exact ties).
+    best: tuple[Composition, float, float, float] | None = None  # (comp, base, intent, total)
+    for comp, base_score, rounds, hp_remaining, initial_hp in scored:
+        norm_base = (base_score - base_min) / base_span  # [0, 1]
         intent_score = intent_satisfaction_score(
             comp, intent, enemy_comp, rules, terrain,
             base_score=base_score,
@@ -332,7 +355,7 @@ def find_intent_satisfying_comp(
             enemy_initial_hp=enemy_initial_hp,
             weights=weights,
         )
-        total = base_weight * base_score + intent_score
+        total = base_weight * norm_base + intent_score
         if best is None or total > best[3]:
             best = (comp, base_score, intent_score, total)
     assert best is not None
