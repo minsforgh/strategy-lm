@@ -545,6 +545,7 @@ def _run_combat(
     rules: GameRules,
     terrain: TerrainSpec | None = None,
     atk_table: dict[tuple[str, str], float] | None = None,
+    trace_out: list[dict] | None = None,
 ) -> tuple[float, int, float, SideState, SideState]:
     """Run turn-based combat and return full post-battle state.
 
@@ -593,6 +594,18 @@ def _run_combat(
     for utype, alive in enemy_state.items():
         if alive:
             enemy_initial_max_hp[utype] = max(alive)
+
+    def _snapshot(rnd: int) -> dict:
+        return {
+            "round": rnd,
+            "player": {u: len(hps) for u, hps in player_state.items() if hps},
+            "enemy": {u: len(hps) for u, hps in enemy_state.items() if hps},
+            "player_hp": round(_total_hp(player_state), 1),
+            "enemy_hp": round(_total_hp(enemy_state), 1),
+        }
+
+    if trace_out is not None:
+        trace_out.append(_snapshot(0))
 
     rounds_used = 0
     for _ in range(_MAX_ROUNDS):
@@ -655,6 +668,9 @@ def _run_combat(
         _apply_regen(player_state, units, initial_max_hp, p_regen_amp)
         _apply_regen(enemy_state, units, enemy_initial_max_hp, e_regen_amp)
 
+        if trace_out is not None:
+            trace_out.append(_snapshot(rounds_used))
+
     surviving_player_hp = _total_hp(player_state)
     surviving_enemy_hp = _total_hp(enemy_state)
 
@@ -672,6 +688,26 @@ def _run_combat(
         score = ratio * 2.0
 
     return score, rounds_used, surviving_player_hp, player_state, enemy_state
+
+
+def score_combat_with_trace(
+    player_comp: Composition,
+    enemy_comp: Composition,
+    rules: GameRules,
+    terrain: TerrainSpec | None = None,
+) -> tuple[float, int, float, SideState, list[dict]]:
+    """Run combat and return a per-round trace for replay/visualization.
+
+    Returns ``(score, rounds, hp_remaining, player_survivors, trace)``.
+    ``trace`` is a list of per-round snapshots
+    ``{round, player, enemy, player_hp, enemy_hp}`` starting at round 0
+    (initial state) — suitable for a client to animate the battle.
+    """
+    trace: list[dict] = []
+    score, rounds, hp_remaining, player_state, _enemy_state = _run_combat(
+        player_comp, enemy_comp, rules, terrain, trace_out=trace,
+    )
+    return score, rounds, hp_remaining, player_state, trace
 
 
 def score_combat_detailed(
