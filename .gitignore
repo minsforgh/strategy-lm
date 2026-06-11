@@ -38,3 +38,6 @@ CLAUDE.md
 
 # Stray root-level logs (all logs should go under experiments/<id>/logs/)
 /*.log
+
+# 비공개 작업 문서
+docs/PROJECT_UNDERSTANDING.md
