@@ -261,33 +261,45 @@ def _resolve_attacks(
             pierce_targets = list(ab.get("armor_pierce_targets", []) or [])
             pierce_mult = float(ab.get("armor_pierce_multiplier", 1.0))
 
-        best_target: str | None = None
-        best_eff_atk = -1.0
+        syn_mult = atk_syn_mults.get(a_type, 1.0)
+        firepower_mult = (
+            num_attackers * syn_mult * ability_mult * team_atk_mult
+        )
 
+        # Valid targets: front-line restricted; skip round-1 stealth (immune).
+        eff_by_target: dict[str, float] = {}
         for d_type in defenders:
             if not defenders[d_type]:
                 continue
             if front_alive and d_type not in front_alive:
                 continue  # back line shielded while front-line units remain
+            if round_number == 1 and attacker_units is not None:
+                ab_d = getattr(attacker_units.get(d_type), "abilities", {}) or {}
+                if ab_d.get("stealth_round1"):
+                    continue
             eff = atk_table.get((a_type, d_type), 0.0)
             if d_type in pierce_targets:
                 eff *= pierce_mult
-            if eff > best_eff_atk or (
-                eff == best_eff_atk
-                and (best_target is None or d_type < best_target)
-            ):
-                best_eff_atk = eff
-                best_target = d_type
+            if eff > 0.0:
+                eff_by_target[d_type] = eff
 
-        if best_target is None:
-            continue
-
-        syn_mult = atk_syn_mults.get(a_type, 1.0)
-        total_dmg = (
-            num_attackers * best_eff_atk * syn_mult * ability_mult
-            * team_atk_mult
-        )
-        damage_map[best_target] = damage_map.get(best_target, 0.0) + total_dmg
+        # Focus the best counter first; once a target's units are dead, the
+        # overkill spills to the next target so a thin front line cannot soak
+        # the whole attack. The last target absorbs any remainder (wasted only
+        # if there is nowhere left to spill, as before).
+        ordered = sorted(eff_by_target, key=lambda d: (-eff_by_target[d], d))
+        firepower = 1.0  # fraction of this attacker type's attacks remaining
+        for i, d_type in enumerate(ordered):
+            if firepower <= 0.0:
+                break
+            rate = eff_by_target[d_type] * firepower_mult
+            cap = sum(defenders[d_type])
+            if i == len(ordered) - 1:
+                use = firepower  # nowhere left to spill: dump the remainder
+            else:
+                use = min(firepower, cap / rate)
+            damage_map[d_type] = damage_map.get(d_type, 0.0) + use * rate
+            firepower -= use
 
     return damage_map
 
