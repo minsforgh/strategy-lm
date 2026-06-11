@@ -54,7 +54,7 @@ class IntentWeights:
     leverage_terrain: float = 0.40  # net (buffed - hindered) terrain fit
     diversity: float = 0.20       # bonus for matching diversity target
     concentration: float = 0.80   # penalty weight for single-unit monoculture
-    concentration_cap: float = 0.60  # share above which a unit type is penalized
+    concentration_cap: float = 0.45  # share above which a unit type is penalized
 
 
 DEFAULT_WEIGHTS = IntentWeights()
