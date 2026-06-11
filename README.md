@@ -158,5 +158,5 @@ src/datagen/   규칙 엔진 + 전투 시뮬 + 데이터 생성
 configs/rules/ 게임 규칙 YAML (7유닛 / 7시너지 / 4지형)
 unity/         Unity 2D 클라이언트
 experiments/   실험 기록 (intent_001~009)
-docs/          실험 보고서
+docs/          데모 이미지
 ```
