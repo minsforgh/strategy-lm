@@ -5,7 +5,7 @@
 
 ![데모](docs/images/demo.gif)
 
-전체 데모 영상(1분 23초): [docs/demo.mp4](docs/demo.mp4)
+▶ 전체 데모 영상 (1분 23초): [YouTube](https://youtu.be/prRZ5pcLiTc)
 
 ## 개요
 
