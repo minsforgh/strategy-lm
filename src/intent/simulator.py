@@ -53,6 +53,8 @@ class IntentWeights:
     use_synergy: float = 0.30     # flat bonus per active synergy
     leverage_terrain: float = 0.40  # net (buffed - hindered) terrain fit
     diversity: float = 0.20       # bonus for matching diversity target
+    concentration: float = 0.80   # penalty weight for single-unit monoculture
+    concentration_cap: float = 0.60  # share above which a unit type is penalized
 
 
 DEFAULT_WEIGHTS = IntentWeights()
@@ -209,6 +211,20 @@ def _terrain_satisfaction(
     return (favored - hindered) / total
 
 
+def _concentration_penalty(comp: Composition, cap: float) -> float:
+    """Penalize monoculture: the most common unit type's share above ``cap``.
+
+    Returns ``max(0, max_share - cap)`` in ``[0, 1 - cap]``. Applied as an
+    always-on negative term so the selector avoids degenerate all-one-unit
+    armies while still honoring favor/terrain preferences up to ``cap``.
+    """
+    total = sum(comp.values())
+    if total == 0:
+        return 0.0
+    max_share = max(comp.values()) / total
+    return max(0.0, max_share - cap)
+
+
 def _diversity_satisfaction(comp: Composition, target: float) -> float:
     """1 - |observed_diversity - target| where observed = active types / 7."""
     if target is None:
@@ -313,6 +329,16 @@ def find_intent_satisfying_comp(
     if not candidates:
         return {}, 0.0, 0.0
 
+    # favor_units is a hard floor: "넣어" means the unit must appear. Require
+    # at least one of each favored type, but only when the budget makes it
+    # feasible (otherwise fall back to soft favoring via the score term).
+    if intent.favor_units:
+        favored = set(intent.favor_units)
+        with_favored = [c for c in candidates
+                        if all(c.get(u, 0) > 0 for u in favored)]
+        if with_favored:
+            candidates = with_favored
+
     risk_tol = intent.risk_tolerance or 0.0
     base_weight = 1.0 - 0.5 * risk_tol  # 0.5 .. 1.0
 
@@ -355,7 +381,10 @@ def find_intent_satisfying_comp(
             enemy_initial_hp=enemy_initial_hp,
             weights=weights,
         )
-        total = base_weight * norm_base + intent_score
+        penalty = weights.concentration * _concentration_penalty(
+            comp, weights.concentration_cap,
+        )
+        total = base_weight * norm_base + intent_score - penalty
         if best is None or total > best[3]:
             best = (comp, base_score, intent_score, total)
     assert best is not None
