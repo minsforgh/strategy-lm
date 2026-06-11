@@ -16,7 +16,7 @@ TOKENIZER.padding_side = "left"
 RULES = load_rules("configs/rules/unit_rules_v2.1.yaml")
 print("모델 로드 완료!")
 
-ENEMY = {"warrior": 2, "mage": 1, "cavalry": 1}
+ENEMY = {"cavalry": 3, "archer": 2, "mage": 1}
 BUDGET_GOLD = 20
 BUDGET_MANA = 8
 
@@ -28,10 +28,20 @@ def health():
 
 class Command(BaseModel):
     text: str
+    enemy: dict[str, int] | None = None
+    budget_gold: int | None = None
+    budget_mana: int | None = None
+    terrain: str | None = None
 
 
 @app.post("/command")
 def command(cmd: Command):
+    # 0. 전장 설정: 요청에 있으면 사용, 없으면 기본값
+    enemy = cmd.enemy or ENEMY
+    gold = cmd.budget_gold or BUDGET_GOLD
+    mana = cmd.budget_mana or BUDGET_MANA
+    terrain = RULES.terrains.get(cmd.terrain) if cmd.terrain else None
+
     # 1. 자연어 → intent (LLM)
     prompt = TOKENIZER.apply_chat_template(
         [
@@ -51,13 +61,13 @@ def command(cmd: Command):
 
     # 2. intent → 편성 (시뮬레이터)
     comp, base_score, intent_score = find_intent_satisfying_comp(
-        intent, ENEMY, BUDGET_GOLD, BUDGET_MANA, RULES,
+        intent, enemy, gold, mana, RULES, terrain=terrain,
     )
     comp = {u: n for u, n in comp.items() if n > 0}
 
     # 3. 전투 (기존 엔진 + 라운드별 trace)
     score, rounds, hp_remaining, survivors, trace = score_combat_with_trace(
-        comp, ENEMY, RULES,
+        comp, enemy, RULES, terrain=terrain,
     )
     survivor_counts = {u: len(hps) for u, hps in survivors.items() if hps}
 
@@ -65,7 +75,7 @@ def command(cmd: Command):
         "text": cmd.text,
         "intent": intent.to_dict(),
         "composition": comp,
-        "enemy": ENEMY,
+        "enemy": enemy,
         "battle": {
             "rounds": rounds,
             "player_win": hp_remaining > 0,
