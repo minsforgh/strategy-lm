@@ -196,6 +196,10 @@ def _compute_team_modifiers(
     return team_atk, team_dr, regen
 
 
+# Front-line roles: these soak attacks while alive, shielding the back line.
+FRONT_ROLES = frozenset({"melee", "charge", "tank"})
+
+
 def _resolve_attacks(
     attackers: SideState,
     defenders: SideState,
@@ -230,6 +234,16 @@ def _resolve_attacks(
     """
     damage_map: dict[str, float] = {}
 
+    # Front-line priority: while any front-line defender type is alive, the
+    # back line is shielded (attackers may only target the front). Requires
+    # role info via attacker_units; without it, all defenders are targetable.
+    front_alive: set[str] = set()
+    if attacker_units is not None:
+        front_alive = {
+            d for d, ul in defenders.items()
+            if ul and getattr(attacker_units.get(d), "role", None) in FRONT_ROLES
+        }
+
     for a_type, a_units in attackers.items():
         if not a_units:
             continue
@@ -253,6 +267,8 @@ def _resolve_attacks(
         for d_type in defenders:
             if not defenders[d_type]:
                 continue
+            if front_alive and d_type not in front_alive:
+                continue  # back line shielded while front-line units remain
             eff = atk_table.get((a_type, d_type), 0.0)
             if d_type in pierce_targets:
                 eff *= pierce_mult
@@ -602,6 +618,14 @@ def _run_combat(
             "enemy": {u: len(hps) for u, hps in enemy_state.items() if hps},
             "player_hp": round(_total_hp(player_state), 1),
             "enemy_hp": round(_total_hp(enemy_state), 1),
+            "player_units": {
+                u: [round(h / max(1e-6, initial_max_hp.get(u, 1.0)), 3) for h in hps]
+                for u, hps in player_state.items() if hps
+            },
+            "enemy_units": {
+                u: [round(h / max(1e-6, enemy_initial_max_hp.get(u, 1.0)), 3) for h in hps]
+                for u, hps in enemy_state.items() if hps
+            },
         }
 
     if trace_out is not None:
