@@ -1,137 +1,167 @@
 # Strategy-LM
 
-**소형 LLM을 게임 AI의 "자연어 통제 레이어"로 통합한 end-to-end 프로젝트.**
-자연어 명령 → 파인튜닝 LLM이 구조화된 game intent로 변환 → 시뮬레이터가 편성 결정 → 전투 엔진 → Unity 2D 시각화.
+자연어로 게임 유닛 편성을 지시하면, 파인튜닝한 작은 LLM이 그 말을 알아듣고
+게임이 쓸 수 있는 형태로 바꿔주는 프로젝트입니다. Unity로 결과까지 붙여서
+"명령 → 편성 → 전투"가 실제로 돌아가게 만들었습니다.
 
-<!-- ▼▼▼ 데모 영상/GIF 여기에 (docs/images/demo.gif 로 저장) ▼▼▼ -->
+<!-- 데모 GIF 여기에 (docs/images/demo.gif 로 저장) — 60~90초, 같은 전장에서 명령만 바꿔 편성·전투가 달라지는 장면 -->
 ![데모](docs/images/demo.gif)
-<!-- ▲▲▲ 60~90초: 같은 전장에서 명령만 바꿔 편성·전투가 달라지는 장면 ▲▲▲ -->
 
----
+## 무엇을 하나
 
-## 한 줄 요약
+플레이어가 "골렘 넣고 안정적으로" 같은 말을 입력하면:
 
-> 자연어를 게임이 이해하는 **타입 있는 intent JSON**으로 변환하는 LLM 어댑터 + Unity 통합 시연.
-> LLM은 *언어 이해*만, 결정론적 시뮬레이터가 *편성 최적화*를 담당한다 (관심사 분리).
-
-## 왜 이 구조인가 (Option D)
-
-```
-자연어 명령  →  LLM (intent 추출만)  →  시뮬레이터 (intent→편성)  →  전투 엔진  →  Unity 재생
-   "골렘 넣고      {favor:[golem],            golem+archer+...         라운드별 trace      2D 탑다운
-    안정적으로"     preserve:0.8}                                                         도형/색/HP바
+```mermaid
+flowchart LR
+    IN["자연어 명령<br/>골렘 넣고 안정적으로"]
+    LLM["LLM<br/>intent 추출"]
+    SIM["시뮬레이터<br/>편성 결정"]
+    BAT["전투 엔진<br/>라운드별 기록"]
+    VIZ["Unity 2D<br/>시각화·재생"]
+    IN --> LLM --> SIM --> BAT --> VIZ
 ```
 
-- **왜 LLM이 직접 편성을 안 짜나?** 소형 LLM은 최적화/전투추론에 불안정하다. 직접 편성을 뱉게 했더니 시뮬레이터 모방 → 순환 논리 + 라벨 leakage가 나와 폐기했다. 그래서 **LLM은 NL→intent만, 시뮬레이터가 게임 판단**을 한다.
-- **왜 키워드 파서가 아닌가?** "골렘"처럼 명시적 유닛 이름은 키워드로 잡히지만, "단단하게 버티자", "기선제압" 같은 **추상·의역 언어**는 못 잡는다. 그 격차가 곧 LLM의 값 — 키워드 베이스라인 **16%** vs LLM **70%**.
-- **intent = 인터페이스 경계.** 언어모델은 어댑터, 게임 로직은 결정론. 프로덕션에서도 권장되는 분리이며, 이 트레이드오프를 설명할 수 있는 것이 핵심.
+LLM이 뱉는 건 편성이 아니라 **intent**입니다. 예를 들어 위 명령은
+`{ favor_units: ["golem"], preserve_units: 0.8 }` 같은 JSON이 됩니다.
+실제 편성은 시뮬레이터가 정하고, 전투는 기존 전투 엔진이 돌립니다.
 
-## 통합 아키텍처 (server-first)
+### 왜 이렇게 나눴나
+
+처음엔 LLM이 편성을 직접 정하게 해봤는데, 작은 모델이라 "이 적한테 뭐가
+좋은지" 같은 판단을 잘 못했고, 학습 데이터가 시뮬레이터를 그대로 따라하는
+형태가 되면서 평가가 무의미해졌습니다. 그래서 역할을 나눴습니다.
+LLM은 말을 알아듣는 것만, 편성 최적화는 결정론적인 시뮬레이터가 합니다.
+
+키워드 매칭으로도 "골렘" 같은 단어는 잡히지만, "단단하게 버티자"나
+"기선제압" 같은 표현은 못 잡습니다. 그 차이가 LLM을 쓰는 이유고,
+숫자로는 키워드 16% vs LLM 70%로 나옵니다.
+
+## 통합 구조
+
+서버(Python)가 LLM·시뮬레이터·전투를 다 들고 있고, Unity는 화면만
+그립니다. 둘은 HTTP로 통신해서 언어가 달라도(C# ↔ Python) 문제없습니다.
+
+```mermaid
+flowchart LR
+    subgraph win["Windows"]
+        UC["Unity 클라이언트<br/>2D 시각화"]
+    end
+    subgraph wsl["WSL"]
+        PS["Python 서버<br/>LLM · 시뮬 · 전투"]
+    end
+    UC <-->|"HTTP / localhost"| PS
+```
+
+게임 로직을 C#으로 다시 짜지 않고, 이미 테스트된 Python 쪽을 그대로
+재사용하려고 이렇게 했습니다.
+
+## 시뮬레이터가 편성을 고르는 법
+
+intent를 받으면 가능한 편성을 전부 만들어보고 점수가 제일 높은 걸 고릅니다.
 
 ```
-[Unity 클라이언트 (C#, Windows)]  ←—— HTTP / localhost ——→  [Python 서버 (WSL)]
-   2D 탑다운 시각화                                            LLM + 시뮬레이터 + 전투 엔진
-```
-HTTP라 언어 무관(C# ↔ Python). Unity는 **시각화만**, 게임 로직은 검증된 Python 자산을 재사용한다.
-
-## 시뮬레이터 설계 (intent → 편성 → 전투)
-
-LLM이 뽑은 intent를 받아, **모든 유효 편성을 탐색**해 점수가 가장 높은 편성을 고른다:
-
-```
-점수 = base(전투 효율, 정규화)  +  intent 만족도  −  monoculture 페널티
+점수 = 전투 효율 + intent 만족도 − 한 유닛 쏠림 페널티
 ```
 
-intent를 실제로 steer되게 만들기 위한 설계 결정들:
+명령이 편성에 실제로 반영되게 하려고 몇 가지를 넣었습니다:
 
-- **favor 하드 플로어** — `"골렘 넣고"`는 *포함* 요청이므로 favored 유닛을 **반드시 ≥1** 포함(예산 불가 시 소프트 폴백). exclude(하드 제외)의 대칭.
-- **monoculture 페널티** — 단일 유닛이 편성의 일정 비율을 넘으면 처벌. 단일 목적 최적화가 "올-아처"로 수렴하는 것을 막아 *허용 범위 내 다양성*을 보장.
-- **전열 우선 타겟팅** — 전열(근접/돌격/탱크)이 살아있는 동안 후열(원거리/마법/지원)은 보호. 탱커가 앞에서 버티고 후열이 딜하는 *편성 의미*가 생기고, 전투가 1라운드 순삭이 아니라 여러 라운드 이어진다.
+- **favor는 반드시 넣기** — "골렘 넣고"라고 하면 골렘이 꼭 1기 이상 들어갑니다.
+  (예산이 안 되면 그냥 점수로만 우대)
+- **한 유닛 쏠림 막기** — 그냥 두면 제일 효율 좋은 유닛(예: 아처)만 잔뜩
+  뽑혀서, 비중이 일정선을 넘으면 페널티를 줍니다. 덕분에 편성이 좀 섞입니다.
+- **앞열부터 공격** — 근접/탱커가 살아있는 동안은 뒤의 원거리/마법이 보호됩니다.
+  탱커가 앞에서 버티고 뒤가 딜하는 그림이 나오고, 전투도 1라운드에 안 끝나고
+  몇 라운드 이어집니다.
 
-> 모두 결정론적(시드 제어, 재현 가능)이며 **154개 테스트로 검증**. 정확도 push가 아닌 *시연 설득력*을 위한 변경이라 모델/70%와 무관.
+전부 시드 고정이라 재현되고, 테스트 154개로 확인합니다. 모델 정확도와는
+별개로 "보기에 그럴듯하게" 만들려고 넣은 것들입니다.
 
-## 핵심 결과
+## 결과
+
+intent 추출 정확도(같은 held-out 50개 기준):
 
 | 지표 | 값 |
 |---|---|
-| **Intent 추출 정확도 (overall)** | **70.0%** |
-| Held-out (novel) | 67% |
-| Multi-field composite | 75% |
-| JSON parse 성공률 | 100% |
-| 키워드 베이스라인 | 16% |
+| 전체 정확도 | **70.0%** |
+| Held-out (처음 보는 문장) | 67% |
+| 여러 필드 동시(composite) | 75% |
+| JSON 파싱 성공 | 100% |
+| 키워드 매칭 베이스라인 | 16% |
 
-**스케일링 곡선 (동일 held-out 50)** — 무엇이 정확도를 끌어올렸나:
+모델을 키워가며 뭐가 정확도를 올렸는지:
 
-| 모델 | 정확도(held-out) |
+| 모델 | 정확도 |
 |---|---|
-| 270M (r16) | 27% |
-| Gemma-1B | 43% |
-| Qwen-3B (r16) | 53% |
-| 3B + **MLP LoRA** | 60% |
-| 3B + MLP + **데이터 보강** (8.6k) | **67%** |
+| 270M | 27% |
+| Gemma 1B | 43% |
+| Qwen 3B | 53% |
+| 3B + MLP LoRA | 60% |
+| 3B + MLP + 데이터 보강 | 67% |
 
-→ 핵심 레버는 **MLP target LoRA (+7pp)** 와 **multi-field 데이터 보강 (+7pp)**. (상세: [docs/experiment_report.md](docs/experiment_report.md))
+크기보다 **MLP까지 LoRA를 건 것**과 **여러 필드 섞인 데이터를 늘린 것**이
+컸습니다. 자세한 건 [실험 보고서](docs/experiment_report.md)에 있습니다.
 
-## 데모 (Unity 2D 클라이언트)
+## 데모
 
-자연어 명령을 입력하면 서버를 호출해 **편성을 도형 토큰으로 시각화**하고, 전투를 **라운드별로 재생**한다 (유닛별 HP바, 전열이 먼저 무너지는 과정). 전장 프리셋(적 조합·자원·지형) 9종을 드롭다운으로 골라 적/지형에 따라 편성이 적응하는 것도 시연한다.
+명령을 입력하면 편성이 도형 토큰으로 뜨고, 전투가 라운드별로 재생됩니다
+(유닛마다 HP바, 앞열이 먼저 무너지는 과정). 전장 프리셋(적 조합·자원·지형)
+9종을 골라서 적이나 지형에 따라 편성이 달라지는 것도 볼 수 있습니다.
 
-**같은 전장, 명령만 바꿔 편성·전투가 달라지는 것** — 이게 데모의 핵심:
+핵심은 **같은 전장에서 명령만 바꾸면 편성과 전투가 달라진다**는 점입니다:
 
-<!-- ▼ 스크린샷 2장: docs/images/cmd_aggressive.png / cmd_defensive.png ▼ -->
+<!-- 스크린샷 자리: docs/images/cmd_aggressive.png, cmd_defensive.png -->
 | 명령 | 추출된 intent | 편성 | 전투 |
 |---|---|---|---|
-| `공격적으로 빠르게 끝내자` | aggression↑ burst↑ | 화력형 | 짧게 섬멸 |
-| `골렘 넣고 안정적으로` | favor:[golem] preserve↑ | 골렘 탱커형 | 전열이 버티는 장기전 |
+| 공격적으로 빠르게 끝내자 | aggression↑ burst↑ | 화력형 | 짧게 끝남 |
+| 골렘 넣고 안정적으로 | favor golem, preserve↑ | 골렘 탱커형 | 앞열이 버티는 장기전 |
 
-> 2D 탑다운, 유닛 = 기본 도형+색+라벨 (warrior=사각/cavalry=캡슐/golem=육각 …). 코드: [unity/Assets/Scripts/](unity/Assets/Scripts/) — `DemoController`(편성·재생), `ServerClient`(HTTP), `ServerResponse`(파싱).
+유닛은 기본 도형+색으로 표시합니다 (warrior 사각, cavalry 캡슐, golem 육각 …).
+관련 코드는 [unity/Assets/Scripts/](unity/Assets/Scripts/)에 있습니다.
 
-## 한계 (정직하게)
+## 한계
 
-- **70%는 프로덕션 신뢰도가 아니다.** 명령 3개 중 1개는 다르게 해석될 수 있다.
-- **토이 게임이다.** 7유닛 오토배틀러 + 도형 시각화. 게임성이 아니라 *통합·판단*을 보여주는 테크 데모.
-- **다중 favor 비중 불균형.** "A랑 B 위주"에서 효율 좋은 쪽이 우세 — 학습 데이터 다중 favor 편중(10%)에서 옴. 데이터 증강으로 개선 가능하나 통합 시연 우선순위로 보류(측정·진단 완료).
-- **단일 턴 + 결정론적 전투.** 멀티턴/불완전 정보 미검증.
+솔직하게 적자면:
+
+- 70%는 아직 실서비스에 쓸 신뢰도는 아닙니다. 명령 셋 중 하나는 다르게 읽힐 수 있습니다.
+- 게임이라기보단 테크 데모입니다. 7유닛 자동전투에 도형 시각화라, 게임성보다
+  "붙여서 돌아가게 만들었다"를 보여주는 쪽입니다.
+- "A랑 B 위주"처럼 둘을 같이 강조하면 효율 좋은 쪽으로 쏠립니다. 학습 데이터에
+  그런 경우가 적어서(10%) 생기는 문제고, 데이터를 늘리면 나아지지만 지금은 보류했습니다.
+- 한 턴짜리 결정만 다뤘고, 멀티턴이나 정보가 불완전한 상황은 안 봤습니다.
 
 ## 기술 스택
 
-- **모델**: Qwen2.5-3B-Instruct, QLoRA 4-bit (r32, MLP target), Unsloth + TRL
-- **서버**: FastAPI + uvicorn (NL→intent→편성→전투+trace)
-- **클라이언트**: Unity 6 (URP), UnityWebRequest + Newtonsoft.Json, TextMeshPro
-- **데이터/평가**: 규칙 엔진 자동 생성(시드 고정, 재현 가능), held-out SACRED 50, 4종 baseline 비교
-- **하드웨어**: RTX 4090 24GB / WSL2
+- 모델: Qwen2.5-3B-Instruct, QLoRA 4-bit (r32, MLP 포함), Unsloth + TRL
+- 서버: FastAPI + uvicorn
+- 클라이언트: Unity 6 (URP), UnityWebRequest, Newtonsoft.Json, TextMeshPro
+- 데이터/평가: 규칙 엔진으로 자동 생성(시드 고정), held-out 50개 별도 보관, baseline 4종 비교
+- 하드웨어: RTX 4090 / WSL2
 
-## 실행 방법
+## 실행
 
-### 1. 서버 (WSL)
+서버 (WSL):
 ```bash
 conda activate unsloth_env
 python -m uvicorn server.app:app --host 0.0.0.0 --port 8000
-# 모델 로딩 ~10초. http://localhost:8000/docs 에서 직접 테스트 가능
+# 모델 로딩 ~10초. http://localhost:8000/docs 에서 바로 테스트 가능
 ```
 
-### 2. Unity 클라이언트 (Windows)
-`unity/` 프로젝트를 Unity 6로 열고 → 씬 Play → 명령 입력 → 전송.
-서버가 `localhost:8000`에서 돌고 있어야 한다. (`unity/Assets/Scripts/` 가 통합 코드)
+Unity (Windows): `unity/` 프로젝트를 Unity 6로 열고 씬 Play → 명령 입력.
+서버가 `localhost:8000`에서 돌고 있어야 합니다.
 
-### 3. 테스트 (서버측)
+테스트:
 ```bash
-conda run -n unsloth_env python -m pytest tests/ -q   # 154 tests
+conda run -n unsloth_env python -m pytest tests/ -q
 ```
 
-## 프로젝트 구조
+## 폴더 구조
 
 ```
-server/        - FastAPI 추론 서버 (NL→intent→편성→전투)
-src/
-  intent/      - intent schema, 시뮬레이터(intent→편성), 평가
-  datagen/     - 규칙 엔진 + 전투 시뮬레이션 + 데이터 생성
-configs/rules/ - 게임 규칙 YAML (7유닛/7시너지/4지형, single source of truth)
-unity/         - Unity 2D 클라이언트 (시각화 + HTTP)
-experiments/   - 실험 아티팩트 (intent_001~009)
-docs/          - 실험 보고서
+server/        FastAPI 추론 서버
+src/intent/    intent 정의, 시뮬레이터, 평가
+src/datagen/   규칙 엔진 + 전투 시뮬 + 데이터 생성
+configs/rules/ 게임 규칙 YAML (7유닛 / 7시너지 / 4지형)
+unity/         Unity 2D 클라이언트
+experiments/   실험 기록 (intent_001~009)
+docs/          실험 보고서
 ```
-
-## 상세 보고서
-
-- [실험 보고서](docs/experiment_report.md) — 방법론과 결과
